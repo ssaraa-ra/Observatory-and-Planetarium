@@ -1,4 +1,4 @@
-/* Shared navigation, logo, buttons and footer */
+/* menuja, logo, butonat edhe footer-i */
 .site-header { position: absolute; inset: 0 0 auto; z-index: 20; height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-inline: max(56px, calc((100vw - var(--container-width))/2)); border-bottom: 1px solid rgba(220,230,255,.12); background: linear-gradient(180deg, rgba(4,7,16,.72), rgba(4,7,16,.08)); backdrop-filter: blur(12px); }
 .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; }
 .brand-symbol { width: 36px; height: 36px; color: var(--color-ice); }

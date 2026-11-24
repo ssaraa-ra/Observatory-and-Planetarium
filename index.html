@@ -32,26 +32,13 @@
   <script src="js/main.js" defer></script>
   <script src="js/home.js" defer></script>
 <style>
-    .aok-story-section{position:relative;overflow:hidden;padding-block:clamp(100px,11vw,158px);background:radial-gradient(ellipse at 13% 45%,rgba(52,88,157,.16),transparent 36%),linear-gradient(180deg,#070c19 0%,#0a1020 100%)}
-    .aok-story-section:before{content:"";position:absolute;inset:0;opacity:.2;pointer-events:none;background-image:linear-gradient(rgba(175,199,240,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(175,199,240,.055) 1px,transparent 1px);background-size:84px 84px;mask-image:linear-gradient(90deg,#000,transparent 72%)}
-    .aok-story-main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:clamp(50px,7vw,112px)}
-    .aok-story-copy{max-width:650px}.aok-wordmark{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 19px;color:#f2f6ff;font:600 .65rem var(--font-body);letter-spacing:.2em}.aok-wordmark span{color:#9bb8ee}
-    .aok-story-copy h2{max-width:690px;margin:0 0 27px;font:500 clamp(3.4rem,6.3vw,6.3rem)/.94 var(--font-display);letter-spacing:-.075em}.aok-story-copy h2 em{color:#a9c5ff;font-style:normal}
-    .aok-story-lead{max-width:550px;margin:0 0 17px;color:#f1f5ff;font:500 clamp(1.04rem,1.35vw,1.22rem)/1.65 var(--font-display)}.aok-story-body{max-width:555px;margin:0;color:rgba(201,215,242,.69);font-size:.88rem;line-height:2}
-    .aok-story-actions{display:flex;flex-wrap:wrap;gap:27px;margin-top:31px}.aok-story-actions .text-link{font-size:.74rem}
-    .aok-story-visual{position:relative;min-height:590px;isolation:isolate}.aok-photo-main{position:absolute;top:0;right:0;width:83%;height:470px;margin:0;overflow:hidden;background:#111a2d;box-shadow:0 36px 90px rgba(0,0,0,.4)}.aok-photo-main:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,8,18,.72),transparent 48%),linear-gradient(90deg,rgba(4,8,18,.1),transparent)}.aok-photo-main img,.aok-photo-detail img{width:100%;height:100%;object-fit:cover;display:block}.aok-photo-main img{object-position:center 48%;filter:saturate(.78) contrast(1.06)}.aok-photo-main figcaption{position:absolute;z-index:1;right:23px;bottom:23px;left:23px;display:flex;justify-content:space-between;gap:15px;color:#eef3ff;font-size:.54rem;letter-spacing:.15em}.aok-photo-main figcaption span{color:rgba(226,236,255,.63)}
-    .aok-photo-detail{position:absolute;z-index:2;left:0;bottom:10px;width:48%;height:225px;margin:0;padding:9px;background:#0c1426;box-shadow:0 22px 60px rgba(0,0,0,.45);transform:rotate(-3deg)}.aok-photo-detail img{filter:saturate(.72) contrast(1.06)}.aok-photo-detail figcaption{position:absolute;left:17px;bottom:18px;color:#fff;font-size:.48rem;letter-spacing:.16em;text-shadow:0 2px 8px #000}
-    .aok-visual-stamp{position:absolute;z-index:3;top:42px;left:0;width:106px;height:106px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(186,208,249,.55);border-radius:50%;background:rgba(7,13,27,.88);box-shadow:0 0 0 8px rgba(172,199,247,.05),0 12px 35px rgba(0,0,0,.25);transform:translateX(-22%)}.aok-visual-stamp span{color:#eaf1ff;font:600 1.35rem var(--font-display);letter-spacing:.06em}.aok-visual-stamp i{margin-top:1px;color:#a9c5ff;font-size:.43rem;font-style:normal;letter-spacing:.2em}.aok-visual-stamp b{color:#fff;font:500 .8rem var(--font-display);letter-spacing:.12em}.aok-visual-coordinate{position:absolute;right:-38px;top:50%;color:rgba(196,214,249,.42);font-size:.48rem;letter-spacing:.2em;writing-mode:vertical-rl;transform:translateY(-50%)}
-    .aok-work-strip{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(70px,8vw,115px);border-top:1px solid rgba(173,198,242,.2);border-bottom:1px solid rgba(173,198,242,.2)}.aok-work-item{position:relative;padding:27px 32px 30px 0}.aok-work-item+.aok-work-item{padding-left:32px;border-left:1px solid rgba(173,198,242,.16)}.aok-work-number{color:#91b3f2;font-size:.52rem;font-weight:700;letter-spacing:.18em}.aok-work-item h3{max-width:290px;margin:16px 0 10px;color:#f0f4ff;font:500 1.35rem/1.2 var(--font-display);letter-spacing:-.035em}.aok-work-item p{max-width:310px;margin:0;color:rgba(195,210,239,.62);font-size:.76rem;line-height:1.85}
-    .aok-timeline{position:relative;z-index:1;display:grid;grid-template-columns:1fr .72fr 50px .9fr;align-items:center;gap:26px;margin-top:48px;padding:25px 0 0}.aok-timeline-intro span{color:rgba(190,209,245,.48);font-size:.49rem;letter-spacing:.17em}.aok-timeline-intro p{margin:8px 0 0;color:#e8efff;font:500 1rem var(--font-display)}.aok-milestone{display:flex;align-items:center;gap:13px}.aok-milestone strong{color:#a9c5ff;font:500 1.75rem var(--font-display);letter-spacing:-.06em}.aok-milestone span{max-width:180px;color:rgba(195,210,239,.66);font-size:.68rem;line-height:1.55}.aok-timeline-line{height:1px;background:linear-gradient(90deg,rgba(139,174,238,.2),rgba(139,174,238,.8),rgba(139,174,238,.2))}.aok-timeline-line i{display:block;width:6px;height:6px;margin:-2.5px auto 0;border-radius:50%;background:#c4d8ff;box-shadow:0 0 14px #8db3ff}
-    .aok-photo-credit{position:relative;z-index:1;margin:28px 0 0;color:rgba(174,193,228,.38);font-size:.55rem;line-height:1.6}
-    @media(max-width:900px){.aok-story-main{grid-template-columns:1fr;gap:55px}.aok-story-copy{max-width:760px}.aok-story-visual{width:min(100%,680px);min-height:550px;margin-inline:auto}.aok-photo-main{width:82%;height:440px}.aok-photo-detail{height:205px}.aok-visual-coordinate{right:-20px}.aok-timeline{grid-template-columns:1fr 1fr;gap:22px}.aok-timeline-line{display:none}}
-    @media(max-width:620px){.aok-story-section{padding-block:85px}.aok-story-copy h2{font-size:clamp(3rem,13vw,4.6rem)}.aok-story-lead{font-size:1rem}.aok-story-body{font-size:.82rem}.aok-story-actions{gap:17px;flex-direction:column;align-items:flex-start}.aok-story-visual{min-height:410px}.aok-photo-main{width:88%;height:330px}.aok-photo-detail{width:52%;height:145px;bottom:0;padding:6px}.aok-photo-main figcaption{right:13px;bottom:14px;left:13px;flex-direction:column;gap:4px;font-size:.46rem}.aok-visual-stamp{top:28px;left:2px;width:78px;height:78px;transform:translateX(-5%)}.aok-visual-stamp span{font-size:1.05rem}.aok-visual-coordinate{display:none}.aok-work-strip{grid-template-columns:1fr;margin-top:62px}.aok-work-item,.aok-work-item+.aok-work-item{padding:22px 0;border-left:0}.aok-work-item+.aok-work-item{border-top:1px solid rgba(173,198,242,.16)}.aok-work-item h3{margin-top:10px}.aok-timeline{grid-template-columns:1fr;gap:18px;margin-top:34px}.aok-milestone{align-items:flex-start}.aok-photo-credit{font-size:.5rem}}
+    
   </style>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
+  <!-- qetu fillon menuja e faqes -->
   <header class="site-header" id="site-header">
     <a class="brand" href="index.html" aria-label="National Observatory and Planetarium of Kosovo home">
       <span class="brand-symbol" aria-hidden="true">
@@ -249,7 +236,8 @@
 
 
     <!-- Interactive Solar System: planets are selectable without animated orbit movement. -->
-    <section class="atlas-section section-pad" id="explore-universe">
+    <!-- pjesa e planeteve dhe informatat per secilin -->
+  <section class="atlas-section section-pad" id="explore-universe">
       <div class="page-container">
         <div class="atlas-heading reveal">
           <div>
@@ -336,7 +324,8 @@
       </div>
     </section>
 
-    <section class="discover-section">
+    <!-- qetu jane fotot qe ndrrohen te discover -->
+  <section class="discover-section">
       <div class="discover-backdrop" aria-hidden="true"></div>
       <div class="page-container discover-content reveal">
         <div class="discover-editorial-copy">
@@ -377,6 +366,7 @@
     </section>
   </main>
 
+  <!-- fundi i faqes -->
   <footer class="site-footer">
     <div class="page-container footer-main">
       <div class="footer-brand-block">

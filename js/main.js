@@ -20,14 +20,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Slightly deepen the header after the visitor scrolls.
+  // qetu headeri merr pak ma shume ngjyre kur zbret poshte
   const updateHeader = () => {
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 30);
   };
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
 
-  // jQuery is included for the course requirement and used for a small UI enhancement.
+  // jQuery e kemi perdor per kete efekt te vogel te footer-it
   if (window.jQuery) {
     $(".footer-column a").on("mouseenter", function () {
       $(this).stop(true).animate({ paddingLeft: "4px" }, 120);

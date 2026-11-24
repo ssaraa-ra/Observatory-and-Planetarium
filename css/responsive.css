@@ -1,3 +1,4 @@
+/* rregullimi i faqes per tablet edhe telefon */
 @media (max-width: 1050px) {
   :root { --header-height: 78px; }
   .site-header { padding-inline: 34px; gap: 20px; }

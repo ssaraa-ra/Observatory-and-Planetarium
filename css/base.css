@@ -1,3 +1,4 @@
+/* rregullat kryesore per krejt faqen */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
 body { margin: 0; background: var(--color-void); color: var(--color-white); font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased; }
