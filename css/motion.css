@@ -1,0 +1,14 @@
+/* Motion is progressive enhancement; reduced-motion preferences are respected. */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .85s var(--ease-out), transform .85s var(--ease-out); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.hero-content .reveal:nth-child(2) { transition-delay: .12s; }
+.hero-content .reveal:nth-child(3) { transition-delay: .22s; }
+.hero-content .reveal:nth-child(4) { transition-delay: .32s; }
+.experience-card:nth-child(2) { transition-delay: .1s; }
+.experience-card:nth-child(3) { transition-delay: .2s; }
+@keyframes star-pulse { 0%,100% { opacity: .65; transform: rotate(0) scale(.9); } 50% { opacity: 1; transform: rotate(45deg) scale(1.12); } }
+@keyframes scroll-pulse { 0%,100% { transform: scaleY(.65); transform-origin: top; opacity: .45; } 50% { transform: scaleY(1); transform-origin: top; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
