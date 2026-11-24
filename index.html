@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>
+
+    .brand-stack{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .brand-caption{display:block;color:rgba(194,211,244,.48);font-size:.37rem;font-weight:600;letter-spacing:.105em;white-space:nowrap}
+    .site-footer .brand-caption{font-size:.34rem}
+    .footer-institution{max-width:300px;color:rgba(193,210,242,.45);font-size:.62rem;line-height:1.6}
+    @media(max-width:1100px){.brand-caption{font-size:.31rem;letter-spacing:.07em}}
+    @media(max-width:800px){.brand-caption{font-size:.3rem;letter-spacing:.06em}}
+
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050812">
+  <meta name="description" content="Discover the National Observatory and Planetarium of Kosovo in Rashincë, Shtime — astronomy education, public outreach, telescope observations and planetarium experiences.">
+  <title>National Observatory &amp; Planetarium of Kosovo — Beyond the Known</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/motion.css">
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
+<style>
+    .aok-story-section{position:relative;overflow:hidden;padding-block:clamp(100px,11vw,158px);background:radial-gradient(ellipse at 13% 45%,rgba(52,88,157,.16),transparent 36%),linear-gradient(180deg,#070c19 0%,#0a1020 100%)}
+    .aok-story-section:before{content:"";position:absolute;inset:0;opacity:.2;pointer-events:none;background-image:linear-gradient(rgba(175,199,240,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(175,199,240,.055) 1px,transparent 1px);background-size:84px 84px;mask-image:linear-gradient(90deg,#000,transparent 72%)}
+    .aok-story-main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:clamp(50px,7vw,112px)}
+    .aok-story-copy{max-width:650px}.aok-wordmark{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 19px;color:#f2f6ff;font:600 .65rem var(--font-body);letter-spacing:.2em}.aok-wordmark span{color:#9bb8ee}
+    .aok-story-copy h2{max-width:690px;margin:0 0 27px;font:500 clamp(3.4rem,6.3vw,6.3rem)/.94 var(--font-display);letter-spacing:-.075em}.aok-story-copy h2 em{color:#a9c5ff;font-style:normal}
+    .aok-story-lead{max-width:550px;margin:0 0 17px;color:#f1f5ff;font:500 clamp(1.04rem,1.35vw,1.22rem)/1.65 var(--font-display)}.aok-story-body{max-width:555px;margin:0;color:rgba(201,215,242,.69);font-size:.88rem;line-height:2}
+    .aok-story-actions{display:flex;flex-wrap:wrap;gap:27px;margin-top:31px}.aok-story-actions .text-link{font-size:.74rem}
+    .aok-story-visual{position:relative;min-height:590px;isolation:isolate}.aok-photo-main{position:absolute;top:0;right:0;width:83%;height:470px;margin:0;overflow:hidden;background:#111a2d;box-shadow:0 36px 90px rgba(0,0,0,.4)}.aok-photo-main:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,8,18,.72),transparent 48%),linear-gradient(90deg,rgba(4,8,18,.1),transparent)}.aok-photo-main img,.aok-photo-detail img{width:100%;height:100%;object-fit:cover;display:block}.aok-photo-main img{object-position:center 48%;filter:saturate(.78) contrast(1.06)}.aok-photo-main figcaption{position:absolute;z-index:1;right:23px;bottom:23px;left:23px;display:flex;justify-content:space-between;gap:15px;color:#eef3ff;font-size:.54rem;letter-spacing:.15em}.aok-photo-main figcaption span{color:rgba(226,236,255,.63)}
+    .aok-photo-detail{position:absolute;z-index:2;left:0;bottom:10px;width:48%;height:225px;margin:0;padding:9px;background:#0c1426;box-shadow:0 22px 60px rgba(0,0,0,.45);transform:rotate(-3deg)}.aok-photo-detail img{filter:saturate(.72) contrast(1.06)}.aok-photo-detail figcaption{position:absolute;left:17px;bottom:18px;color:#fff;font-size:.48rem;letter-spacing:.16em;text-shadow:0 2px 8px #000}
+    .aok-visual-stamp{position:absolute;z-index:3;top:42px;left:0;width:106px;height:106px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(186,208,249,.55);border-radius:50%;background:rgba(7,13,27,.88);box-shadow:0 0 0 8px rgba(172,199,247,.05),0 12px 35px rgba(0,0,0,.25);transform:translateX(-22%)}.aok-visual-stamp span{color:#eaf1ff;font:600 1.35rem var(--font-display);letter-spacing:.06em}.aok-visual-stamp i{margin-top:1px;color:#a9c5ff;font-size:.43rem;font-style:normal;letter-spacing:.2em}.aok-visual-stamp b{color:#fff;font:500 .8rem var(--font-display);letter-spacing:.12em}.aok-visual-coordinate{position:absolute;right:-38px;top:50%;color:rgba(196,214,249,.42);font-size:.48rem;letter-spacing:.2em;writing-mode:vertical-rl;transform:translateY(-50%)}
+    .aok-work-strip{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(70px,8vw,115px);border-top:1px solid rgba(173,198,242,.2);border-bottom:1px solid rgba(173,198,242,.2)}.aok-work-item{position:relative;padding:27px 32px 30px 0}.aok-work-item+.aok-work-item{padding-left:32px;border-left:1px solid rgba(173,198,242,.16)}.aok-work-number{color:#91b3f2;font-size:.52rem;font-weight:700;letter-spacing:.18em}.aok-work-item h3{max-width:290px;margin:16px 0 10px;color:#f0f4ff;font:500 1.35rem/1.2 var(--font-display);letter-spacing:-.035em}.aok-work-item p{max-width:310px;margin:0;color:rgba(195,210,239,.62);font-size:.76rem;line-height:1.85}
+    .aok-timeline{position:relative;z-index:1;display:grid;grid-template-columns:1fr .72fr 50px .9fr;align-items:center;gap:26px;margin-top:48px;padding:25px 0 0}.aok-timeline-intro span{color:rgba(190,209,245,.48);font-size:.49rem;letter-spacing:.17em}.aok-timeline-intro p{margin:8px 0 0;color:#e8efff;font:500 1rem var(--font-display)}.aok-milestone{display:flex;align-items:center;gap:13px}.aok-milestone strong{color:#a9c5ff;font:500 1.75rem var(--font-display);letter-spacing:-.06em}.aok-milestone span{max-width:180px;color:rgba(195,210,239,.66);font-size:.68rem;line-height:1.55}.aok-timeline-line{height:1px;background:linear-gradient(90deg,rgba(139,174,238,.2),rgba(139,174,238,.8),rgba(139,174,238,.2))}.aok-timeline-line i{display:block;width:6px;height:6px;margin:-2.5px auto 0;border-radius:50%;background:#c4d8ff;box-shadow:0 0 14px #8db3ff}
+    .aok-photo-credit{position:relative;z-index:1;margin:28px 0 0;color:rgba(174,193,228,.38);font-size:.55rem;line-height:1.6}
+    @media(max-width:900px){.aok-story-main{grid-template-columns:1fr;gap:55px}.aok-story-copy{max-width:760px}.aok-story-visual{width:min(100%,680px);min-height:550px;margin-inline:auto}.aok-photo-main{width:82%;height:440px}.aok-photo-detail{height:205px}.aok-visual-coordinate{right:-20px}.aok-timeline{grid-template-columns:1fr 1fr;gap:22px}.aok-timeline-line{display:none}}
+    @media(max-width:620px){.aok-story-section{padding-block:85px}.aok-story-copy h2{font-size:clamp(3rem,13vw,4.6rem)}.aok-story-lead{font-size:1rem}.aok-story-body{font-size:.82rem}.aok-story-actions{gap:17px;flex-direction:column;align-items:flex-start}.aok-story-visual{min-height:410px}.aok-photo-main{width:88%;height:330px}.aok-photo-detail{width:52%;height:145px;bottom:0;padding:6px}.aok-photo-main figcaption{right:13px;bottom:14px;left:13px;flex-direction:column;gap:4px;font-size:.46rem}.aok-visual-stamp{top:28px;left:2px;width:78px;height:78px;transform:translateX(-5%)}.aok-visual-stamp span{font-size:1.05rem}.aok-visual-coordinate{display:none}.aok-work-strip{grid-template-columns:1fr;margin-top:62px}.aok-work-item,.aok-work-item+.aok-work-item{padding:22px 0;border-left:0}.aok-work-item+.aok-work-item{border-top:1px solid rgba(173,198,242,.16)}.aok-work-item h3{margin-top:10px}.aok-timeline{grid-template-columns:1fr;gap:18px;margin-top:34px}.aok-milestone{align-items:flex-start}.aok-photo-credit{font-size:.5rem}}
+  </style>
+</head>
+<body class="home-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="index.html" aria-label="National Observatory and Planetarium of Kosovo home">
+      <span class="brand-symbol" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <circle class="brand-orbit" cx="24" cy="24" r="17"/>
+          <ellipse class="brand-orbit brand-orbit-tilt" cx="24" cy="24" rx="21" ry="9"/>
+          <circle class="brand-core" cx="24" cy="24" r="4"/>
+          <path class="brand-ray" d="M24 1v8M24 39v8M1 24h8M39 24h8"/>
+        </svg>
+      </span>
+      <span class="brand-stack">
+        <span class="brand-word">OBSERVATORY<span class="brand-period">.</span></span>
+        <span class="brand-caption">NATIONAL OBSERVATORY &amp; PLANETARIUM OF KOSOVO</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+      <a class="nav-link is-active" href="index.html">Home</a>
+      <a class="nav-link" href="pages/events.html">Events</a>
+      <a class="nav-link" href="pages/discover.html">Discover</a>
+      <a class="nav-link" href="#aok-story">About AOK</a>
+      <a class="nav-link" href="pages/contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="login-link" href="pages/login.html">Log in</a>
+      <a class="button button-header" href="pages/events.html">
+        <span>Book a visit</span><span class="button-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <!-- Add your own compressed, muted, looping galaxy video at this path. -->
+        <video class="hero-video" autoplay muted loop playsinline poster="assets/images/galaxy-poster.jpg">
+          <source src="assets/videos/18298798-uhd_3840_2160_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="hero-image-fallback"></div>
+        <div class="hero-vignette"></div>
+        <div class="hero-grain"></div>
+      </div>
+
+      <div class="hero-content page-container">
+        <div class="hero-kicker reveal">
+          <span class="kicker-star" aria-hidden="true">✳</span>
+          <span>NATIONAL OBSERVATORY &amp; PLANETARIUM OF KOSOVO</span>
+        </div>
+
+        <h1 class="hero-title reveal" id="hero-title">
+          BEYOND<br>
+          THE <span class="hero-title-accent">KNOWN.</span>
+        </h1>
+
+        <p class="hero-description reveal">
+          Discover the night sky through astronomy education, public outreach
+          and the Observatory and Planetarium in Rashincë, Shtime.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a class="button button-primary" href="pages/events.html">
+            <span>Explore experiences</span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-ghost" href="pages/discover.html">
+            <span class="play-icon" aria-hidden="true">▶</span>
+            <span>Enter the universe</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-bottom page-container">
+        <div class="hero-location">
+          
+        </div>
+        <a class="scroll-cue" href="#aok-story">
+          <span>SCROLL TO EXPLORE</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="aok-story-section section-pad" id="intro" aria-labelledby="aok-story">
+      <div class="page-container">
+        <div class="aok-story-main">
+          <div class="aok-story-copy reveal">
+            <p class="eyebrow"><span>01</span> / AOK / OUR MISSION</p>
+            <p class="aok-wordmark">ASTRONOMY OUTREACH <span>OF KOSOVO</span></p>
+            <h2 id="aok-story">A sky full of questions.<br><em>A community ready to explore.</em></h2>
+            <p class="aok-story-lead">Founded in 2015, Astronomy Outreach of Kosovo (AOK) is a non-profit organization working to make astronomy accessible across Kosovo through education, public outreach and opportunities to observe the sky.</p>
+            <p class="aok-story-body">AOK’s work has included public observing events, lectures and educational activities in schools, universities and community spaces, giving young people and the wider public opportunities to encounter the night sky first-hand. The organization also supports wider interest in astronomy, planetary science and space exploration. Its sustained outreach helped lay the groundwork for a permanent national facility: the National Observatory and Planetarium of Kosovo, opened to the public in Rashincë in June 2024.</p>
+            <div class="aok-story-actions">
+              <a class="text-link" href="https://www.linkedin.com/company/astronomy-outreach-of-kosovo/" target="_blank" rel="noopener noreferrer">Follow AOK's work <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="pages/events.html">Explore public activities <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="aok-story-visual reveal">
+            <figure class="aok-photo-main">
+              <img src="https://dq0hsqwjhea1.cloudfront.net/IMG_0305_web.jpg" alt="The National Observatory and Planetarium of Kosovo in Rashincë, Shtime" loading="lazy">
+              <figcaption>THE VISION TAKES SHAPE <span>RASHINCË · SHTIME</span></figcaption>
+            </figure>
+            <figure class="aok-photo-detail">
+              <img src="https://gdb.rferl.org/01000000-0a00-0242-fcfd-08dc907dd587_w1024_q10_s.jpg" alt="Astronomical equipment inside the National Observatory and Planetarium of Kosovo" loading="lazy">
+              <figcaption>SCIENCE MADE VISIBLE</figcaption>
+            </figure>
+            <div class="aok-visual-stamp" aria-hidden="true"><span>AOK</span><i>EST.</i><b>2015</b></div>
+            <span class="aok-visual-coordinate" aria-hidden="true">EDUCATION · OUTREACH · ASTRONOMY</span>
+          </div>
+        </div>
+
+        <div class="aok-work-strip reveal" aria-label="AOK areas of work">
+          <article class="aok-work-item">
+            <span class="aok-work-number">01 / EDUCATION</span>
+            <h3>Bring astronomy into learning.</h3>
+            <p>Lectures and educational activities connect astronomy with students, schools and universities.</p>
+          </article>
+          <article class="aok-work-item">
+            <span class="aok-work-number">02 / PUBLIC OUTREACH</span>
+            <h3>Take discovery beyond the classroom.</h3>
+            <p>Public talks and observing events invite communities to experience the sky together.</p>
+          </article>
+          <article class="aok-work-item">
+            <span class="aok-work-number">03 / OBSERVATION</span>
+            <h3>Make the sky something to see.</h3>
+            <p>Optical equipment and guided observations help people see celestial objects for themselves.</p>
+          </article>
+        </div>
+
+        <div class="aok-timeline reveal" aria-label="AOK and the National Observatory timeline">
+          <div class="aok-timeline-intro"><span>FROM OUTREACH TO A PLACE OF DISCOVERY</span><p>A decade of work, one shared direction.</p></div>
+          <div class="aok-milestone"><strong>2015</strong><span>Astronomy Outreach of Kosovo is founded.</span></div>
+          <div class="aok-timeline-line" aria-hidden="true"><i></i></div>
+          <div class="aok-milestone"><strong>2024</strong><span>The National Observatory and Planetarium opens to the public.</span></div>
+        </div>
+        <p class="aok-photo-credit">Facility photography: Sky &amp; Telescope. Equipment photography: RFE/RL. Images used with permission.</p>
+      </div>
+    </section>
+
+    <section class="experiences-section section-pad">
+      <div class="page-container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span>02</span> / <span>ASTRONOMY EDUCATION · PUBLIC OUTREACH · OBSERVATION</span></p>
+            <h2><span>Astronomy, experienced<br><span>in different ways.</span></span></h2>
+          </div>
+          <a class="text-link heading-link" href="pages/events.html"><span>View programme</span> <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="experience-grid">
+          <article class="experience-card experience-card-featured reveal">
+            <a class="experience-image experience-image-meteor" href="pages/events.html" aria-label="Explore observation night">
+              <span class="image-number">01</span>
+              <span class="experience-label">TELESCOPE OBSERVATION</span>
+              <span class="image-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="experience-info">
+              <div><p class="card-overline">PUBLIC OBSERVING</p><h3>Look through a telescope</h3></div>
+              <p class="experience-description">AOK organises observing activities that let visitors explore the Moon, planets and other visible objects through optical equipment. Night-sky sessions depend on conditions and the announced programme.</p>
+            </div>
+          </article>
+
+          <article class="experience-card reveal">
+            <a class="experience-image experience-image-workshop" href="pages/events.html" aria-label="Explore astronomy workshop">
+              <span class="image-number">02</span>
+              <span class="experience-label">PLANETARIUM</span>
+              <span class="image-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="experience-info">
+              <div><p class="card-overline">PLANETARIUM EDUCATION</p><h3>Explore beneath the dome</h3></div>
+              <p class="experience-description">Educational presentations use the planetarium dome to introduce audiences to astronomy and the wider universe.</p>
+            </div>
+          </article>
+
+          <article class="experience-card reveal">
+            <a class="experience-image experience-image-moon" href="pages/events.html" aria-label="Explore moon observation">
+              <span class="image-number">03</span>
+              <span class="experience-label">SOLAR OBSERVATION</span>
+              <span class="image-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="experience-info">
+              <div><p class="card-overline">SOLAR ASTRONOMY</p><h3>Observe the Sun</h3></div>
+              <p class="experience-description">AOK has also offered solar-observation activities using specialist equipment. Check the current programme for availability.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Interactive Solar System: planets are selectable without animated orbit movement. -->
+    <section class="atlas-section section-pad" id="explore-universe">
+      <div class="page-container">
+        <div class="atlas-heading reveal">
+          <div>
+            <p class="eyebrow"><span>03</span> / OUR COSMIC NEIGHBOURHOOD</p>
+            <h2>One star.<br><span>Eight worlds.</span></h2>
+          </div>
+          <p>Explore our Solar System through this interactive educational guide. Select a planet to discover its characteristics, scale and place in our cosmic neighbourhood.</p>
+        </div>
+
+        <div class="solar-explorer reveal" id="solar-explorer">
+          <div class="solar-map" aria-label="Illustrated map of the Solar System">
+            <div class="solar-starfield" aria-hidden="true"></div>
+            <span class="solar-map-label solar-map-label-top">THE SOLAR SYSTEM <i>·</i> 8 PLANETS</span>
+            <span class="solar-map-label solar-map-label-bottom">ORBITAL DISTANCES AND PLANET SIZES ARE NOT TO SCALE</span>
+            <div class="solar-orbit solar-orbit-1"><button class="solar-planet solar-mercury" type="button" data-celestial="mercury" aria-label="Explore Mercury" aria-pressed="false"><span></span><i>Mercury</i></button></div>
+            <div class="solar-orbit solar-orbit-2"><button class="solar-planet solar-venus" type="button" data-celestial="venus" aria-label="Explore Venus" aria-pressed="false"><span></span><i>Venus</i></button></div>
+            <div class="solar-orbit solar-orbit-3"><button class="solar-planet solar-earth" type="button" data-celestial="earth" aria-label="Explore Earth" aria-pressed="false"><span></span><i>Earth</i></button></div>
+            <div class="solar-orbit solar-orbit-4"><button class="solar-planet solar-mars" type="button" data-celestial="mars" aria-label="Explore Mars" aria-pressed="false"><span></span><i>Mars</i></button></div>
+            <div class="solar-orbit solar-orbit-5"><button class="solar-planet solar-jupiter" type="button" data-celestial="jupiter" aria-label="Explore Jupiter" aria-pressed="false"><span></span><i>Jupiter</i></button></div>
+            <div class="solar-orbit solar-orbit-6"><button class="solar-planet solar-saturn" type="button" data-celestial="saturn" aria-label="Explore Saturn" aria-pressed="false"><span></span><i>Saturn</i></button></div>
+            <div class="solar-orbit solar-orbit-7"><button class="solar-planet solar-uranus" type="button" data-celestial="uranus" aria-label="Explore Uranus" aria-pressed="false"><span></span><i>Uranus</i></button></div>
+            <div class="solar-orbit solar-orbit-8"><button class="solar-planet solar-neptune" type="button" data-celestial="neptune" aria-label="Explore Neptune" aria-pressed="false"><span></span><i>Neptune</i></button></div>
+            <button class="solar-sun" type="button" data-celestial="sun" aria-label="Explore the Sun" aria-pressed="false"><span></span><i>SUN</i></button>
+            <div class="solar-asteroid-belt" aria-hidden="true"></div>
+          </div>
+
+          <aside class="solar-detail" aria-live="polite" aria-atomic="true">
+            <div class="solar-detail-top"><p class="atlas-index" id="universe-category">OUR STAR</p><span class="solar-detail-count" id="universe-count">00 / 11</span></div>
+            <h3 id="universe-title">The Sun<span>.</span></h3>
+            <p id="universe-description">At the heart of our Solar System, the Sun's gravity guides planets, moons, asteroids and comets. Its light reaches Earth in just over eight minutes.</p>
+            <div class="solar-facts">
+              <div class="atlas-fact"><span id="universe-fact-label">DIAMETER</span><strong id="universe-fact">1.39 million km</strong></div>
+              <div class="atlas-fact"><span id="universe-detail-label">LIGHT TO EARTH</span><strong id="universe-detail">8 min 20 sec</strong></div>
+            </div>
+            <p class="solar-note" id="universe-note">The Sun contains more than 99.8% of the Solar System's total mass.</p>
+            <div class="solar-extra">
+              <span>ALSO IN OUR NEIGHBOURHOOD</span>
+              <div>
+                <button type="button" data-celestial="moon" aria-pressed="false">Earth's Moon</button>
+                <button type="button" data-celestial="pluto" aria-pressed="false">Pluto <small>DWARF PLANET</small></button>
+              </div>
+            </div>
+            <a class="text-link" href="pages/discover.html">Continue exploring <span aria-hidden="true">↗</span></a>
+          </aside>
+        </div>
+        <div class="solar-planet-index reveal" aria-label="Choose a planet">
+          <span class="solar-index-label">SELECT A WORLD</span>
+          <div class="solar-index-list">
+            <button type="button" data-celestial="mercury" aria-pressed="false"><i>01</i> Mercury</button>
+            <button type="button" data-celestial="venus" aria-pressed="false"><i>02</i> Venus</button>
+            <button type="button" data-celestial="earth" aria-pressed="false"><i>03</i> Earth</button>
+            <button type="button" data-celestial="mars" aria-pressed="false"><i>04</i> Mars</button>
+            <button type="button" data-celestial="jupiter" aria-pressed="false"><i>05</i> Jupiter</button>
+            <button type="button" data-celestial="saturn" aria-pressed="false"><i>06</i> Saturn</button>
+            <button type="button" data-celestial="uranus" aria-pressed="false"><i>07</i> Uranus</button>
+            <button type="button" data-celestial="neptune" aria-pressed="false"><i>08</i> Neptune</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Added in v4: a visual visit timeline, not a card grid -->
+    <section class="visit-journey section-pad">
+      <div class="page-container">
+        <div class="journey-heading reveal">
+          <div><p class="eyebrow"><span>04</span> / <span>A VISIT TO THE NATIONAL OBSERVATORY</span></p><h2><span>Look through a telescope.<br><span>Discover a wider universe.</span></span></h2></div>
+          <p>Discover the two sides of OPKK: observe the real sky through telescopes and explore the wider universe inside the planetarium.</p>
+        </div>
+        <div class="journey-track">
+          <article class="journey-stop journey-stop-one reveal">
+            <div class="journey-photo journey-photo-one"><span class="journey-photo-label">THE ARRIVAL</span></div>
+            <div class="journey-copy"><span class="journey-number">01 <i></i> ARRIVE</span><h3>Arrive in Rashincë.</h3><p>The National Observatory and Planetarium is in Rashincë, Shtime. Check AOK’s latest announcements for dates, arrangements and available activities before travelling.</p></div>
+          </article>
+          <article class="journey-stop journey-stop-two reveal">
+            <div class="journey-photo journey-photo-two"><span class="journey-photo-label">THE OBSERVATORY</span></div>
+            <div class="journey-copy"><span class="journey-number">02 <i></i> OBSERVE</span><h3>Observe the real sky.</h3><p>During scheduled activities, optical telescopes can bring selected celestial objects into view. Outdoor and night observations depend on weather, visibility and the programme.</p></div>
+          </article>
+          <article class="journey-stop journey-stop-three reveal">
+            <div class="journey-photo journey-photo-three"><span class="journey-photo-label">THE PLANETARIUM</span></div>
+            <div class="journey-copy"><span class="journey-number">03 <i></i> DISCOVER</span><h3>Explore beneath the dome.</h3><p>Inside the planetarium, educational presentations use the projection dome to explore astronomical subjects and explain the universe in an immersive setting.</p></div>
+          </article>
+          <div class="journey-orbit" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="discover-section">
+      <div class="discover-backdrop" aria-hidden="true"></div>
+      <div class="page-container discover-content reveal">
+        <div class="discover-editorial-copy">
+          <p class="eyebrow"><span>05</span> / <span>THE UNIVERSE, UNFOLDED</span></p>
+          <p class="discover-overline" id="discover-kicker">A WINDOW INTO THE COSMOS · 01</p>
+          <h2 id="discover-title">Worlds beyond<br><span>our own.</span></h2>
+          <p id="discover-description">Explore educational imagery of galaxies, nebulae and planetary worlds. This visual guide is designed to spark questions and encourage further learning about the universe.</p>
+          <a class="button button-outline" href="pages/discover.html"><span>Explore the discoveries</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+          <div class="discover-controls" aria-label="Choose a universe feature">
+            <button class="discover-choice is-active" type="button" data-discover="galaxies" aria-label="Show galaxies" aria-pressed="true"><span class="discover-thumb discover-thumb-galaxy"></span><span>01 <b>Galaxies</b></span></button>
+            <button class="discover-choice" type="button" data-discover="nebulae" aria-label="Show nebulae" aria-pressed="false"><span class="discover-thumb discover-thumb-nebula"></span><span>02 <b>Nebulae</b></span></button>
+            <button class="discover-choice" type="button" data-discover="planets" aria-label="Show planets" aria-pressed="false"><span class="discover-thumb discover-thumb-planet"></span><span>03 <b>Other worlds</b></span></button>
+          </div>
+        </div>
+        <div class="discover-art" aria-hidden="true">
+          <div class="discover-art-frame discover-art-galaxies is-current" data-art="galaxies"></div>
+          <div class="discover-art-frame discover-art-nebulae" data-art="nebulae"></div>
+          <div class="discover-art-frame discover-art-planets" data-art="planets"></div>
+          <span class="discover-art-index">COSMIC ARCHIVE <i> / </i> 001—003</span>
+          <span class="discover-art-caption" id="discover-caption">A SPIRAL GALAXY, BILLIONS OF LIGHT-YEARS AWAY</span>
+        </div>
+      </div>
+      <div class="discover-side-note" aria-hidden="true">EXPLORE / LEARN / QUESTION / REPEAT</div>
+    </section>
+
+    <section class="closing-section section-pad" aria-labelledby="closing-title">
+      <div class="closing-glow" aria-hidden="true"></div>
+      <div class="page-container closing-content reveal">
+        <p class="eyebrow"><span>06</span> / <span>YOUR VISIT STARTS HERE</span></p>
+        <h2 id="closing-title">Your next night<br><span>under the stars.</span></h2>
+        <div class="closing-actions">
+          <a class="button button-primary" href="pages/events.html"><span>Explore events &amp; tickets</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="pages/contact.html"><span>Contact us</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="closing-ring closing-ring-one" aria-hidden="true"></div>
+      <div class="closing-ring closing-ring-two" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-container footer-main">
+      <div class="footer-brand-block">
+        <a class="brand" href="index.html">
+          <span class="brand-symbol" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle class="brand-orbit" cx="24" cy="24" r="17"/><ellipse class="brand-orbit brand-orbit-tilt" cx="24" cy="24" rx="21" ry="9"/><circle class="brand-core" cx="24" cy="24" r="4"/><path class="brand-ray" d="M24 1v8M24 39v8M1 24h8M39 24h8"/></svg>
+          </span>
+          <span class="brand-stack"><span class="brand-word">OBSERVATORY<span class="brand-period">.</span></span><span class="brand-caption">NATIONAL OBSERVATORY &amp; PLANETARIUM OF KOSOVO</span></span>
+        </a>
+        <p>Astronomy education, public outreach and opportunities to explore the night sky.</p>
+        <p class="footer-institution">National Observatory &amp; Planetarium of Kosovo · Developed with Astronomy Outreach of Kosovo (AOK).</p>
+      </div>
+      <div class="footer-column"><p class="footer-title">EXPLORE</p><a href="pages/events.html">Events</a><a href="pages/discover.html">Discover</a><a href="#aok-story">About AOK</a></div>
+      <div class="footer-column"><p class="footer-title">CONNECT</p><a href="pages/contact.html">Contact</a><a href="pages/login.html">Your account</a><a href="pages/events.html">Explore events</a></div>
+      <div class="footer-signoff"><span>LOOK UP.</span><span>THINK BIGGER.</span></div>
+    </div>
+    <div class="page-container footer-bottom">
+      <small>© 2026 National Observatory &amp; Planetarium of Kosovo · University project demonstration.</small>
+      <small>MADE FOR THE CURIOUS <span aria-hidden="true">✳</span></small>
+    </div>
+  </footer>
+</body>
+</html>
