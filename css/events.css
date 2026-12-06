@@ -1,0 +1,139 @@
+/* =================================
+   FAQJA E EVENTEVE
+   Rishfrytezon .experience-grid / .experience-card / .experience-image /
+   .experience-info / .card-overline / .experience-description
+   te definume ne home.css, kshtu qe kartelat jon njisoj si ne homepage.
+   Ky file shton veç: shiritin e filtrimit, info per çmim/vende, ngjyren
+   e kartelave sipas kategorise, dhe mesazhin kur s'ka rezultate.
+================================= */
+
+.events-hero {
+  padding-top: calc(var(--header-height) + 60px);
+  padding-bottom: 10px;
+}
+
+.events-hero-title {
+  font: 700 clamp(2.2rem, 5vw, 4rem) var(--font-display);
+  line-height: 1.1;
+  margin: 10px 0 20px;
+  color: var(--color-white);
+}
+
+.events-hero-title span {
+  color: var(--color-ice);
+}
+
+/* ---- Shiriti i filtrimit (detyra 09) ---- */
+.events-filter-section {
+  padding: 20px 0 10px;
+}
+
+.events-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px;
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+}
+
+.events-search-input,
+.events-filter-select,
+.events-filter-date {
+  background: var(--color-night);
+  border: 1px solid var(--color-line);
+  color: var(--color-white);
+  border-radius: 2px;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+.events-search-input:focus,
+.events-filter-select:focus,
+.events-filter-date:focus {
+  outline: none;
+  border-color: var(--color-ice);
+}
+
+.events-search-input {
+  flex: 2 1 220px;
+}
+
+.events-filter-select,
+.events-filter-date {
+  flex: 1 1 160px;
+}
+
+.events-filter-bar .button {
+  flex: 0 0 auto;
+}
+
+/* ---- Kartelat e eventeve (detyra 08) ----
+   Shkelim grid-in 3-kolonsh asimetrik te homepage me nje grid auto-fit
+   qe pershtatet, se ne faqen e eventeve mundemi me pas sa her kartela qe duam. */
+.events-grid.experience-grid {
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  align-items: stretch;
+}
+
+.events-grid .experience-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.events-grid .experience-image {
+  height: 230px;
+}
+
+/* Ngjyre e thjeshte sipas kategorise, se s'kena foto per sejcin event */
+.event-card-image {
+  background: radial-gradient(circle at 30% 25%, rgba(111, 145, 255, 0.35), transparent 65%), var(--color-deep);
+}
+
+.event-card-image[data-category="Planetarium"] {
+  background: radial-gradient(circle at 70% 30%, rgba(143, 131, 255, 0.35), transparent 65%), var(--color-deep);
+}
+
+.event-card-image[data-category="Solar astronomy"] {
+  background: radial-gradient(circle at 50% 20%, rgba(255, 180, 111, 0.3), transparent 65%), var(--color-deep);
+}
+
+.event-card-image[data-category="Workshop"] {
+  background: radial-gradient(circle at 40% 70%, rgba(111, 255, 200, 0.25), transparent 65%), var(--color-deep);
+}
+
+.event-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: 0.82rem;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.event-card-price {
+  color: var(--color-ice);
+  font-weight: 700;
+}
+
+.event-card-seats {
+  color: var(--color-dim);
+}
+
+.event-card-seats-full {
+  color: #ff8d8d;
+}
+
+.events-empty-state {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--color-dim);
+}
+
+@media (max-width: 576px) {
+  .events-filter-bar {
+    flex-direction: column;
+  }
+}
