@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // qetu shfaqen elementet kur afrohen ne ekran
+  // Reveal content as it enters the viewport.
   const revealItems = document.querySelectorAll(".reveal");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     revealItems.forEach((item) => observer.observe(item));
   }
 
-  // nese video nuk punon, e mshefim dhe mbetet background-i
+  // If the local video is unavailable, the poster/fallback still provides the hero visual.
   const heroVideo = document.querySelector(".hero-video");
   if (heroVideo) {
     heroVideo.addEventListener("error", () => {
@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// pjesa e planeteve, kur klikohet nje planet ndryshojne edhe te dhenat
+// Stable Solar System explorer. One delegated listener handles every visual and text selector.
 document.addEventListener("DOMContentLoaded", () => {
   const objects = {
     sun: { category: "OUR STAR", title: "The Sun", description: "At the heart of our Solar System, the Sun's gravity guides planets, moons, asteroids and comets. Its light reaches Earth in just over eight minutes.", factLabel: "DIAMETER", fact: "1.39 million km", detailLabel: "LIGHT TO EARTH", detail: "8 min 20 sec", note: "The Sun contains more than 99.8% of the Solar System's total mass." },
@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// qetu ndrrohen fotot edhe teksti te pjesa discover
+// Image-led discovery gallery: switch the featured cosmic scene and its story.
 document.addEventListener("DOMContentLoaded", () => {
   const stories = {
     galaxies: {
