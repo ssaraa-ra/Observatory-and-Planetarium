@@ -4,23 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050812">
-  <meta name="description" content="Explore upcoming observation nights, workshops and astronomy experiences.">
-  <title>Events — Observatory</title>
+  <meta name="description" content="Browse and book events at the National Observatory and Planetarium of Kosovo — observation nights, planetarium shows and workshops.">
+  <title>Events — National Observatory &amp; Planetarium of Kosovo</title>
+
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/events.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/motion.css">
+
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
   <script src="../js/main.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/events.js" defer></script>
 </head>
-<body>
+<body class="events-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header" id="site-header">
+
+  <header class="site-header" id="site-header">
     <a class="brand" href="../index.html" aria-label="National Observatory and Planetarium of Kosovo home">
       <span class="brand-symbol" aria-hidden="true">
         <svg viewBox="0 0 48 48" role="img">
@@ -44,27 +51,71 @@
       <a class="nav-link" href="../index.html">Home</a>
       <a class="nav-link is-active" href="events.html">Events</a>
       <a class="nav-link" href="discover.html">Discover</a>
-      <a class="nav-link" href="about.html#our-purpose">About AOK</a>
+      <a class="nav-link" href="../index.html#aok-story">About AOK</a>
       <a class="nav-link" href="contact.html">Contact</a>
     </nav>
 
     <div class="header-actions">
       <a class="login-link" href="login.html">Log in</a>
-      <a class="button button-header" href="events.html">
+      <a class="button button-header" href="booking.html">
         <span>Book a visit</span><span class="button-arrow" aria-hidden="true">↗</span>
       </a>
     </div>
   </header>
-  <main id="main-content" class="simple-page">
-    <div class="page-container">
-      <p class="eyebrow">OBSERVATORY / EVENTS</p>
-      <h1 class="simple-page-title">Events</h1>
-      <p class="simple-page-description">Explore upcoming observation nights, workshops and astronomy experiences.</p>
-      <p class="simple-page-note">THIS PAGE IS A STARTER PLACEHOLDER — WE'LL BUILD IT NEXT.</p>
-      <a class="text-link" href="../index.html">← Return to home</a>
-    </div>
+
+  <main id="main-content">
+    <!-- ===== HYRJA E FAQES (detyra 07) ===== -->
+    <section class="events-hero section-pad">
+      <div class="page-container">
+        <p class="eyebrow"><span>01</span> / EVENTS &amp; PROGRAMME</p>
+        <h1 class="events-hero-title">Your next night<br><span>under the stars.</span></h1>
+        <p class="section-description">Browse upcoming observation nights, planetarium shows and workshops, and reserve your tickets.</p>
+      </div>
+    </section>
+
+    <!-- ===== KERKIMI DHE FILTRIMI (detyra 09) ===== -->
+    <section class="events-filter-section">
+      <div class="page-container">
+        <div class="events-filter-bar" role="search" aria-label="Search and filter events">
+          <input
+            type="text"
+            id="event-search"
+            class="events-search-input"
+            placeholder="Search events…"
+            aria-label="Search events by name">
+
+          <select id="event-category-filter" class="events-filter-select" aria-label="Filter by category">
+            <option value="all">All categories</option>
+            <option value="Telescope observation">Telescope Observation</option>
+            <option value="Planetarium">Planetarium</option>
+            <option value="Solar astronomy">Solar Observation</option>
+            <option value="Workshop">Workshop</option>
+          </select>
+
+          <input
+            type="date"
+            id="event-date-filter"
+            class="events-filter-date"
+            aria-label="Filter by date">
+
+          <button type="button" id="event-filter-reset" class="button button-ghost">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KARTELAT E EVENTEVE (detyra 08) — gjenerohen nga js/events.js prej te dhanave te perbashketa ===== -->
+    <section class="experiences-section section-pad">
+      <div class="page-container">
+        <div class="events-grid experience-grid" id="events-grid" aria-live="polite">
+          <!-- Kartelat shtohen ketu nga events.js -->
+        </div>
+
+        <p class="events-empty-state" id="events-empty-state" hidden>No events match your search. Try a different filter.</p>
+      </div>
+    </section>
   </main>
-    <footer class="site-footer">
+
+  <footer class="site-footer">
     <div class="page-container footer-main">
       <div class="footer-brand-block">
         <a class="brand" href="../index.html">
@@ -76,8 +127,8 @@
         <p>Astronomy education, public outreach and opportunities to explore the night sky.</p>
         <p class="footer-institution">National Observatory &amp; Planetarium of Kosovo · Developed with Astronomy Outreach of Kosovo (AOK).</p>
       </div>
-      <div class="footer-column"><p class="footer-title">EXPLORE</p><a href="events.html">Events</a><a href="discover.html">Discover</a><a href="about.html#our-purpose">About AOK</a></div>
-      <div class="footer-column"><p class="footer-title">CONNECT</p><a href="contact.html">Contact</a><a href="login.html">Your account</a><a href="events.html">Explore events</a></div>
+      <div class="footer-column"><p class="footer-title">EXPLORE</p><a href="events.html">Events</a><a href="discover.html">Discover</a><a href="../index.html#aok-story">About AOK</a></div>
+      <div class="footer-column"><p class="footer-title">CONNECT</p><a href="contact.html">Contact</a><a href="login.html">Your account</a><a href="booking.html">Book tickets</a></div>
       <div class="footer-signoff"><span>LOOK UP.</span><span>THINK BIGGER.</span></div>
     </div>
     <div class="page-container footer-bottom">
