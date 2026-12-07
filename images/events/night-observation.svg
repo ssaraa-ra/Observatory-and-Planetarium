@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111d3c"/><stop offset="1" stop-color="#050914"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#7c9fff" stop-opacity=".55"/><stop offset="1" stop-color="#7c9fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#1b3154"/><stop offset="1" stop-color="#07101f"/></linearGradient>
+</defs>
+<rect width="1200" height="700" fill="url(#sky)"/><circle cx="820" cy="250" r="280" fill="url(#glow)"/>
+<g fill="#dce8ff" opacity=".85"><circle cx="130" cy="110" r="2"/><circle cx="250" cy="205" r="2"/><circle cx="370" cy="80" r="2"/><circle cx="510" cy="180" r="1.7"/><circle cx="640" cy="95" r="2"/><circle cx="980" cy="90" r="2"/><circle cx="1080" cy="210" r="1.8"/><circle cx="930" cy="380" r="2"/><circle cx="170" cy="340" r="1.6"/><circle cx="420" cy="330" r="1.5"/></g>
+<circle cx="835" cy="270" r="118" fill="#a9c4ff" opacity=".13"/><circle cx="835" cy="270" r="85" fill="#c7d8ff" opacity=".1"/>
+<path d="M0 530 Q180 440 360 520 T730 500 T1200 490 V700 H0Z" fill="url(#hill)"/>
+<g transform="translate(300 390)" fill="#070c18" stroke="#9bb8ff" stroke-width="8" stroke-linejoin="round">
+ <path d="M0 60 L150 5 L205 35 L55 100Z"/><path d="M170 28 L280 0 L300 34 L190 65Z"/><path d="M40 92 L5 235 M40 92 L105 235 M40 92 L42 245" fill="none" stroke-width="12"/><path d="M-5 238 H125" fill="none" stroke-width="12"/>
+</g>
+<text x="70" y="625" fill="#dce8ff" font-family="Arial,sans-serif" font-size="22" letter-spacing="7" opacity=".72">NIGHT SKY OBSERVATION</text>
+</svg>
