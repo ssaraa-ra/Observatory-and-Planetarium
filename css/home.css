@@ -4,7 +4,6 @@
 /* Pjesa e pare me videon dhe titullin */
 .hero {
   position: relative;
-  min-height: min(900px, 100svh);
   min-height: max(760px, 100svh);
   display: flex;
   align-items: center;
@@ -23,19 +22,21 @@
   object-fit: cover;
   opacity: .78;
 }
+/* Imazhi rezervë shfaqet nëse videoja nuk mund të ngarkohet.
 .hero-image-fallback {
   z-index: -5;
   background: #080d1b url("../assets/images/galaxy-poster.jpg") center/cover no-repeat;
-}
+} */
 .hero-vignette {
   z-index: -3;
-  background: linear-gradient(90deg, rgba(4,7,17,.96) 0%, rgba(4,7,17,.78) 39%, rgba(4,7,17,.22) 100%), linear-gradient(0deg, rgba(4,7,17,.82) 0%, transparent 36%, rgba(4,7,17,.3) 100%);
+  background:
+    linear-gradient(0deg, rgba(4, 7, 17, 0.52) 0%, transparent 36%, rgba(4, 7, 17, 0.14) 100%);
 }
+
 .hero-grain {
   z-index: -2;
-  opacity: .11;
+  opacity: 0.05;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
 }
 .hero-content {
   position: relative;
@@ -263,13 +264,13 @@
   filter: saturate(1.15);
 }
 .experience-image-meteor {
-  background-image: url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=85");
-}
-.experience-image-workshop {
-  background-image: url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85");
+  background-image: url("../assets/images/image_experiences1.jpg");
 }
 .experience-image-moon {
-  background-image: url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=85");
+  background-image: url("../assets/images/experience.jpg");
+}
+.experience-image-workshop {
+  background-image: url("../assets/images/planetarium-experience.png");
 }
 .image-number {
   position: absolute;
@@ -333,13 +334,7 @@
   isolation: isolate;
   background: var(--color-deep);
 }
-.discover-backdrop {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(5,8,18,.97) 0%, rgba(5,8,18,.78) 48%, rgba(5,8,18,.18) 100%), linear-gradient(0deg, rgba(5,8,18,.42), transparent), url("https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=2000&q=85") center/cover;
-  transform: scale(1.03);
-}
+
 .discover-content {
   padding-block: 125px;
 }
@@ -423,236 +418,38 @@
   width: 1050px;
   height: 1050px;
 }
-/* v4 additions — art-directed celestial atlas, editorial feature and visit journey */
-/* Pjesa ku shfaqen planetet */
-.atlas-section {
-  position: relative;
-  overflow: hidden;
-  background: #070c19;
-}
-.atlas-section::before {
-  content: "";
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  right: -270px;
-  top: 10%;
-  border: 1px solid rgba(137,169,238,.09);
-  border-radius: 50%;
-  box-shadow: 0 0 0 55px rgba(137,169,238,.025),0 0 0 110px rgba(137,169,238,.018);
-  pointer-events: none;
-}
-.atlas-heading,.journey-heading {
+/* Titulli dhe përshkrimi i seksionit të Sistemit Diellor. */
+.atlas-heading {
   display: flex;
   justify-content: space-between;
   align-items: end;
   gap: 50px;
   margin-bottom: 58px;
 }
-.atlas-heading h2,.journey-heading h2 {
+.atlas-heading h2 {
   margin: 0;
-  font-size: clamp(3.1rem,6vw,5.8rem);
+  font-size: clamp(3.1rem, 6vw, 5.8rem);
   line-height: .99;
   letter-spacing: -.055em;
 }
-.atlas-heading h2 span,.journey-heading h2 span {
+.atlas-heading h2 span {
   color: var(--color-ice);
 }
-.atlas-heading>p,.journey-heading>p {
+.atlas-heading > p {
   max-width: 330px;
   margin: 0 0 5px;
   color: var(--color-muted);
   font-size: .86rem;
   line-height: 1.9;
 }
-/* Ketu perdoret grid per me nda planetet nga pershkrimi */
-.atlas-stage {
-  display: grid;
-  grid-template-columns: minmax(0,1.35fr) minmax(300px,.65fr);
-  min-height: 565px;
-  position: relative;
-}
-.atlas-sky {
-  position: relative;
-  min-height: 565px;
-  overflow: hidden;
-  isolation: isolate;
-  background: radial-gradient(ellipse at 53% 51%,rgba(43,76,148,.23),transparent 42%),radial-gradient(ellipse at 23% 78%,rgba(76,54,130,.15),transparent 38%),#050916;
-}
-.atlas-sky::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg,transparent 65%,rgba(5,9,22,.65));
-  pointer-events: none;
-}
-.atlas-stars {
-  position: absolute;
-  inset: 0;
-  opacity: .6;
-  background-image: radial-gradient(1px 1px at 12% 23%,#d9e7ff 99%,transparent),radial-gradient(1px 1px at 24% 76%,#d9e7ff 99%,transparent),radial-gradient(1.5px 1.5px at 68% 18%,#d9e7ff 99%,transparent),radial-gradient(1px 1px at 82% 62%,#d9e7ff 99%,transparent),radial-gradient(1px 1px at 42% 39%,#d9e7ff 99%,transparent),radial-gradient(1px 1px at 91% 35%,#d9e7ff 99%,transparent);
-  background-size: 270px 220px;
-}
-.atlas-coordinate {
-  position: absolute;
-  z-index: 3;
-  color: rgba(204,220,250,.42);
-  font-size: .52rem;
-  letter-spacing: .18em;
-}
-.atlas-coordinate-top {
-  top: 27px;
-  left: 30px;
-}
-.atlas-coordinate-bottom {
-  bottom: 26px;
-  left: 30px;
-}
-.atlas-orbit {
-  position: absolute;
-  left: 49%;
-  top: 51%;
-  border: 1px solid rgba(173,198,245,.18);
-  border-radius: 50%;
-  transform: translate(-50%,-50%) rotate(-27deg);
-}
-.atlas-orbit-one {
-  width: 260px;
-  height: 170px;
-}
-.atlas-orbit-two {
-  width: 440px;
-  height: 290px;
-}
-.atlas-orbit-three {
-  width: 630px;
-  height: 410px;
-  border-style: dashed;
-  border-color: rgba(173,198,245,.12);
-}
-.atlas-sun {
-  position: absolute;
-  left: 49%;
-  top: 51%;
-  width: 112px;
-  height: 112px;
-  transform: translate(-50%,-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%,#fff6d7 0 5%,#f7c77c 20%,#c16e72 49%,#5d4a87 72%,transparent 74%);
-  box-shadow: 0 0 35px rgba(246,182,121,.45),0 0 110px rgba(103,130,228,.25);
-}
-.atlas-sun::after {
-  content: "";
-  position: absolute;
-  inset: -18px;
-  border: 1px solid rgba(240,205,157,.18);
-  border-radius: 50%;
-}
-.atlas-planet {
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px;
-  border: 0;
-  background: none;
-  color: rgba(226,236,255,.58);
-  font: 600 .52rem var(--font-body);
-  letter-spacing: .15em;
-  cursor: pointer;
-  transition: transform .3s,color .3s;
-}
-.atlas-planet span {
-  display: block;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  box-shadow: 0 0 24px rgba(126,166,255,.2),inset -8px -6px 13px rgba(0,0,0,.5);
-  transition: box-shadow .3s,transform .3s;
-}
-.atlas-planet i {
-  font-style: normal;
-}
-.atlas-planet:hover,.atlas-planet.is-selected {
-  color: #fff;
-  transform: scale(1.08);
-}
-.atlas-planet.is-selected span {
-  box-shadow: 0 0 0 7px rgba(174,202,255,.09),0 0 28px rgba(126,166,255,.42),inset -8px -6px 13px rgba(0,0,0,.5);
-}
-.atlas-moon {
-  left: 17%;
-  top: 28%;
-  flex-direction: row-reverse;
-}
-.atlas-moon span {
-  background: radial-gradient(circle at 30% 30%,#e7e6df,#8e96a6 55%,#424c62);
-}
-.atlas-mars {
-  left: 68%;
-  top: 20%;
-}
-.atlas-mars span {
-  background: radial-gradient(circle at 30% 28%,#ffc39a,#c65d42 55%,#542d39);
-  width: 25px;
-  height: 25px;
-}
-.atlas-jupiter {
-  left: 68%;
-  top: 72%;
-}
-.atlas-jupiter span {
-  width: 49px;
-  height: 49px;
-  background: repeating-linear-gradient(0deg,#b88c72 0 5px,#e4c5a3 6px 10px,#8a625b 11px 14px);
-}
-.atlas-crosshair {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border: 1px solid rgba(192,213,255,.48);
-  border-radius: 50%;
-}
-.atlas-crosshair-one {
-  left: 15%;
-  top: 67%;
-}
-.atlas-crosshair-two {
-  right: 12%;
-  top: 38%;
-}
-.atlas-info {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 55px 0 48px 55px;
-  background: linear-gradient(90deg,#0a1123,#0a1123 75%,#080e1d);
-}
+
+/* Etiketat dhe faktet përdoren edhe në panelin e planetëve. */
 .atlas-index {
   margin: 0 0 20px;
   color: var(--color-blue-bright);
   font-size: .58rem;
   font-weight: 700;
   letter-spacing: .17em;
-}
-.atlas-info h3 {
-  margin: 0 0 18px;
-  font-size: clamp(2.8rem,4vw,4.5rem);
-  font-weight: 500;
-  letter-spacing: -.05em;
-}
-.atlas-info h3 span {
-  color: var(--color-ice);
-}
-.atlas-info>p:not(.atlas-index) {
-  max-width: 360px;
-  margin: 0 0 28px;
-  color: var(--color-muted);
-  font-size: .85rem;
-  line-height: 1.95;
 }
 .atlas-fact {
   display: flex;
@@ -671,350 +468,25 @@
   color: #eaf1ff;
   font: 500 1rem var(--font-display);
 }
-.atlas-selector {
-  display: flex;
-  gap: 20px;
-  width: 100%;
-  margin-top: 43px;
-  padding-top: 18px;
-  border-top: 1px solid var(--color-line);
-}
-.atlas-tab {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: rgba(201,216,245,.42);
-  font: 500 .68rem var(--font-body);
-  cursor: pointer;
-  transition: color .2s;
-}
-.atlas-tab span {
-  margin-right: 6px;
-  color: rgba(201,216,245,.35);
-  font-size: .55rem;
-}
-.atlas-tab.is-active,.atlas-tab:hover {
-  color: #fff;
-}
-.atlas-tab.is-active span {
-  color: var(--color-blue-bright);
-}
-/* Pjesa me foton e galaktikes */
-.cosmic-feature {
-  position: relative;
-  min-height: 740px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  isolation: isolate;
-  background: #060a16;
-}
-.cosmic-image {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  background: linear-gradient(90deg,rgba(5,8,18,.97) 0%,rgba(5,8,18,.83) 42%,rgba(5,8,18,.2) 100%),linear-gradient(0deg,rgba(5,8,18,.45),transparent 40%),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2200&q=90") center 46%/cover;
-  transform: scale(1.02);
-}
-.cosmic-feature::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: radial-gradient(ellipse at 80% 50%,rgba(92,107,197,.12),transparent 42%);
-  pointer-events: none;
-}
-.cosmic-image-caption {
-  position: absolute;
-  right: 32px;
-  bottom: 34px;
-  color: rgba(225,235,255,.55);
-  font-size: .52rem;
-  letter-spacing: .18em;
-  writing-mode: vertical-rl;
-}
-.cosmic-feature-inner {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.cosmic-copy {
-  max-width: 640px;
-  padding-block: 130px;
-}
-.cosmic-overline {
-  margin: 43px 0 12px;
-  color: var(--color-blue-bright);
-  font-size: .58rem;
-  font-weight: 700;
-  letter-spacing: .19em;
-}
-.cosmic-copy h2 {
-  margin: 0 0 26px;
-  font-size: clamp(4.3rem,8vw,7.8rem);
-  line-height: .9;
-  letter-spacing: -.065em;
-}
-.cosmic-copy h2 em {
-  color: var(--color-ice);
-  font-style: normal;
-}
-.cosmic-copy>p:not(.eyebrow):not(.cosmic-overline) {
-  max-width: 465px;
-  margin: 0 0 30px;
-  color: rgba(222,232,251,.75);
-  font-size: .88rem;
-  line-height: 2;
-}
-.cosmic-side-note {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  margin-right: 5%;
-  color: rgba(219,231,255,.48);
-  font: 500 .65rem var(--font-display);
-}
-.cosmic-side-note i {
-  width: 1px;
-  height: 105px;
-  background: linear-gradient(transparent,rgba(189,211,255,.65),transparent);
-}
-.visit-journey {
-  position: relative;
-  overflow: hidden;
-  background: #080d1a;
-}
-.journey-heading {
-  margin-bottom: 75px;
-}
-.journey-track {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 48px;
-}
-.journey-track::before {
-  content: "";
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 42%;
-  height: 1px;
-  background: linear-gradient(90deg,transparent,rgba(150,183,245,.38),rgba(150,183,245,.38),transparent);
-}
-.journey-stop {
-  position: relative;
-  z-index: 1;
-}
-.journey-stop-two {
-  margin-top: 80px;
-}
-.journey-stop-three {
-  margin-top: 25px;
-}
-.journey-photo {
-  position: relative;
-  height: 310px;
-  margin-bottom: 25px;
-  overflow: hidden;
-  background-position: center;
-  background-size: cover;
-}
-.journey-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg,rgba(4,8,18,.5),transparent 60%);
-  transition: opacity .35s;
-}
-.journey-stop:hover .journey-photo::after {
-  opacity: .45;
-}
-.journey-photo-one {
-  background-image: url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85");
-}
-.journey-photo-two {
-  background-image: url("https://images.unsplash.com/photo-1543722530-d2c3201371e7?auto=format&fit=crop&w=900&q=85");
-}
-.journey-photo-three {
-  background-image: url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85");
-}
-.journey-photo-label {
-  position: absolute;
-  z-index: 1;
-  left: 20px;
-  bottom: 18px;
-  color: rgba(255,255,255,.78);
-  font-size: .52rem;
-  letter-spacing: .17em;
-}
-.journey-number {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-  color: var(--color-blue-bright);
-  font-size: .56rem;
-  font-weight: 700;
-  letter-spacing: .16em;
-}
-.journey-number i {
-  display: inline-block;
-  width: 24px;
-  height: 1px;
-  background: rgba(150,183,245,.55);
-}
-.journey-copy h3 {
-  max-width: 290px;
-  margin: 0 0 12px;
-  font: 500 1.45rem var(--font-display);
-}
-.journey-copy p {
-  max-width: 340px;
-  margin: 0;
-  color: var(--color-muted);
-  font-size: .78rem;
-  line-height: 1.9;
-}
-.journey-orbit {
-  position: absolute;
-  left: 50%;
-  top: 36%;
-  width: 68px;
-  height: 68px;
-  border: 1px solid rgba(174,199,246,.3);
-  border-radius: 50%;
-  transform: translate(-50%,-50%);
-  pointer-events: none;
-}
-.journey-orbit span {
-  position: absolute;
-  left: 50%;
-  top: -3px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-ice);
-  box-shadow: 0 0 12px var(--color-ice);
-}
-@media (max-width:900px) {
-  .atlas-stage {
-    grid-template-columns: 1fr;
-  }
-  .atlas-sky {
-    min-height: 480px;
-  }
-  .atlas-info {
-    padding: 42px;
-  }
-  .atlas-heading,.journey-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 24px;
-  }
-  .journey-track {
-    gap: 25px;
-  }
-  .journey-photo {
-    height: 240px;
-  }
-  .journey-stop-two,.journey-stop-three {
-    margin-top: 35px;
-  }
-}
-@media (max-width:600px) {
-  .atlas-heading h2,.journey-heading h2 {
-    font-size: clamp(2.8rem,13vw,4.3rem);
-  }
-  .atlas-sky {
-    min-height: 360px;
-  }
-  .atlas-orbit-one {
-    width: 190px;
-    height: 125px;
-  }
-  .atlas-orbit-two {
-    width: 320px;
-    height: 210px;
-  }
-  .atlas-orbit-three {
-    width: 450px;
-    height: 300px;
-  }
-  .atlas-sun {
-    width: 75px;
-    height: 75px;
-  }
-  .atlas-moon {
-    left: 4%;
-    top: 24%;
-  }
-  .atlas-mars {
-    left: 67%;
-    top: 13%;
-  }
-  .atlas-jupiter {
-    left: 65%;
-    top: 72%;
-  }
-  .atlas-coordinate {
-    font-size: .42rem;
-  }
-  .atlas-coordinate-bottom {
-    max-width: 220px;
-    line-height: 1.6;
-  }
-  .atlas-info {
-    padding: 34px 24px;
-  }
-  .atlas-selector {
-    gap: 13px;
-    margin-top: 32px;
-  }
-  .atlas-tab {
-    font-size: .62rem;
-  }
-  .cosmic-feature {
-    min-height: 680px;
-  }
-  .cosmic-image {
-    background-position: 60% center;
-  }
-  .cosmic-copy {
-    padding-block: 95px;
-  }
-  .cosmic-copy h2 {
-    font-size: clamp(3.8rem,16vw,5.5rem);
-  }
-  .cosmic-overline {
-    margin-top: 32px;
-  }
-  .cosmic-side-note,.cosmic-image-caption {
-    display: none;
-  }
-  .journey-track {
-    grid-template-columns: 1fr;
-    gap: 45px;
-  }
-  .journey-track::before,.journey-orbit {
-    display: none;
-  }
-  .journey-stop-two,.journey-stop-three {
-    margin-top: 0;
-  }
-  .journey-photo {
-    height: 280px;
-  }
-  .journey-copy h3 {
-    max-width: none;
-  }
-}
-/* v5 art direction — larger celestial atlas, image-led discovery and a cinematic close */
+
+/* Pamja aktuale e seksionit të Sistemit Diellor. */
 .atlas-section {
+  position: relative;
+  overflow: hidden;
   padding-block: clamp(110px, 12vw, 170px);
   background: radial-gradient(ellipse at 78% 48%, rgba(45,75,145,.13), transparent 44%), #070c19;
+}
+.atlas-section::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  right: -270px;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(137,169,238,.09);
+  border-radius: 50%;
+  box-shadow: 0 0 0 55px rgba(137,169,238,.025), 0 0 0 110px rgba(137,169,238,.018);
+  pointer-events: none;
 }
 .atlas-heading {
   margin-bottom: 68px;
@@ -1026,165 +498,7 @@
   max-width: 390px;
   font-size: .92rem;
 }
-.atlas-stage {
-  grid-template-columns: minmax(0, 1.55fr) minmax(310px, .7fr);
-  min-height: 690px;
-}
-.atlas-sky {
-  min-height: 690px;
-  background: radial-gradient(ellipse at 48% 48%, rgba(54,88,166,.32), transparent 46%), radial-gradient(ellipse at 20% 84%, rgba(87,55,140,.2), transparent 38%), #040815;
-}
-.atlas-orbit-one {
-  width: 340px;
-  height: 220px;
-}
-.atlas-orbit-two {
-  width: 570px;
-  height: 370px;
-}
-.atlas-orbit-three {
-  width: 800px;
-  height: 520px;
-}
-.atlas-sun {
-  width: 145px;
-  height: 145px;
-}
-.atlas-planet span {
-  width: 62px;
-  height: 62px;
-}
-.atlas-moon {
-  left: 11%;
-  top: 22%;
-}
-.atlas-moon span {
-  background: radial-gradient(circle at 30% 30%, #f3f0e7, #9ba3b1 55%, #424c62);
-}
-.atlas-mars {
-  left: 72%;
-  top: 17%;
-}
-.atlas-mars span {
-  width: 48px;
-  height: 48px;
-}
-.atlas-jupiter {
-  left: 67%;
-  top: 72%;
-}
-.atlas-jupiter span {
-  width: 82px;
-  height: 82px;
-}
-.atlas-saturn {
-  left: 13%;
-  top: 72%;
-  flex-direction: row-reverse;
-}
-.atlas-saturn span {
-  width: 70px;
-  height: 70px;
-  position: relative;
-  background: radial-gradient(circle at 32% 28%, #f1d8a9, #b18d67 60%, #604b4c);
-}
-.atlas-saturn span::after {
-  content: "";
-  position: absolute;
-  left: -18px;
-  right: -18px;
-  top: 25px;
-  height: 18px;
-  border: 5px solid rgba(214,190,153,.82);
-  border-left-color: rgba(214,190,153,.3);
-  border-right-color: rgba(214,190,153,.45);
-  border-radius: 50%;
-  transform: rotate(-20deg);
-}
-.atlas-info {
-  padding: 65px 0 55px 58px;
-}
-.atlas-info h3 {
-  font-size: clamp(3.3rem, 4.7vw, 5.1rem);
-}
-.atlas-info > p:not(.atlas-index) {
-  font-size: .9rem;
-  line-height: 2;
-}
-.atlas-selector {
-  flex-wrap: wrap;
-  gap: 17px 22px;
-  margin-top: 48px;
-}
-.atlas-tab {
-  font-size: .72rem;
-}
-/* The visit section keeps its story, but uses a more editorial, staggered rhythm. */
-.visit-journey {
-  padding-block: clamp(105px, 11vw, 155px);
-  background: linear-gradient(180deg, #080d1a, #060b17);
-}
-.journey-heading {
-  margin-bottom: 88px;
-}
-.journey-heading h2 {
-  font-size: clamp(3.6rem, 7vw, 6.6rem);
-}
-.journey-heading > p {
-  max-width: 380px;
-  font-size: .9rem;
-}
-.journey-track {
-  grid-template-columns: 1.08fr .92fr 1.08fr;
-  gap: clamp(25px, 4vw, 62px);
-}
-.journey-stop-one {
-  margin-top: 0;
-}
-.journey-stop-two {
-  margin-top: 118px;
-}
-.journey-stop-three {
-  margin-top: 35px;
-}
-.journey-photo {
-  height: clamp(270px, 29vw, 410px);
-  margin-bottom: 29px;
-}
-.journey-stop-one .journey-photo {
-  height: clamp(320px, 34vw, 470px);
-}
-.journey-stop-two .journey-photo {
-  height: clamp(250px, 26vw, 360px);
-}
-.journey-photo::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 12px;
-  border: 1px solid rgba(218,232,255,.23);
-  pointer-events: none;
-}
-.journey-photo-label {
-  z-index: 2;
-  left: 28px;
-  bottom: 27px;
-}
-.journey-copy h3 {
-  font-size: clamp(1.35rem, 1.8vw, 1.75rem);
-}
-.journey-copy p {
-  font-size: .82rem;
-  line-height: 2;
-}
-.journey-track::before {
-  top: 45%;
-}
-.journey-orbit {
-  top: 40%;
-  width: 88px;
-  height: 88px;
-}
+
 /* Interactive image-led discovery gallery. */
 .discover-section {
   min-height: 850px;
@@ -1277,13 +591,13 @@
   transform: translateY(-3px);
 }
 .discover-thumb-galaxy {
-  background-image: url("https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=400&q=80");
+  background-image: url(../assets/images/galaxy.jpg);
 }
 .discover-thumb-nebula {
-  background-image: url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=400&q=80");
+  background-image: url(../assets/images/nebula.jpg);
 }
 .discover-thumb-planet {
-  background-image: url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=400&q=80");
+  background-image: url(../assets/images/planets.jpg);
 }
 .discover-art {
   position: relative;
@@ -1321,13 +635,13 @@
   transform: scale(1);
 }
 .discover-art-galaxies {
-  background-image: url("https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&w=1400&q=90");
+  background-image: url("../assets/images/galaxy.jpg");
 }
 .discover-art-nebulae {
-  background-image: url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=90");
+  background-image: url("../assets/images/nebula.jpg");
 }
 .discover-art-planets {
-  background-image: url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1400&q=90");
+  background-image: url("../assets/images/planets.jpg");
 }
 .discover-art-index, .discover-art-caption {
   position: absolute;
@@ -1352,7 +666,7 @@
 }
 /* Final invitation becomes a visual destination, not a plain centred block. */
 .closing-section {
-  min-height: 700px;
+  min-height: 500px;
   display: flex;
   align-items: center;
   text-align: left;
@@ -1363,8 +677,23 @@
   position: absolute;
   z-index: -2;
   inset: 0;
-  background: linear-gradient(90deg, rgba(4,7,17,.97) 0%, rgba(4,7,17,.82) 47%, rgba(4,7,17,.18) 100%), linear-gradient(0deg, rgba(4,7,17,.65), transparent 55%), url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2200&q=85") center 48%/cover;
-  opacity: .78;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(4, 7, 17, .85) 0%,
+      rgba(4, 7, 17, .35) 15%,
+      transparent 38%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(4,7,17,.97) 0%,
+      rgba(4,7,17,.82) 47%,
+      rgba(4,7,17,.18) 100%
+    ),
+    linear-gradient(0deg, rgba(4,7,17,.65), transparent 55%),
+    url(../assets/images/observatori3.jpg) center 48%/cover;
+
+  opacity: 1;
 }
 .closing-content {
   align-items: flex-start;
@@ -1413,31 +742,13 @@
   width: 1250px;
   height: 1250px;
 }
-.closing-glow {
-  left: auto;
-  right: 5%;
-  bottom: -180px;
-  transform: none;
-}
+
 @media (max-width: 900px) {
-  .atlas-stage {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-  .atlas-sky {
-    min-height: 620px;
-  }
-  .atlas-info {
-    padding: 48px;
-  }
   .discover-content {
     grid-template-columns: 1fr;
   }
   .discover-art {
     min-height: 520px;
-  }
-  .journey-track {
-    gap: 25px;
   }
 }
 @media (max-width: 600px) {
@@ -1446,89 +757,6 @@
   }
   .atlas-heading h2 {
     font-size: clamp(3rem, 13vw, 4.5rem);
-  }
-  .atlas-sky {
-    min-height: 430px;
-  }
-  .atlas-orbit-one {
-    width: 210px;
-    height: 140px;
-  }
-  .atlas-orbit-two {
-    width: 350px;
-    height: 230px;
-  }
-  .atlas-orbit-three {
-    width: 490px;
-    height: 320px;
-  }
-  .atlas-sun {
-    width: 82px;
-    height: 82px;
-  }
-  .atlas-planet span {
-    width: 42px;
-    height: 42px;
-  }
-  .atlas-mars span {
-    width: 34px;
-    height: 34px;
-  }
-  .atlas-jupiter span {
-    width: 56px;
-    height: 56px;
-  }
-  .atlas-saturn span {
-    width: 48px;
-    height: 48px;
-  }
-  .atlas-saturn span::after {
-    top: 17px;
-    height: 12px;
-    border-width: 3px;
-    left: -12px;
-    right: -12px;
-  }
-  .atlas-moon {
-    left: 1%;
-    top: 22%;
-  }
-  .atlas-mars {
-    left: 68%;
-    top: 10%;
-  }
-  .atlas-jupiter {
-    left: 64%;
-    top: 72%;
-  }
-  .atlas-saturn {
-    left: 2%;
-    top: 73%;
-  }
-  .atlas-coordinate {
-    font-size: .39rem;
-  }
-  .atlas-info {
-    padding: 35px 24px;
-  }
-  .atlas-selector {
-    gap: 15px;
-  }
-  .journey-heading {
-    margin-bottom: 52px;
-  }
-  .journey-track {
-    grid-template-columns: 1fr;
-    gap: 42px;
-  }
-  .journey-stop-two,.journey-stop-three {
-    margin-top: 0;
-  }
-  .journey-photo,.journey-stop-one .journey-photo,.journey-stop-two .journey-photo {
-    height: 280px;
-  }
-  .journey-track::before,.journey-orbit {
-    display: none;
   }
   .discover-section {
     min-height: 0;
@@ -1582,7 +810,10 @@
     right: -520px;
   }
 }
-/* v7 refinement — more character in the introduction, a stable solar explorer. */
+/* Përmirësime vizuale të faqes kryesore dhe stilimi i eksploruesit të Sistemit Diellor. */
+
+/* Këtu fillon pamja interaktive e Sistemit Diellor. */
+
 .hero-coordinate {
   display: none;
 }
@@ -1721,6 +952,7 @@
 .atlas-section {
   overflow: hidden;
 }
+/* Paneli kryesor: harta në njërën anë dhe informacioni në anën tjetër. */
 .solar-explorer {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(310px, .7fr);
@@ -1729,6 +961,7 @@
   background: #060b18;
   box-shadow: 0 32px 90px rgba(0,0,0,.2);
 }
+/* Harta vendos Diellin në qendër dhe planetët rreth tij. */
 .solar-map {
   position: relative;
   min-height: 660px;
@@ -1772,6 +1005,7 @@
 .solar-map-label-bottom {
   bottom: 25px;
 }
+/* Orbitat janë elipsa dekorative; pozicionet nuk paraqesin distanca reale. */
 .solar-orbit {
   position: absolute;
   z-index: 2;
@@ -1811,7 +1045,8 @@
   --orbit-w: 93%;
   border-color: rgba(173,198,245,.1);
 }
-.solar-sun,.solar-planet {
+.solar-sun,/* Çdo planet është buton. Madhësia, ngjyra dhe pozicioni caktohen te klasat e veçanta. */
+.solar-planet {
   position: absolute;
   z-index: 5;
   display: flex;
@@ -1984,6 +1219,7 @@
   background: rgba(225,205,175,.65);
   box-shadow: 36px 22px 0 rgba(225,205,175,.35), 88px -5px 0 rgba(225,205,175,.5), 143px 38px 0 rgba(225,205,175,.42), 190px 15px 0 rgba(225,205,175,.35), 240px 49px 0 rgba(225,205,175,.5), 300px 20px 0 rgba(225,205,175,.35), 345px 55px 0 rgba(225,205,175,.42);
 }
+/* Paneli i të dhënave përditësohet nga JavaScript kur zgjidhet një trup qiellor. */
 .solar-detail {
   display: flex;
   flex-direction: column;
@@ -2083,6 +1319,7 @@
   color: rgba(190,211,248,.4);
   font-size: .45rem;
 }
+/* Lista poshtë hartës ofron një mënyrë të dytë për të zgjedhur planetët. */
 .solar-planet-index {
   margin-top: 25px;
   padding: 20px 24px 18px;
@@ -2122,6 +1359,7 @@
 .solar-index-list button.is-active i {
   color: var(--color-ice);
 }
+/* Në ekrane më të vogla, harta dhe paneli vendosen njëri poshtë tjetrit. */
 @media (max-width: 1050px) {
   .intro-editorial {
     gap: 45px;
@@ -2139,6 +1377,7 @@
     padding: 38px;
   }
 }
+/* Në telefon zvogëlohen elementet dhe fshihen emrat pranë planetëve. */
 @media (max-width: 700px) {
   .intro-section {
     padding-bottom: 30px;
@@ -2208,7 +1447,7 @@
     transition: none !important;
   }
 }
-/* e shtume ma vone */
+/* Seksioni që prezanton punën dhe historinë e AOK-ut. */
 .aok-story-section {
   position: relative;
   overflow: hidden;
