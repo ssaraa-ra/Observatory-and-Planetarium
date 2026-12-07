@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#17203b"/><stop offset="1" stop-color="#090d1a"/></linearGradient><radialGradient id="sun"><stop stop-color="#fff4c7"/><stop offset=".45" stop-color="#ffbd75"/><stop offset="1" stop-color="#ff8c52" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="700" fill="url(#sky)"/><circle cx="820" cy="270" r="230" fill="url(#sun)"/><circle cx="820" cy="270" r="118" fill="#ffc27e"/>
-<g stroke="#ffdfa9" stroke-width="5" opacity=".55"><path d="M820 90v-45M820 495v-45M640 270h-45M1045 270h-45M692 142l-34-34M982 398l-34-34M950 142l34-34M690 398l-34 34"/></g>
-<path d="M0 560 Q260 500 470 570 T900 550 T1200 565 V700 H0Z" fill="#0a1425"/>
-<g transform="translate(250 405)" fill="#070b16" stroke="#b7c9ff" stroke-width="7" stroke-linejoin="round"><path d="M0 30 L190 0 L220 38 L25 70Z"/><path d="M190 8 L310 -10 L330 25 L215 48Z"/><path d="M80 62 L35 235 M80 62 L145 235 M80 62 L82 235" fill="none" stroke-width="11"/><path d="M10 238 H170" fill="none" stroke-width="11"/></g>
-<text x="70" y="625" fill="#f7dfc7" font-family="Arial,sans-serif" font-size="22" letter-spacing="7" opacity=".78">SOLAR OBSERVATION</text>
-</svg>
