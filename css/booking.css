@@ -1,0 +1,28 @@
+/* =================================
+   FAQJA E REZERVIMIT (forma publike per rezervim)
+   Rishfrytezon shumicen nga .simple-page, .auth-card dhe .demo-form,
+   te definume tashma ne pages.css / demo-platform.css. Ketu shtohen
+   veç disa detaje te vogla.
+================================= */
+
+.booking-card {
+  max-width: 560px;
+  margin: 46px auto 0;
+}
+
+.booking-card .auth-card-heading p {
+  margin-bottom: 0;
+}
+
+.booking-card .auth-card-heading a {
+  color: var(--color-ice);
+}
+
+.booking-form .profile-line {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.booking-form .profile-line:last-of-type {
+  border-bottom: none;
+  margin-bottom: 4px;
+}
