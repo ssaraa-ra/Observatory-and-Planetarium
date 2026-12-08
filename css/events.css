@@ -131,6 +131,12 @@
   font-weight: 700;
 }
 
+.event-card-price small {
+  color: var(--color-dim);
+  font-size: .66rem;
+  font-weight: 400;
+}
+
 .event-card-seats {
   color: var(--color-dim);
 }
