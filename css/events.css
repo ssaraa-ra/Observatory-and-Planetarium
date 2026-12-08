@@ -47,63 +47,83 @@
 .events-filter-date:focus {
   outline: none;
   border-color: var(--color-ice);
-}
-
-.events-search-input {
-  flex: 2 1 220px;
-}
-
-.events-filter-select,
-.events-filter-date {
-  flex: 1 1 160px;
+  box-shadow: 0 0 0 3px rgba(145, 174, 255, .1);
 }
 
 .events-filter-bar .button {
-  flex: 0 0 auto;
+  min-height: 48px;
+  white-space: nowrap;
 }
 
-/* ---- Kartelat e eventeve (detyra 08) ----
-   Shkelim grid-in 3-kolonsh asimetrik te homepage me nje grid auto-fit
-   qe pershtatet, se ne faqen e eventeve mundemi me pas sa her kartela qe duam. */
+.events-results-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 22px;
+  color: var(--color-dim);
+  font-size: .62rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
 .events-grid.experience-grid {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
+  gap: 48px 24px;
 }
 
 .events-grid .experience-card {
   display: flex;
+  min-width: 0;
   flex-direction: column;
 }
 
 .events-grid .experience-image {
-  height: 230px;
+  height: clamp(210px, 24vw, 280px);
+  overflow: hidden;
+  background: var(--color-deep);
 }
 
-/* Ngjyre e thjeshte sipas kategorise, se s'kena foto per sejcin event */
-.event-card-image {
-  background: radial-gradient(circle at 30% 25%, rgba(111, 145, 255, 0.35), transparent 65%), var(--color-deep);
+.event-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.82) saturate(1.08);
+  transition: transform .65s var(--ease-out), filter .3s ease;
 }
 
-.event-card-image[data-category="Planetarium"] {
-  background: radial-gradient(circle at 70% 30%, rgba(143, 131, 255, 0.35), transparent 65%), var(--color-deep);
+.event-card:hover .event-card-image img {
+  transform: scale(1.045);
+  filter: brightness(.92) saturate(1.15);
 }
 
-.event-card-image[data-category="Solar astronomy"] {
-  background: radial-gradient(circle at 50% 20%, rgba(255, 180, 111, 0.3), transparent 65%), var(--color-deep);
+.event-card-image .experience-label,
+.event-card-image .image-arrow {
+  z-index: 1;
 }
 
-.event-card-image[data-category="Workshop"] {
-  background: radial-gradient(circle at 40% 70%, rgba(111, 255, 200, 0.25), transparent 65%), var(--color-deep);
+.event-card .experience-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.event-card .experience-description {
+  min-height: 3.2em;
+  overflow-wrap: anywhere;
 }
 
 .event-card-meta {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-start;
+  gap: 8px 18px;
   width: 100%;
-  font-size: 0.82rem;
-  margin-top: auto;
+  margin: 8px 0 18px;
   padding-top: 8px;
+  font-size: .82rem;
 }
 
 .event-card-price {
