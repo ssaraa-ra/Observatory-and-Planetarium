@@ -114,6 +114,30 @@
     </section>
   </main>
 
+  <!-- Popup (dialog i native-ve HTML) me detajet e eventit -->
+  <dialog class="event-dialog" id="event-dialog" aria-labelledby="event-dialog-title">
+    <button class="event-dialog-close" type="button" data-dialog-close aria-label="Close event details">×</button>
+    <div class="event-dialog-layout">
+      <div class="event-dialog-visual">
+        <img id="event-dialog-image" src="../assets/images/events/night-observation.svg" alt="">
+      </div>
+      <div class="event-dialog-content">
+        <p class="eyebrow" id="event-dialog-category">EVENT CATEGORY</p>
+        <p class="event-dialog-date" id="event-dialog-date"></p>
+        <h2 id="event-dialog-title">Event title</h2>
+        <p id="event-dialog-description"></p>
+        <div class="event-dialog-facts">
+          <div><span>Availability</span><strong id="event-dialog-availability"></strong></div>
+          <div><span>Ticket price</span><strong id="event-dialog-price"></strong></div>
+        </div>
+        <button class="button button-primary event-dialog-book" id="event-dialog-book" type="button">
+          <span id="event-dialog-book-label">Continue to booking</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <div class="page-container footer-main">
       <div class="footer-brand-block">
