@@ -3,6 +3,34 @@
   const DATA_KEY = "observatoryDemoData";
   const SESSION_KEY = "observatoryDemoSession";
 
+  // Cmimet jane shembull per demonstrimin e projektit, jo tarifa zyrtare.
+  function getEventPrice(event) {
+    if (event && event.price !== undefined && event.price !== null &&
+        Number.isFinite(Number(event.price)) && Number(event.price) >= 0) {
+      return Number(event.price);
+    }
+
+    const prices = {
+      "Telescope observation": 8,
+      "Planetarium": 6,
+      "Solar astronomy": 8,
+      "Workshop": 5
+    };
+
+    return prices[event ? event.category : ""] ?? 10;
+  }
+
+  function getEventImage(event) {
+    const images = {
+      "Telescope observation": "../assets/images/events/night-observation.svg",
+      "Planetarium": "../assets/images/events/planetarium.svg",
+      "Solar astronomy": "../assets/images/events/solar-observation.svg",
+      "Workshop": "../assets/images/events/astronomy-workshop.svg"
+    };
+
+    return images[event ? event.category : ""] || "../assets/images/galaxy-poster.jpg";
+  }
+
   function getDate(daysFromToday) {
     const date = new Date();
     date.setDate(date.getDate() + daysFromToday);
@@ -58,6 +86,7 @@
           description: "Explore the Moon, planets and visible objects with guided telescope observations.",
           date: getDate(4),
           capacity: 25,
+          price: 8,
           active: true
         },
         {
@@ -67,6 +96,7 @@
           description: "A guided journey through stars, galaxies and the scale of the universe.",
           date: getDate(8),
           capacity: 30,
+          price: 6,
           active: true
         },
         {
@@ -76,6 +106,7 @@
           description: "Discover our nearest star using specialist solar-observation equipment.",
           date: getDate(12),
           capacity: 20,
+          price: 8,
           active: true
         },
         {
@@ -85,6 +116,7 @@
           description: "An accessible introduction to the night sky and observing basics.",
           date: getDate(17),
           capacity: 22,
+          price: 5,
           active: true
         }
       ],
@@ -97,6 +129,8 @@
           date: getDate(4),
           time: "19:00",
           visitors: 2,
+          pricePerPerson: 8,
+          totalPrice: 16,
           status: "Confirmed",
           created: getDate(-2)
         },
@@ -107,6 +141,8 @@
           date: getDate(8),
           time: "17:30",
           visitors: 3,
+          pricePerPerson: 6,
+          totalPrice: 18,
           status: "Pending",
           created: getDate(-1)
         },
@@ -117,6 +153,8 @@
           date: getDate(12),
           time: "16:00",
           visitors: 2,
+          pricePerPerson: 8,
+          totalPrice: 16,
           status: "Confirmed",
           created: getDate(-1)
         },
@@ -127,6 +165,8 @@
           date: getDate(-14),
           time: "16:00",
           visitors: 1,
+          pricePerPerson: 5,
+          totalPrice: 5,
           status: "Confirmed",
           created: getDate(-22)
         }
@@ -151,6 +191,36 @@
       const data = JSON.parse(savedData);
 
       if (data && data.users && data.events && data.bookings) {
+        let changed = false;
+
+        data.events.forEach(function (event) {
+          if (event.price === undefined || event.price === null ||
+              !Number.isFinite(Number(event.price))) {
+            event.price = getEventPrice(event);
+            changed = true;
+          }
+        });
+
+        data.bookings.forEach(function (booking) {
+          const event = data.events.find(function (item) {
+            return item.id === booking.eventId;
+          });
+          const unitPrice = Number.isFinite(Number(booking.pricePerPerson))
+            ? Number(booking.pricePerPerson)
+            : getEventPrice(event);
+
+          if (booking.pricePerPerson === undefined) {
+            booking.pricePerPerson = unitPrice;
+            changed = true;
+          }
+
+          if (booking.totalPrice === undefined) {
+            booking.totalPrice = unitPrice * (Number(booking.visitors) || 0);
+            changed = true;
+          }
+        });
+
+        if (changed) saveData(data);
         return data;
       }
     } catch (error) {
@@ -239,6 +309,8 @@
     clearSession,
     getCurrentUser,
     formatDate,
+    getEventPrice,
+    getEventImage,
     escapeHTML,
     showMessage
   };
