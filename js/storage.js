@@ -1,4 +1,4 @@
-// Shared demo data for the member and admin pages.
+// T'dhana demo t'perbashketa per faqet e anetareve dhe adminit.
 (function () {
   const DATA_KEY = "observatoryDemoData";
   const SESSION_KEY = "observatoryDemoSession";
