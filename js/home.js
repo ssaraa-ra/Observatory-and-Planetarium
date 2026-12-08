@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Reveal content as it enters the viewport.
+  // Shfaq elementet gradualisht kur hyjnë në pjesën e dukshme të ekranit.
   const revealItems = document.querySelectorAll(".reveal");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     revealItems.forEach((item) => observer.observe(item));
   }
 
-  // If the local video is unavailable, the poster/fallback still provides the hero visual.
+  // Nëse videoja nuk hapet ose luajtja bllokohet, fshihet videoja dhe mbetet pamja rezervë.
   const heroVideo = document.querySelector(".hero-video");
   if (heroVideo) {
     heroVideo.addEventListener("error", () => {
@@ -34,8 +34,12 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// Stable Solar System explorer. One delegated listener handles every visual and text selector.
+// EKSPLORUESI I SISTEMIT DIELLOR
+// Të dhënat për Diellin, planetët, Hënën dhe Plutonin ruhen në një objekt të vetëm.
+// Çdo element ka titullin, përshkrimin dhe dy fakte që shfaqen në panelin informues.
+// Një dëgjues i vetëm i klikimeve menaxhon të gjithë butonat brenda eksploruesit.
 document.addEventListener("DOMContentLoaded", () => {
+  // Çelësi (p.sh. "mars") lidh butonin HTML me informacionin përkatës.
   const objects = {
     sun: { category: "OUR STAR", title: "The Sun", description: "At the heart of our Solar System, the Sun's gravity guides planets, moons, asteroids and comets. Its light reaches Earth in just over eight minutes.", factLabel: "DIAMETER", fact: "1.39 million km", detailLabel: "LIGHT TO EARTH", detail: "8 min 20 sec", note: "The Sun contains more than 99.8% of the Solar System's total mass." },
     mercury: { category: "01 — THE INNERMOST PLANET", title: "Mercury", description: "A small, rocky world racing around the Sun. Its ancient, cratered surface holds the scars of billions of years of impacts, while its skies are almost entirely airless.", factLabel: "AVERAGE DISTANCE FROM SUN", fact: "57.9 million km", detailLabel: "ONE YEAR LASTS", detail: "88 Earth days", note: "Mercury completes an orbit in less time than Earth takes to complete a season." },
@@ -49,8 +53,10 @@ document.addEventListener("DOMContentLoaded", () => {
     moon: { category: "EARTH'S NATURAL SATELLITE", title: "The Moon", description: "Our closest celestial neighbour is a world of ancient impact craters, dark basalt plains and dramatic shadows. Its familiar face has guided human curiosity for millennia.", factLabel: "AVERAGE DISTANCE FROM EARTH", fact: "384,400 km", detailLabel: "ONE ORBIT TAKES", detail: "27.3 days", note: "The same lunar hemisphere generally faces Earth because the Moon rotates in step with its orbit." },
     pluto: { category: "A DWARF PLANET IN THE KUIPER BELT", title: "Pluto", description: "A small, icy world far beyond Neptune. Pluto has mountains, glaciers and a thin atmosphere that changes as it travels along its elongated orbit.", factLabel: "AVERAGE DISTANCE FROM SUN", fact: "5.9 billion km", detailLabel: "ONE YEAR LASTS", detail: "248 Earth years", note: "Pluto is classified as a dwarf planet, not one of the Solar System's eight planets." }
   };
+  // Gjejmë seksionin kryesor. Nëse nuk ekziston në këtë faqe, ndalojmë pa shkaktuar gabim.
   const explorer = document.getElementById("explore-universe");
   if (!explorer) return;
+  // Këto janë fushat HTML që JavaScript do t'i përditësojë pas çdo zgjedhjeje.
   const fields = {
     category: document.getElementById("universe-category"), title: document.getElementById("universe-title"),
     description: document.getElementById("universe-description"), factLabel: document.getElementById("universe-fact-label"),
@@ -58,7 +64,9 @@ document.addEventListener("DOMContentLoaded", () => {
     detail: document.getElementById("universe-detail"), note: document.getElementById("universe-note"),
     count: document.getElementById("universe-count")
   };
+  // Rendi përdoret për numëruesin që tregon pozicionin e objektit të zgjedhur.
   const order = ["sun", "mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune", "moon", "pluto"];
+  // Funksioni merr çelësin e objektit dhe rifreskon tekstet, faktet dhe gjendjen e butonave.
   const choose = (key) => {
     const item = objects[key];
     if (!item) return;
@@ -70,6 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
     fields.detailLabel.textContent = item.detailLabel; fields.detail.textContent = item.detail;
     fields.note.textContent = item.note;
     fields.count.textContent = String(order.indexOf(key) + 1).padStart(2, "0") + " / " + String(order.length).padStart(2, "0");
+    // Vetëm butoni i objektit të zgjedhur merr pamjen aktive dhe aria-pressed="true".
     explorer.querySelectorAll("[data-celestial]").forEach((button) => {
       const active = button.dataset.celestial === key;
       button.classList.toggle("is-selected", active && button.classList.contains("solar-planet"));
@@ -77,58 +86,75 @@ document.addEventListener("DOMContentLoaded", () => {
       button.setAttribute("aria-pressed", String(active));
     });
   };
+  // Delegimi i klikimit: një dëgjues mbulon hartën, listën dhe butonat e tjerë.
+  // data-celestial tregon cilin objekt duhet të ngarkojmë.
   explorer.addEventListener("click", (event) => {
     const button = event.target.closest("[data-celestial]");
     if (!button || !explorer.contains(button)) return;
     choose(button.dataset.celestial);
   });
+  // Kur hapet faqja, paneli fillon duke paraqitur Diellin.
   choose("sun");
 });
 
 
-// Image-led discovery gallery: switch the featured cosmic scene and its story.
+
+// GALERIA E TEMAVE ASTRONOMIKE
+// Ndërron tekstin dhe fotografinë kur vizitori zgjedh Galaktikat, Nebulozat ose Planetët.
 document.addEventListener("DOMContentLoaded", () => {
+  // Përmbajtja tekstuale për secilën temë që shfaqet në galerinë e zbulimit.
   const stories = {
     galaxies: {
-      kicker: "A WINDOW INTO THE COSMOS · 01",
-      title: "Worlds beyond<br><span>our own.</span>",
-      description: "Drift through immense galaxies, glowing nebulae and distant planetary worlds. Every image is a reminder of how much there is left to discover.",
-      caption: "A SPIRAL GALAXY, BILLIONS OF LIGHT-YEARS AWAY"
+      kicker: "TOPIC 01 / GALAXIES",
+      title: "Explore<br><span>galaxies.</span>",
+      description: "Learn what galaxies are, how they form and what they contain. Discover the Milky Way and the billions of stars found in galaxies across the universe.",
+      caption: "THE MILKY WAY IS THE GALAXY WE CALL HOME"
     },
     nebulae: {
-      kicker: "STELLAR NURSERIES · 02",
-      title: "Where stars<br><span>are born.</span>",
-      description: "Vast clouds of gas and dust become the birthplace of stars. Inside these luminous formations, gravity sets the stage for new solar systems and new beginnings.",
-      caption: "GAS AND DUST, SCULPTED BY LIGHT AND GRAVITY"
+      kicker: "TOPIC 02 / NEBULAE",
+      title: "Learn about<br><span>nebulae.</span>",
+      description: "Nebulae are large clouds of gas and dust in space. Some are places where new stars form, while others are created when stars reach the end of their lives.",
+      caption: "LARGE CLOUDS OF GAS AND DUST IN SPACE"
     },
     planets: {
-      kicker: "OTHER WORLDS · 03",
-      title: "Beyond the<br><span>familiar.</span>",
-      description: "From worlds wrapped in clouds to icy landscapes and giant storms, planets reveal just how many ways a world can take shape.",
-      caption: "A PLANETARY WORLD IN OUR COSMIC NEIGHBOURHOOD"
+      kicker: "TOPIC 03 / PLANETS",
+      title: "Discover<br><span>the planets.</span>",
+      description: "Explore the planets in our Solar System and learn how they differ in size, temperature and composition. Find out what makes Earth, Mars, Jupiter and other planets unique.",
+      caption: "THE EIGHT PLANETS OF OUR SOLAR SYSTEM"
     }
   };
+
+  // Marrim butonat, fushat e tekstit dhe fotografitë që do të ndërrohen.
   const choices = document.querySelectorAll("[data-discover]");
   const title = document.getElementById("discover-title");
   const kicker = document.getElementById("discover-kicker");
   const description = document.getElementById("discover-description");
   const caption = document.getElementById("discover-caption");
   const frames = document.querySelectorAll("[data-art]");
+
   choices.forEach((choice) => {
     choice.addEventListener("click", () => {
+      // Vlera data-discover përputhet me një nga çelësat e objektit stories.
       const key = choice.dataset.discover;
       const story = stories[key];
+
       if (!story) return;
+
       kicker.textContent = story.kicker;
       title.innerHTML = story.title;
       description.textContent = story.description;
       caption.textContent = story.caption;
+
       choices.forEach((item) => {
         const active = item === choice;
         item.classList.toggle("is-active", active);
         item.setAttribute("aria-pressed", String(active));
       });
-      frames.forEach((frame) => frame.classList.toggle("is-current", frame.dataset.art === key));
+
+      // Shfaqet vetëm fotografia që i përket temës së zgjedhur.
+      frames.forEach((frame) => {
+        frame.classList.toggle("is-current", frame.dataset.art === key);
+      });
     });
   });
 });
