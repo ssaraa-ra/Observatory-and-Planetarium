@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/home.css">
-  <link rel="stylesheet" href="../css/events.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/events.css">
   <link rel="stylesheet" href="../css/motion.css">
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
@@ -57,23 +57,23 @@
 
     <div class="header-actions">
       <a class="login-link" href="login.html">Log in</a>
-      <a class="button button-header" href="booking.html">
+      <a class="button button-header" href="my-bookings.html">
         <span>Book a visit</span><span class="button-arrow" aria-hidden="true">↗</span>
       </a>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- ===== HYRJA E FAQES (detyra 07) ===== -->
+    <!-- Hyrja kryesore per eksperiencat e ardhshme te Observatorit. -->
     <section class="events-hero section-pad">
       <div class="page-container">
-        <p class="eyebrow"><span>01</span> / EVENTS &amp; PROGRAMME</p>
+        <p class="eyebrow">EVENTS &amp; PROGRAMME</p>
         <h1 class="events-hero-title">Your next night<br><span>under the stars.</span></h1>
         <p class="section-description">Browse upcoming observation nights, planetarium shows and workshops, and reserve your tickets.</p>
       </div>
     </section>
 
-    <!-- ===== KERKIMI DHE FILTRIMI (detyra 09) ===== -->
+    <!-- Kontrollet e kerkimit dhe filtrimit. -->
     <section class="events-filter-section">
       <div class="page-container">
         <div class="events-filter-bar" role="search" aria-label="Search and filter events">
@@ -86,10 +86,6 @@
 
           <select id="event-category-filter" class="events-filter-select" aria-label="Filter by category">
             <option value="all">All categories</option>
-            <option value="Telescope observation">Telescope Observation</option>
-            <option value="Planetarium">Planetarium</option>
-            <option value="Solar astronomy">Solar Observation</option>
-            <option value="Workshop">Workshop</option>
           </select>
 
           <input
@@ -103,17 +99,43 @@
       </div>
     </section>
 
-    <!-- ===== KARTELAT E EVENTEVE (detyra 08) — gjenerohen nga js/events.js prej te dhanave te perbashketa ===== -->
+    <!-- Kartelat e eventeve gjenerohen nga te dhanat e perbashketa. -->
     <section class="experiences-section section-pad">
       <div class="page-container">
-        <div class="events-grid experience-grid" id="events-grid" aria-live="polite">
-          <!-- Kartelat shtohen ketu nga events.js -->
+        <div class="events-results-line">
+          <span id="events-results-count">Upcoming experiences</span>
         </div>
+
+        <div class="events-grid experience-grid" id="events-grid" aria-live="polite"></div>
 
         <p class="events-empty-state" id="events-empty-state" hidden>No events match your search. Try a different filter.</p>
       </div>
     </section>
   </main>
+
+  <!-- Popup (dialog i native-ve HTML) me detajet e eventit -->
+  <dialog class="event-dialog" id="event-dialog" aria-labelledby="event-dialog-title">
+    <button class="event-dialog-close" type="button" data-dialog-close aria-label="Close event details">×</button>
+    <div class="event-dialog-layout">
+      <div class="event-dialog-visual">
+        <img id="event-dialog-image" src="../assets/images/events/night-observation.svg" alt="">
+      </div>
+      <div class="event-dialog-content">
+        <p class="eyebrow" id="event-dialog-category">EVENT CATEGORY</p>
+        <p class="event-dialog-date" id="event-dialog-date"></p>
+        <h2 id="event-dialog-title">Event title</h2>
+        <p id="event-dialog-description"></p>
+        <div class="event-dialog-facts">
+          <div><span>Availability</span><strong id="event-dialog-availability"></strong></div>
+          <div><span>Ticket price</span><strong id="event-dialog-price"></strong></div>
+        </div>
+        <button class="button button-primary event-dialog-book" id="event-dialog-book" type="button">
+          <span id="event-dialog-book-label">Continue to booking</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="page-container footer-main">
@@ -128,11 +150,11 @@
         <p class="footer-institution">National Observatory &amp; Planetarium of Kosovo · Developed with Astronomy Outreach of Kosovo (AOK).</p>
       </div>
       <div class="footer-column"><p class="footer-title">EXPLORE</p><a href="events.html">Events</a><a href="discover.html">Discover</a><a href="../index.html#aok-story">About AOK</a></div>
-      <div class="footer-column"><p class="footer-title">CONNECT</p><a href="contact.html">Contact</a><a href="login.html">Your account</a><a href="booking.html">Book tickets</a></div>
+      <div class="footer-column"><p class="footer-title">CONNECT</p><a href="contact.html">Contact</a><a href="login.html">Your account</a><a href="my-bookings.html">My bookings</a></div>
       <div class="footer-signoff"><span>LOOK UP.</span><span>THINK BIGGER.</span></div>
     </div>
     <div class="page-container footer-bottom">
-      <small>© 2026 National Observatory &amp; Planetarium of Kosovo · University project demonstration.</small>
+      <small>© 2026 National Observatory &amp; Planetarium of Kosovo</small>
       <small>MADE FOR THE CURIOUS <span aria-hidden="true">✳</span></small>
     </div>
   </footer>
