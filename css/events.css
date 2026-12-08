@@ -1,11 +1,4 @@
-/* =================================
-   FAQJA E EVENTEVE
-   Rishfrytezon .experience-grid / .experience-card / .experience-image /
-   .experience-info / .card-overline / .experience-description
-   te definume ne home.css, kshtu qe kartelat jon njisoj si ne homepage.
-   Ky file shton veç: shiritin e filtrimit, info per çmim/vende, ngjyren
-   e kartelave sipas kategorise, dhe mesazhin kur s'ka rezultate.
-================================= */
+/* Faqja e eventeve: filtrat, kartelat e eventeve dhe popup-i me detaje. */
 
 .events-hero {
   padding-top: calc(var(--header-height) + 60px);
