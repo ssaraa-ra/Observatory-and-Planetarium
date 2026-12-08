@@ -100,12 +100,14 @@
       </div>
     </section>
 
-    <!-- ===== KARTELAT E EVENTEVE (detyra 08) — gjenerohen nga js/events.js prej te dhanave te perbashketa ===== -->
+    <!-- Kartelat e eventeve gjenerohen nga te dhanat e perbashketa. -->
     <section class="experiences-section section-pad">
       <div class="page-container">
-        <div class="events-grid experience-grid" id="events-grid" aria-live="polite">
-          <!-- Kartelat shtohen ketu nga events.js -->
+        <div class="events-results-line">
+          <span id="events-results-count">Upcoming experiences</span>
         </div>
+
+        <div class="events-grid experience-grid" id="events-grid" aria-live="polite"></div>
 
         <p class="events-empty-state" id="events-empty-state" hidden>No events match your search. Try a different filter.</p>
       </div>
