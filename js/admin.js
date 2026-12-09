@@ -300,6 +300,8 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   const eventImageInput = eventForm.elements.image;
+  const eventImageTrigger = document.getElementById("event-image-trigger");
+  const eventImageName = document.getElementById("event-image-name");
   const eventImagePreview = document.getElementById("event-image-preview");
   const eventImagePreviewText = document.getElementById("event-image-preview-text");
 
@@ -307,6 +309,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const file = eventImageInput.files[0];
 
     if (!imageSource && file) {
+      eventImageName.textContent = file.name;
       const reader = new FileReader();
       reader.onload = function () {
         eventImagePreview.src = reader.result;
@@ -318,15 +321,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (imageSource) {
+      eventImageName.textContent = "Current image";
       eventImagePreview.src = imageSource;
       eventImagePreview.hidden = false;
       eventImagePreviewText.hidden = true;
     } else {
+      eventImageName.textContent = "No file chosen";
       eventImagePreview.removeAttribute("src");
       eventImagePreview.hidden = true;
       eventImagePreviewText.hidden = false;
     }
   }
+
+  eventImageTrigger.addEventListener("click", function () {
+    eventImageInput.click();
+  });
 
   eventImageInput.addEventListener("change", function () {
     updateEventImagePreview();
