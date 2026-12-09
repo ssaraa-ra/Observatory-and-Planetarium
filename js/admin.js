@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <div class="admin-stat">
           <span>${stat[1]}</span>
           <strong>${stat[0]}</strong>
-          <small>Demo records</small>
+          <small>Current records</small>
         </div>
       `;
     }).join("");
