@@ -21,6 +21,10 @@
   }
 
   function getEventImage(event) {
+    if (event && event.image) {
+      return event.image;
+    }
+
     const images = {
       "Telescope observation": "../assets/images/events/night-observation.svg",
       "Planetarium": "../assets/images/events/planetarium.svg",
