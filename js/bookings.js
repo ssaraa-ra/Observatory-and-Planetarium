@@ -156,8 +156,8 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    if (!Number.isInteger(visitors) || visitors < 1 || visitors > 6 || !time) {
-      app.showMessage(form, "Choose a time and a number of visitors from 1 to 6.", false);
+    if (!Number.isInteger(visitors) || visitors < 1) {
+      app.showMessage(form, "Choose a time and at least one visitor.", false);
       return;
     }
 
