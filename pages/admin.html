@@ -198,13 +198,17 @@
             </div>
 
             <div class="event-image-upload">
-              <label>
-                Event image
-                <input type="file" name="image" accept="image/png,image/jpeg,image/webp">
-              </label>
+              <div class="event-image-field">
+                <span class="event-image-label">Event image</span>
+                <div class="event-image-control">
+                  <button class="event-image-button" id="event-image-trigger" type="button">Choose image</button>
+                  <input id="event-image" type="file" name="image" accept="image/png,image/jpeg,image/webp" hidden>
+                  <span id="event-image-name">No file chosen</span>
+                </div>
+              </div>
               <div class="event-image-preview">
                 <img id="event-image-preview" alt="Event image preview" hidden>
-                <span id="event-image-preview-text">No image selected</span>
+                <span id="event-image-preview-text">Preview</span>
               </div>
             </div>
 
