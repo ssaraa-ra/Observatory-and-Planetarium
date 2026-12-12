@@ -404,5 +404,10 @@
     content: "Book";
     font-size: .58rem;
   }
-  .events-page .site-header .button-arrow { font-size: .8rem; }
+   .events-page .site-header .button-arrow { font-size: .8rem; }
+}
+
+.events-page .experiences-section.section-pad {
+  padding-top: 20px;
+}
 }
