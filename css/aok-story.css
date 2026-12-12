@@ -1,0 +1,111 @@
+.years,
+.timeline-actions {
+  display: flex;
+  justify-content: space-between;
+}
+.years {
+  position: relative;
+  gap: 12px;
+  margin: 40px 0 25px;
+}
+.years:before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+.years button {
+  border: 0;
+  padding: 0;
+  font-size: 0.98rem;
+  background: none;
+  color: var(--mist);
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+}
+.years button:before {
+  content: "";
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border: 3px solid #0c152a;
+  box-shadow: 0 0 0 1px #8097bb;
+  border-radius: 50%;
+  background: #34486c;
+}
+.years button[aria-pressed="true"] {
+  color: white;
+}
+.years button[aria-pressed="true"]:before {
+  background: #c2e5ff;
+  box-shadow:
+    0 0 0 1px #bcdaff,
+    0 0 20px #85bdff;
+}
+.moment:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 350px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0e192f;
+  border: 1px solid var(--line);
+  animation: moment-in 0.32s;
+}
+.moment-art {
+  min-height: 315px;
+}
+.land {
+  background: url(../assets/about/night.webp) 84% center/cover;
+}
+.moment-copy {
+  padding: clamp(28px, 4.4vw, 72px);
+  align-self: center;
+}
+.moment-copy h2 {
+  font-size: clamp(2.1rem, 3.4vw, 3.65rem);
+  margin-bottom: 20px;
+}
+.moment-copy p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--mist);
+}
+.timeline-actions {
+  margin-top: 24px;
+}
+.timeline-actions button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+@keyframes moment-in {
+  from {
+    opacity: 0.55;
+    transform: translateY(4px);
+  }
+}
+@media (max-width: 800px) {
+  .moment:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+  .moment-art {
+    min-height: 0;
+    aspect-ratio: 1.95;
+  }
+  .years button {
+    font-size: clamp(0.64rem, 2.8vw, 0.88rem);
+  }
+  .years {
+    gap: 4px;
+  }
+  .moment-copy {
+    padding: 25px;
+  }
+  .moment-copy p {
+    font-size: 0.94rem;
+  }
+}
