@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <div class="admin-stat">
           <span>${stat[1]}</span>
           <strong>${stat[0]}</strong>
-          <small>Demo records</small>
+          <small>Current records</small>
         </div>
       `;
     }).join("");
@@ -224,6 +224,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <div class="booking-meta">
             <span>${app.formatDate(event.date)}</span>
             <span>${event.capacity} places</span>
+            <span>€${Number(app.getEventPrice(event)).toFixed(2)} / person</span>
           </div>
           <div class="event-actions">
             <button type="button" data-edit-event="${app.escapeHTML(event.id)}">Edit</button>
@@ -281,6 +282,8 @@ document.addEventListener("DOMContentLoaded", function () {
   function clearEventForm() {
     eventForm.reset();
     eventForm.elements.eventId.value = "";
+    eventForm.elements.price.value = "5";
+    updateEventImagePreview();
     document.getElementById("event-form-title").textContent = "Add an event";
     eventForm.querySelector("button[type='submit']").textContent = "Save event";
   }
@@ -296,7 +299,40 @@ document.addEventListener("DOMContentLoaded", function () {
     clearEventForm();
   });
 
-  eventForm.addEventListener("submit", function (event) {
+  const eventImageInput = eventForm.elements.image;
+  const eventImagePreview = document.getElementById("event-image-preview");
+  const eventImagePreviewText = document.getElementById("event-image-preview-text");
+
+  function updateEventImagePreview(imageSource) {
+    const file = eventImageInput.files[0];
+
+    if (!imageSource && file) {
+      const reader = new FileReader();
+      reader.onload = function () {
+        eventImagePreview.src = reader.result;
+        eventImagePreview.hidden = false;
+        eventImagePreviewText.hidden = true;
+      };
+      reader.readAsDataURL(file);
+      return;
+    }
+
+    if (imageSource) {
+      eventImagePreview.src = imageSource;
+      eventImagePreview.hidden = false;
+      eventImagePreviewText.hidden = true;
+    } else {
+      eventImagePreview.removeAttribute("src");
+      eventImagePreview.hidden = true;
+      eventImagePreviewText.hidden = false;
+    }
+  }
+
+  eventImageInput.addEventListener("change", function () {
+    updateEventImagePreview();
+  });
+
+  eventForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const title = eventForm.elements.title.value.trim();
@@ -304,6 +340,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const description = eventForm.elements.description.value.trim();
     const date = eventForm.elements.date.value;
     const capacity = Number(eventForm.elements.capacity.value);
+    const price = Number(eventForm.elements.price.value);
     const eventId = eventForm.elements.eventId.value;
     const data = app.getData();
 
@@ -317,6 +354,34 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
+    if (!Number.isFinite(price) || price < 0 || price > 500) {
+      app.showMessage(eventForm, "Price must be between €0 and €500.", false);
+      return;
+    }
+
+    const imageFile = eventImageInput.files[0];
+
+    if (imageFile && (!imageFile.type.startsWith("image/") || imageFile.size > 2 * 1024 * 1024)) {
+      app.showMessage(eventForm, "Choose an image smaller than 2 MB.", false);
+      return;
+    }
+
+    let uploadedImage = "";
+
+    if (imageFile) {
+      uploadedImage = await new Promise(function (resolve, reject) {
+        const reader = new FileReader();
+        reader.onload = function () { resolve(reader.result); };
+        reader.onerror = function () { reject(new Error("Could not read the selected image.")); };
+        reader.readAsDataURL(imageFile);
+      }).catch(function (error) {
+        app.showMessage(eventForm, error.message, false);
+        return "";
+      });
+
+      if (!uploadedImage) return;
+    }
+
     if (eventId) {
       const eventToEdit = data.events.find(function (item) {
         return item.id === eventId;
@@ -328,6 +393,8 @@ document.addEventListener("DOMContentLoaded", function () {
         eventToEdit.description = description;
         eventToEdit.date = date;
         eventToEdit.capacity = capacity;
+        eventToEdit.price = price;
+        if (uploadedImage) eventToEdit.image = uploadedImage;
       }
     } else {
       data.events.push({
@@ -337,6 +404,8 @@ document.addEventListener("DOMContentLoaded", function () {
         description: description,
         date: date,
         capacity: capacity,
+        price: price,
+        image: uploadedImage || undefined,
         active: true
       });
     }
@@ -382,6 +451,8 @@ document.addEventListener("DOMContentLoaded", function () {
       eventForm.elements.description.value = eventToEdit.description;
       eventForm.elements.date.value = eventToEdit.date;
       eventForm.elements.capacity.value = eventToEdit.capacity;
+      eventForm.elements.price.value = eventToEdit.price ?? app.getEventPrice(eventToEdit);
+      updateEventImagePreview(app.getEventImage(eventToEdit));
 
       document.getElementById("event-form-title").textContent = "Edit event";
       eventForm.querySelector("button[type='submit']").textContent = "Save changes";

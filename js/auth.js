@@ -115,7 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Demo administrator login.
+  // Administrator login.
   const adminForm = document.getElementById("admin-login-form");
 
   if (adminForm) {
@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const password = adminForm.elements.password.value;
 
       if (
-        email !== "admin@observatory.demo" ||
+        email !== "admin@aok-ks.org" ||
         password !== "OrbitAdmin26!"
       ) {
         app.showMessage(adminForm, "The administrator details are incorrect.", false);

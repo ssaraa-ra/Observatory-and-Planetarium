@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050812">
-  <meta name="description" content="Administrator area for the Observatory project demonstration.">
+  <meta name="description" content="Administrator area for the National Observatory and Planetarium of Kosovo.">
   <title>Admin — National Observatory &amp; Planetarium of Kosovo</title>
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +56,7 @@
       <div class="admin-sidebar-bottom">
         <div class="admin-user-chip">
           <span class="admin-avatar">A</span>
-          <span><b>Demo Administrator</b><small>Administrator</small></span>
+          <span><b>Administrator</b><small>Administration</small></span>
         </div>
         <button class="admin-logout" type="button" data-admin-logout>↗ Log out</button>
       </div>
@@ -69,7 +69,7 @@
           <h1 id="admin-page-title">Overview</h1>
         </div>
         <div class="admin-top-actions">
-          <span class="admin-live-dot">DEMO ENVIRONMENT</span>
+          <span class="admin-live-dot">ADMIN WORKSPACE</span>
           <a href="../index.html">View website ↗</a>
         </div>
       </header>
@@ -80,7 +80,7 @@
             <div>
               <span class="auth-index">OBSERVATORY OPERATIONS</span>
               <h2>Good evening, <em>Administrator.</em></h2>
-              <p>Here is a quick overview of the demo activity.</p>
+              <p>Here is a quick overview of today's activity.</p>
             </div>
             <span class="welcome-orbit">AOK</span>
           </div>
@@ -153,7 +153,7 @@
           <div class="admin-toolbar">
             <div>
               <span class="auth-index">EVENT MANAGEMENT</span>
-              <p>Add, edit or hide events shown in the demo.</p>
+              <p>Add, edit or hide events shown on the website.</p>
             </div>
             <button class="button button-primary" id="show-event-form" type="button">+ Add event</button>
           </div>
@@ -182,7 +182,7 @@
               <input type="text" name="description" required maxlength="180" placeholder="A short description of the event">
             </label>
 
-            <div class="form-two">
+            <div class="form-three">
               <label>
                 Date
                 <input type="date" name="date" required>
@@ -191,6 +191,21 @@
                 Capacity
                 <input type="number" name="capacity" min="1" max="200" value="25" required>
               </label>
+              <label>
+                Price per person (€)
+                <input type="number" name="price" min="0" max="500" step="0.50" value="5" required>
+              </label>
+            </div>
+
+            <div class="event-image-upload">
+              <label>
+                Event image
+                <input type="file" name="image" accept="image/png,image/jpeg,image/webp">
+              </label>
+              <div class="event-image-preview">
+                <img id="event-image-preview" alt="Event image preview" hidden>
+                <span id="event-image-preview-text">No image selected</span>
+              </div>
             </div>
 
             <button class="button button-primary" type="submit">Save event</button>
@@ -204,7 +219,7 @@
           <div class="admin-toolbar">
             <div>
               <span class="auth-index">MEMBER DIRECTORY</span>
-              <p>Demo accounts registered in this browser.</p>
+              <p>Visitor accounts registered in this browser.</p>
             </div>
             <input id="visitor-search" type="search" placeholder="Search visitors" aria-label="Search visitors">
           </div>
