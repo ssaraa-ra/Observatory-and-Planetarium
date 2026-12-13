@@ -1,0 +1,189 @@
+.crew {
+  margin: 48px 0;
+}
+.badge {
+  position: relative;
+  padding: 28px;
+  overflow: hidden;
+  border: 1px solid #a8c8ff44;
+  border-radius: 18px;
+  --theme: #99cbff;
+  background: radial-gradient(ellipse at 35% 23%, #183566, transparent 64%), #0a1225;
+}
+.badge-1 {
+  --theme: #efb9ff;
+  background: radial-gradient(ellipse at 30% 24%, #372857, transparent 64%), #101125;
+}
+.badge-2 {
+  --theme: #ffcf91;
+  background: radial-gradient(ellipse at 35% 20%, #543141, transparent 60%), #141325;
+}
+.serial,
+.profile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.serial,
+.serial .spark {
+  color: var(--theme);
+}
+.badge h2 {
+  font-size: clamp(1.6rem, 2.5vw, 2.35rem);
+  margin: 0 0 10px;
+}
+.badge p {
+  font-size: 1rem;
+  color: var(--mist);
+  margin: 0 0 25px;
+}
+.emblem {
+  height: 210px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  color: var(--theme);
+  margin: 10px 0 22px;
+}
+.emblem:before,
+.emblem:after,
+.emblem i,
+.emblem b {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.emblem:before {
+  width: 166px;
+  height: 166px;
+  border: 1px dashed currentColor;
+  opacity: 0.5;
+}
+.emblem:after {
+  width: 204px;
+  height: 90px;
+  border: 1px solid currentColor;
+  transform: rotate(-25deg);
+  opacity: 0.8;
+}
+.emblem i {
+  width: 110px;
+  height: 110px;
+  background:
+    repeating-linear-gradient(28deg, #ffffff16 0 2px, transparent 2px 6px),
+    radial-gradient(circle at 10% 26%, white, currentColor 23%, #243a64 61%, #060e20 83%);
+  box-shadow:
+    inset 1px 1px 3px #ffffffac,
+    0 0 28px #ffffff18;
+}
+.emblem b {
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  box-shadow:
+    0 0 12px currentColor,
+    -135px -81px 0 -3px,
+    37px -135px 0 -2px,
+    -164px 5px 0 -2px;
+  transform: translate(79px, 49px);
+}
+.badge-1 .emblem:after {
+  transform: rotate(32deg);
+  height: 49px;
+  border-width: 4px;
+  box-shadow:
+    0 0 0 2px #10142b,
+    0 0 0 3px currentColor;
+  clip-path: polygon(0 0, 19% 0, 25% 50%, 75% 50%, 81% 0, 100% 0, 100% 100%, 0 100%);
+}
+.badge-1 .emblem i {
+  background:
+    repeating-linear-gradient(32deg, #fff1 0 3px, #09042125 3px 8px),
+    radial-gradient(circle at 20% 20%, #fff, currentColor 19%, #6e4d87 56%, #241840 80%, #0e1322);
+}
+.badge-2 .emblem i {
+  background:
+    radial-gradient(circle at 27% 41%, #fff0 53%, #f8802744 70%),
+    repeating-radial-gradient(ellipse at 23% 30%, #ffeea055 1px, #fe784533 3px, transparent 5px),
+    radial-gradient(circle at 30% 32%, #fff3c4, #ffb650 52%, #da5324);
+  box-shadow: 0 0 40px #ff703c8c;
+}
+.badge-2 .emblem:after {
+  width: 133px;
+  height: 133px;
+  border: 2px dotted;
+}
+.profile {
+  width: 100%;
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  font-weight: 500;
+}
+.profile span {
+  font-size: 1.32rem;
+  color: var(--theme);
+}
+.profile:hover {
+  color: var(--theme);
+}
+.badge dialog {
+  width: min(490px, 90%);
+  border: 1px solid #ffffff38;
+  padding: 42px 34px;
+  background: #0c162d;
+  color: white;
+  border-radius: 18px;
+}
+.badge dialog::backdrop {
+  background: #020613cb;
+  backdrop-filter: blur(6px);
+}
+.badge dialog h2 {
+  margin: 24px 0 18px;
+}
+.badge dialog a,
+.prompt strong {
+  color: var(--theme);
+  font-size: 0.85rem;
+}
+.prompt {
+  padding: 18px 0 24px;
+  border-top: 1px solid var(--line);
+}
+.prompt strong {
+  display: block;
+  margin-bottom: 6px;
+}
+.close {
+  position: absolute;
+  top: 13px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 1.7rem;
+  width: 44px;
+  height: 44px;
+}
+@media (max-width: 980px) {
+  .badge {
+    padding: 20px;
+  }
+  .emblem {
+    transform: scale(0.85);
+  }
+}
+@media (max-width: 800px) {
+  .crew {
+    margin: 32px 0;
+    gap: 18px;
+  }
+  .emblem {
+    height: 170px;
+  }
+  .badge h2 {
+    font-size: 2rem;
+  }
+}
