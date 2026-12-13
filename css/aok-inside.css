@@ -1,0 +1,317 @@
+.inside h1 {
+  font-size: clamp(2.85rem, 5.15vw, 5.2rem);
+}
+.choices,
+.tools,
+.metric,
+.switch {
+  display: flex;
+  align-items: center;
+}
+.choices {
+  gap: 8px;
+  margin: 30px 0 22px;
+}
+.choices button,
+.tools button,
+.expand {
+  background: #0d1932;
+  border: 1px solid #a8c2f13d;
+  border-radius: 30px;
+  transition: background 0.2s;
+}
+.choices button {
+  padding: 10px 23px;
+  font-size: 0.91rem;
+}
+.choices button[aria-pressed="true"] {
+  color: #071329;
+  background: #b9d4ff;
+}
+.exhibit {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  background: #0f1a31;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  overflow: hidden;
+}
+.viewer {
+  position: relative;
+  isolation: isolate;
+  min-height: 490px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, #1b3761, transparent 72%),
+    linear-gradient(#06152cd9, #061326ec),
+    url(../assets/about/night.webp) left top/auto 240%;
+}
+.viewer:before,
+.viewer:after {
+  content: "";
+  width: 74%;
+  height: 32%;
+  border: 1px solid #aacaff26;
+  position: absolute;
+  left: 13%;
+  top: 34%;
+  border-radius: 50%;
+  transform: rotate(-16deg);
+  z-index: -1;
+}
+.viewer:after {
+  transform: rotate(25deg);
+  width: 76%;
+  height: 50%;
+  top: 25%;
+  opacity: 0.5;
+}
+.viewer-tag,
+.drag-hint,
+.expand,
+.tools {
+  position: absolute;
+}
+.viewer-tag {
+  left: 23px;
+  top: 25px;
+  font-size: 0.65rem;
+  color: #b7cfee;
+  letter-spacing: 0.18em;
+}
+.expand {
+  top: 15px;
+  right: 15px;
+  width: 42px;
+  height: 42px;
+  font-size: 1.32rem;
+}
+.drag-hint {
+  left: 24px;
+  bottom: 30px;
+  font-size: 0.82rem;
+  color: #cadbf9;
+  pointer-events: none;
+}
+.tools {
+  bottom: 18px;
+  right: 18px;
+  gap: 5px;
+}
+.tools button {
+  font-size: 1.23rem;
+  height: 42px;
+  width: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.tools button:hover,
+.expand:hover,
+.choices button[aria-pressed="false"]:hover {
+  background: #294471;
+}
+.notes {
+  padding: clamp(26px, 3.2vw, 48px);
+  align-self: center;
+}
+.notes h2 {
+  font-size: clamp(2rem, 2.8vw, 3rem);
+  margin: 0 0 18px;
+}
+.notes p,
+.fine {
+  color: var(--mist);
+  line-height: 1.65;
+  font-size: 1rem;
+}
+.metric {
+  gap: 16px;
+  padding: 16px 0 23px;
+  font-size: 0.86rem;
+  color: var(--mist);
+}
+.metric b {
+  font: 500 2.05rem var(--font-display);
+  color: #bad4ff;
+}
+.slider,
+.switch {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  cursor: pointer;
+}
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+}
+.slider input {
+  grid-column: 1/-1;
+  width: 100%;
+  margin: 0;
+}
+.slider input,
+.switch input {
+  cursor: pointer;
+  accent-color: #aed3ff;
+}
+.slider output {
+  color: var(--color-ice);
+}
+.switch {
+  gap: 12px;
+}
+.switch input {
+  height: 22px;
+  width: 22px;
+}
+.fine {
+  font-size: 0.81rem;
+  margin-top: 16px;
+}
+.still {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(92%, 460px);
+  height: auto;
+  aspect-ratio: 1;
+  background-size: 1200% 300%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.still-0 {
+  background-image: url(../assets/about/telescope.webp);
+}
+.still-1 {
+  background-image: url(../assets/about/dome.webp);
+}
+.still-2 {
+  background-image: url(../assets/about/planetarium.webp);
+  background-size: 1200% 200%;
+}
+@media (max-width: 900px) {
+  .exhibit {
+    grid-template-columns: 1fr;
+  }
+  .viewer {
+    min-height: 440px;
+  }
+  .notes {
+    padding: 30px;
+  }
+  .notes .kicker {
+    margin-bottom: 12px;
+  }
+  .metric {
+    padding: 4px 0 16px;
+  }
+}
+@media (max-width: 600px) {
+  .viewer {
+    min-height: 0;
+    height: clamp(350px, 104vw, 460px);
+  }
+  .drag-hint {
+    top: 20px;
+    left: 15px;
+    bottom: auto;
+    font-size: 0.78rem;
+  }
+  .viewer-tag {
+    display: none;
+  }
+  .tools {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 12px;
+  }
+  .expand {
+    top: 10px;
+    right: 10px;
+  }
+  .choices button {
+    flex: 1;
+    padding: 10px 7px;
+    font-size: 0.78rem;
+  }
+  .choices {
+    gap: 5px;
+  }
+  .notes {
+    padding: 24px;
+  }
+  .notes p {
+    font-size: 0.94rem;
+  }
+}
+
+.spin-area {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.spin-area:active {
+  cursor: grabbing;
+}
+.spin-area:focus-visible {
+  outline-offset: -5px;
+}
+.frame-readout {
+  position: absolute;
+  left: 24px;
+  top: 52px;
+  pointer-events: none;
+  color: #b2c6e8;
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+}
+
+.notes .preset-note {
+  color: #9bb1d3;
+  font-size: 0.75rem;
+  margin: 12px 0 0;
+}
+.tools button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.spin-dialog {
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100dvh;
+  border: 0;
+  margin: 0;
+  background: #071329;
+  color: white;
+}
+.spin-dialog .viewer {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.spin-dialog::backdrop {
+  background: #030a19e8;
+}
+body:has(.spin-dialog[open]) {
+  overflow: hidden;
+}
+.spin-dialog .still {
+  width: min(75vw, 70vh, 780px);
+}
+@media (max-width: 600px) {
+  .frame-readout {
+    top: 47px;
+    left: 15px;
+  }
+  .spin-dialog .still {
+    width: min(95vw, 75vh);
+  }
+  .spin-dialog .viewer {
+    height: 100%;
+  }
+}
