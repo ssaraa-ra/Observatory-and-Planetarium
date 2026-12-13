@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050812" />
+    <meta
+      name="description"
+      content="Meet Astronomy Outreach of Kosovo and explore the National Observatory and Planetarium in Rashincë, Shtime."
+    />
+    <title>Connect the stars — Observatory</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/about.css" />
+    <script src="../js/main.js" defer></script>
+    <link rel="stylesheet" href="../css/aok-stars.css" />
+    <script src="../js/about/star-lab.js" defer></script>
+  </head>
+  <body class="aok">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" id="site-header">
+    <a class="brand" href="../index.html" aria-label="National Observatory and Planetarium of Kosovo home">
+      <span class="brand-symbol" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <circle class="brand-orbit" cx="24" cy="24" r="17"/>
+          <ellipse class="brand-orbit brand-orbit-tilt" cx="24" cy="24" rx="21" ry="9"/>
+          <circle class="brand-core" cx="24" cy="24" r="4"/>
+          <path class="brand-ray" d="M24 1v8M24 39v8M1 24h8M39 24h8"/>
+        </svg>
+      </span>
+      <span class="brand-stack">
+        <span class="brand-word">OBSERVATORY<span class="brand-period">.</span></span>
+        <span class="brand-caption">NATIONAL OBSERVATORY &amp; PLANETARIUM OF KOSOVO</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+      <a class="nav-link" href="../index.html">Home</a>
+      <a class="nav-link" href="events.html">Events</a>
+      <a class="nav-link" href="discover.html">Discover</a>
+      <a class="nav-link is-active" href="about.html#our-purpose">About AOK</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="login-link" href="login.html">Log in</a>
+      <a class="button button-header" href="events.html">
+        <span>Book a visit</span><span class="button-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+    <main id="main-content">
+      <section class="inner page-container star-room">
+        <div class="crumb">
+          <a href="about.html#chapters">← About AOK</a><span>/</span>Connect the stars
+        </div>
+        <h1>Connect the <span>stars.</span></h1>
+        <p class="lead">
+          A mini planetarium workshop. Pick a pattern, then tap each bright star to draw it in the sky.
+        </p>
+        <div class="pattern-picker" role="group" aria-label="Choose a pattern"></div>
+        <div class="sky-game">
+          <div class="star-field" role="group" aria-label="Interactive star chart">
+            <div class="compass" aria-hidden="true">✦ &nbsp; AOK &nbsp; / &nbsp; SKY WORKSHOP</div>
+            <div class="plot">
+              <svg aria-hidden="true" class="paths" viewBox="0 0 100 60" preserveAspectRatio="none"></svg>
+              <div class="dots"></div>
+            </div>
+            <div class="field-note">Illustrated chart · Not a live sky map</div>
+          </div>
+          <div class="sky-notes">
+            <div class="kicker" id="pattern-number"></div>
+            <h2 id="pattern-name"></h2>
+            <p id="clue"></p>
+            <div id="progress-line"><span id="count"></span><span id="last-choice"></span></div>
+            <progress aria-label="Stars connected" value="0"></progress>
+            <div class="lab-actions">
+              <button type="button" class="chapter-btn" id="hint" aria-pressed="false">Show guide</button>
+              <button type="button" class="chapter-btn" id="restart">Reset</button>
+            </div>
+            <div class="sky-result" hidden>
+              <button type="button" class="launch" id="save-chart">Save star card ↓</button>
+              <button type="button" class="more" id="next-sky">Next pattern →</button>
+            </div>
+            <div class="sr" role="status" id="star-status"></div>
+          </div>
+        </div>
+        <div class="lab-end">
+          <p id="total"></p>
+          <a class="more" href="inside.html">Explore the 3D tour <span>↗︎</span></a>
+        </div>
+        <div class="lab-links">
+          Further reading &nbsp;
+          <a href="https://arcosmos.space/constellations/cassiopeia" target="_blank" rel="noopener"
+            >Cassiopeia</a
+          >
+          ·
+          <a
+            href="https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/"
+            target="_blank"
+            rel="noopener"
+            >Finding Polaris</a
+          >
+          ·
+          <a
+            href="https://science.nasa.gov/solar-system/skywatching/night-sky-network/summer-triangle-corner-altair/"
+            target="_blank"
+            rel="noopener"
+            >Summer Triangle</a
+          >
+        </div>
+      </section>
+    </main>
+    <div class="credits page-container">
+      <span>Illustrations are artistic interpretations of the observatory.</span>
+      <div>
+        Sources &nbsp;
+        <a href="https://news.ucsc.edu/2024/06/kosovo-observatory/" target="_blank" rel="noopener"
+          >UC Santa Cruz ↗︎</a
+        >
+        <a
+          href="https://prishtinainsight.com/kosovos-first-observatory-and-planetarium-inspires-a-new-generation-of-stargazers-mag/"
+          target="_blank"
+          rel="noopener"
+          >Prishtina Insight ↗︎</a
+        >
+        <a
+          href="https://www.evropaelire.org/a/hapet-observatori-planeteriumi-pare-kombetar-kosove/32999784.html"
+          target="_blank"
+          rel="noopener"
+          >Radio Evropa e Lirë ↗︎</a
+        >
+      </div>
+    </div>
+    <footer class="site-footer">
+    <div class="page-container footer-main">
+      <div class="footer-brand-block">
+        <a class="brand" href="../index.html">
+          <span class="brand-symbol" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle class="brand-orbit" cx="24" cy="24" r="17"/><ellipse class="brand-orbit brand-orbit-tilt" cx="24" cy="24" rx="21" ry="9"/><circle class="brand-core" cx="24" cy="24" r="4"/><path class="brand-ray" d="M24 1v8M24 39v8M1 24h8M39 24h8"/></svg>
+          </span>
+          <span class="brand-stack"><span class="brand-word">OBSERVATORY<span class="brand-period">.</span></span><span class="brand-caption">NATIONAL OBSERVATORY &amp; PLANETARIUM OF KOSOVO</span></span>
+        </a>
+        <p>Astronomy education, public outreach and opportunities to explore the night sky.</p>
+        <p class="footer-institution">National Observatory &amp; Planetarium of Kosovo · Developed with Astronomy Outreach of Kosovo (AOK).</p>
+      </div>
+      <div class="footer-column"><p class="footer-title">EXPLORE</p><a href="events.html">Events</a><a href="discover.html">Discover</a><a href="about.html#our-purpose">About AOK</a></div>
+      <div class="footer-column"><p class="footer-title">CONNECT</p><a href="contact.html">Contact</a><a href="login.html">Your account</a><a href="events.html">Explore events</a></div>
+      <div class="footer-signoff"><span>LOOK UP.</span><span>THINK BIGGER.</span></div>
+    </div>
+    <div class="page-container footer-bottom">
+      <small>© 2026 National Observatory &amp; Planetarium of Kosovo </small>
+      <small>MADE FOR THE CURIOUS <span aria-hidden="true">✳</span></small>
+    </div>
+  </footer>
+</body>
+</html>
