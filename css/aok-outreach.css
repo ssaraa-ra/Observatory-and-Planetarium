@@ -1,0 +1,411 @@
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  gap: clamp(35px, 7vw, 126px);
+  align-items: center;
+}
+.duo p,
+.activity p,
+.mission-path p,
+.night-copy p {
+  color: var(--mist);
+  font-size: clamp(0.99rem, 1.16vw, 1.13rem);
+  line-height: 1.75;
+  max-width: 56ch;
+}
+.duo .standfirst {
+  color: #f2f6ff;
+  font-size: clamp(1.22rem, 1.75vw, 1.7rem);
+  line-height: 1.46;
+  letter-spacing: -0.026em;
+  max-width: 35ch;
+  margin: 0 0 15px;
+}
+.aok .feature-title {
+  font-size: clamp(2.65rem, 4.55vw, 5rem);
+  margin: 0 0 25px;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.mission-intro {
+  padding-block: 76px 60px;
+}
+.mission-intro .chapter-btn {
+  margin-top: 14px;
+}
+.aok a.chapter-btn:hover {
+  background: #c6dcff;
+  color: #071329;
+}
+.atlas,
+.lunar-disc {
+  background-image: url(../assets/about/workshop.webp);
+  background-repeat: no-repeat;
+  background-color: #0c152d;
+}
+.photo-pair {
+  position: relative;
+  aspect-ratio: 1.23;
+}
+.photo-pair .atlas {
+  position: absolute;
+  border-radius: 18px;
+}
+.observer {
+  background-size: 206% auto;
+  background-position: 1% 5%;
+}
+.photo-pair .observer {
+  right: 0;
+  top: 0;
+  width: 84%;
+  height: 90%;
+}
+.photo-pair .gathering {
+  inset: auto auto 0 0;
+  width: 44%;
+  aspect-ratio: 1.17;
+  border: 7px solid var(--ink);
+  background-size: 204% auto;
+  background-position: 99% 11%;
+}
+.seal {
+  width: 21%;
+  aspect-ratio: 1;
+  position: absolute;
+  top: 7%;
+  left: 5%;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  background: #152647bf;
+  color: #e5efff;
+  backdrop-filter: blur(18px);
+  border: 1px solid #afccff78;
+  font-size: clamp(1rem, 1.8vw, 1.95rem);
+}
+.seal strong {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+.seal svg {
+  position: absolute;
+  inset: 0;
+  fill: currentColor;
+  font: 600 10px var(--font-body);
+  letter-spacing: 1.8px;
+  animation: orbit-text 48s linear infinite;
+}
+@keyframes orbit-text {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid var(--line);
+  padding: 35px 0;
+  margin-bottom: 35px;
+}
+.totals > div {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  color: var(--mist);
+  font-size: 0.9rem;
+  gap: 9px;
+  padding-inline: 7px;
+}
+.totals > div + div {
+  border-left: 1px solid var(--line);
+}
+.totals strong {
+  font: 500 clamp(2.2rem, 3.5vw, 3.6rem) / 1 var(--font-display);
+  color: #f1f6ff;
+  letter-spacing: -0.065em;
+}
+.totals strong span {
+  color: #aecaff;
+}
+.questions {
+  padding-block: 75px 110px;
+  align-items: start;
+  border-top: 1px solid var(--line);
+}
+.questions .more {
+  margin-top: 25px;
+}
+.questions details {
+  border-bottom: 1px solid var(--line);
+}
+.questions summary {
+  counter-increment: faq;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 19px 0;
+  gap: 14px;
+  font: 500 clamp(1.05rem, 1.5vw, 1.45rem) / 1.35 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+.questions summary:after {
+  content: "+";
+  color: #c9ddff;
+  font-size: 1.5rem;
+}
+.questions details[open] summary:after {
+  content: "−";
+}
+.questions details p {
+  font-size: 1rem;
+  padding: 0 14px 9px 0;
+}
+.questions p a,
+.night-copy p a {
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+}
+.mission-banner {
+  border-radius: 20px;
+  min-height: clamp(350px, 33vw, 558px);
+  display: flex;
+  align-items: end;
+  padding: clamp(25px, 5vw, 88px);
+  background-image:
+    linear-gradient(60deg, #020718ec, #07112452 65%, #06122400), url(../assets/about/workshop.webp);
+  background-size:
+    cover,
+    202% auto;
+  background-position:
+    center,
+    99.6% 28%;
+}
+.mission-banner h2 {
+  font-size: clamp(2.35rem, 4.2vw, 5rem);
+  margin: 0;
+  text-wrap: balance;
+}
+.feature-band {
+  padding-block: clamp(55px, 7vw, 110px);
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+}
+.mission-banner + .feature-band {
+  border: 0;
+  margin: 0;
+}
+.line-list {
+  counter-reset: step;
+}
+.line-list article {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 20px 48px;
+  counter-increment: step;
+  position: relative;
+}
+.line-list article:before {
+  content: "0" counter(step);
+  position: absolute;
+  left: 0;
+  top: 26px;
+  color: var(--color-ice);
+  font-size: 0.85rem;
+}
+.line-list h3,
+.activity h3 {
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2vw, 2.2rem);
+  line-height: 1.2;
+  margin: 0 0 9px;
+}
+.line-list p {
+  font-size: 1rem;
+  margin: 0;
+}
+.mission-path {
+  padding-block: 0 38px;
+}
+.pick-row {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.activity:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1.22fr;
+  background: #0e1b35;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  animation: soft-entry 0.33s;
+}
+.activity .atlas {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: none;
+  min-height: 335px;
+}
+.activity .atlas:before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 435px);
+  aspect-ratio: 1;
+  background: url(../assets/about/workshop.webp) 1% 1%/203%;
+}
+.activity .auditorium:before {
+  background-position: 1% 99%;
+}
+.activity .gathering:before {
+  background-position: 99% 1%;
+}
+.activity > div + div {
+  padding: clamp(25px, 4vw, 70px);
+  align-self: center;
+}
+.activity .more {
+  margin-top: 24px;
+}
+@keyframes soft-entry {
+  from {
+    opacity: 0.45;
+    transform: translateY(6px);
+  }
+}
+.route-on {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-block: 1px solid var(--line);
+  padding-block: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+.route-on .more {
+  font: 500 clamp(1.4rem, 2.45vw, 2.6rem) / 1.1 var(--font-display);
+  letter-spacing: -0.04em;
+  gap: 15px;
+}
+.route-on .more span {
+  font-size: 1em;
+  color: var(--color-ice);
+}
+.route-on .kicker {
+  margin: 0;
+  font-size: 0.68rem;
+}
+.lunar-disc {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  background-size: 222% auto;
+  background-position: 95.1% 94.4%;
+  box-shadow: 0 0 55px #9abaff40;
+  overflow: hidden;
+}
+@media (max-width: 920px) {
+  .activity:not([hidden]),
+  .duo {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .mission-intro {
+    padding-block: 52px 46px;
+  }
+  .photo-pair {
+    width: min(100%, 560px);
+    justify-self: center;
+  }
+  .duo p,
+  .activity p {
+    max-width: 68ch;
+  }
+  .questions {
+    padding-block: 52px 66px;
+  }
+  .questions .more {
+    margin-top: 0;
+  }
+  .activity:not([hidden]) {
+    gap: 0;
+  }
+  .activity .atlas {
+    min-height: 0;
+    aspect-ratio: 2;
+    width: 100%;
+  }
+  .activity .atlas:before {
+    width: 100%;
+  }
+  .totals {
+    margin-bottom: 22px;
+  }
+  .mission-banner {
+    background-size:
+      cover,
+      206% auto;
+  }
+  .seal {
+    font-size: clamp(0.9rem, 4vw, 1.7rem);
+  }
+}
+@media (max-width: 620px) {
+  .totals {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 30px;
+    padding: 26px 0;
+  }
+  .totals > div {
+    font-size: 0.78rem;
+  }
+  .totals > div:nth-child(3) {
+    border: 0;
+  }
+  .aok .feature-title {
+    font-size: clamp(2.3rem, 9vw, 3.4rem);
+    margin-bottom: 19px;
+  }
+  .mission-banner {
+    background-size:
+      cover,
+      auto 740px;
+    background-position:
+      center,
+      99.5% 2%;
+    min-height: 350px;
+  }
+  .mission-banner h2 {
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
+  }
+  .pick-row button.chapter-btn {
+    font-size: 0.79rem;
+    padding: 11px 14px;
+  }
+  .route-on {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .line-list article {
+    padding-left: 36px;
+  }
+  .photo-pair .gathering {
+    border-width: 5px;
+  }
+}
+.aok .more > span:has(svg),
+.aok .chapter-btn span:has(svg) {
+  display: inline-flex;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seal svg {
+    animation: none;
+  }
+}
