@@ -1,0 +1,165 @@
+.moon-lab {
+  border-block: 1px solid var(--line);
+  padding-block: clamp(56px, 6.4vw, 110px);
+  margin-bottom: clamp(60px, 6vw, 96px);
+  background:
+    radial-gradient(ellipse at 76% 54%, #2842786b, transparent 50%),
+    linear-gradient(90deg, #060d1e 12%, #060d1ef0 38%, #03091c9c),
+    url(../assets/about/night.webp) center 4% / cover;
+}
+.moon-lab .duo {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr);
+}
+.lunar-sky {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.track,
+.track:before,
+.track:after,
+.track i {
+  position: absolute;
+  border-radius: 50%;
+}
+.track {
+  inset: 7%;
+  border: 1px solid #adcfff54;
+}
+.track:before,
+.track:after {
+  content: "";
+  inset: -6%;
+  border: 1px dashed #b4d7ff30;
+}
+.track:after {
+  inset: 6%;
+  border-style: solid;
+}
+.track i {
+  left: calc(50% - 5px);
+  top: -5px;
+  background: white;
+  box-shadow: 0 0 10px 4px #92bbfc;
+  width: 10px;
+  height: 10px;
+}
+.lunar-sky .lunar-disc {
+  width: 66%;
+  position: relative;
+  box-shadow: 0 0 60px #b6d7ff3b;
+}
+.lunar-sky svg {
+  display: block;
+  width: 100%;
+}
+.lunar-day {
+  position: absolute;
+  bottom: 4%;
+  padding: 8px 19px;
+  background: #0c1a35;
+  border: 1px solid #cedcff66;
+  border-radius: 40px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+.lunar-output,
+.phase-actions,
+.ends {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+.lunar-output {
+  margin-top: 35px;
+  color: #c8e0ff;
+}
+.lunar-output strong {
+  font: 500 clamp(1.25rem, 2.1vw, 1.9rem) var(--font-display);
+  letter-spacing: -0.03em;
+  color: white;
+}
+.moon-lab input,
+.focus-lab input {
+  width: 100%;
+  margin: 4px 0;
+  accent-color: #b9d7ff;
+  height: 35px;
+  cursor: pointer;
+}
+.ends,
+.moon-lab small {
+  font-size: 0.79rem;
+  color: #c0cde3;
+}
+.phase-actions {
+  justify-content: flex-start;
+  gap: 26px;
+  margin: 24px 0 23px;
+}
+.phase-actions button:first-child {
+  min-width: 136px;
+}
+.moon-lab small a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 920px) {
+  .moon-lab .duo,
+  .night-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .night-copy {
+    display: contents;
+  }
+  .lunar-sky {
+    grid-row: auto;
+    max-width: 360px;
+    align-self: center;
+    order: 0;
+  }
+  .night-copy > *:nth-child(n + 4) {
+    order: 1;
+  }
+  .lunar-output {
+    margin-top: 25px;
+  }
+  .moon-lab {
+    background-size:
+      auto,
+      auto,
+      auto 160%;
+  }
+  .lunar-day {
+    font-size: 0.64rem;
+    padding: 6px 14px;
+    bottom: 2%;
+  }
+  .phase-actions {
+    gap: 20px;
+  }
+}
+.lunar-sky {
+  overflow: clip;
+}
+#play-cycle:before {
+  content: "";
+  width: 0.77em;
+  height: 0.88em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+#play-cycle.playing:before {
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+}
+#play-cycle {
+  gap: 10px;
+}
