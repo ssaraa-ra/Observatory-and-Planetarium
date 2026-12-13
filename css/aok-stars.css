@@ -1,0 +1,427 @@
+.star-invite,
+.star-field {
+  background:
+    linear-gradient(90deg, #081328 0%, #0a1632d4 39%, #1022544a 86%),
+    url(../assets/about/night.webp) 63% 10% / 150% auto no-repeat,
+    #0a1831;
+  position: relative;
+  overflow: hidden;
+}
+.star-invite {
+  margin: 0 auto 90px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  border: 1px solid #a5c5ff40;
+  border-radius: 22px;
+  isolation: isolate;
+}
+.invite-copy {
+  padding: 52px 0 52px clamp(32px, 4vw, 68px);
+}
+.star-invite .kicker {
+  margin-bottom: 18px;
+}
+.invite-copy h2 {
+  font-size: clamp(2.1rem, 4.1vw, 4.4rem);
+  margin: 0 0 16px;
+}
+.invite-copy p {
+  font-size: 1.03rem;
+  line-height: 1.65;
+  color: #d0daec;
+  max-width: 435px;
+  margin-bottom: 25px;
+}
+.star-invite .launch {
+  width: fit-content;
+  gap: 24px;
+  padding: 13px 23px;
+}
+.sky-medallion {
+  max-width: 100%;
+  width: 460px;
+  justify-self: center;
+}
+.invite-stars {
+  filter: drop-shadow(0 0 4px #8ac7ff) drop-shadow(0 0 8px #9baaff);
+}
+.star-room .lead {
+  max-width: 820px;
+  margin-bottom: 24px;
+}
+.star-room h1 {
+  font-size: clamp(3.3rem, 5.1vw, 5rem);
+}
+.pattern-picker,
+.lab-actions,
+.lab-end,
+#progress-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pattern-picker {
+  margin: 0 0 24px;
+}
+.pattern-picker button {
+  min-height: 44px;
+}
+.sky-game {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(303px, 1fr);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0e1a32;
+}
+.star-field {
+  display: grid;
+  place-items: center;
+  min-height: 465px;
+  background:
+    linear-gradient(120deg, #020818b0, #14275d47 60%, #04112480),
+    url(../assets/about/night.webp) 65% top/auto 220%;
+}
+.star-field:before {
+  content: "";
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 1;
+  left: 12.5%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: 1px solid #c5e3ff22;
+  outline: 1px dashed #bdd3ff29;
+  outline-offset: 18px;
+  box-shadow: 0 0 0 44px #a5d4ff04;
+  pointer-events: none;
+}
+.compass,
+.field-note {
+  position: absolute;
+  left: 24px;
+  color: #cdddff;
+  font-size: 0.72rem;
+}
+.compass {
+  top: 24px;
+  letter-spacing: 0.13em;
+  font-weight: 600;
+}
+.field-note {
+  bottom: 22px;
+  color: #c3d0eb;
+}
+.plot {
+  position: relative;
+  aspect-ratio: 5/3;
+  width: 96%;
+  max-width: 845px;
+  isolation: isolate;
+}
+.paths,
+.dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.paths line {
+  stroke: #cbe6ff;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 2px #6aafff);
+}
+.paths line.guide {
+  stroke: #c2d3f5b8;
+  stroke-dasharray: 4 6;
+  stroke-width: 1.2;
+}
+.dots button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+.dots button:before,
+.dots button:after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.dots button:before {
+  background: white;
+  width: 9px;
+  height: 9px;
+  box-shadow:
+    0 0 7px 2px #b1e6ff,
+    0 0 22px 5px #66a5ff;
+}
+.dots button:after {
+  width: 27px;
+  height: 27px;
+  border: 1px solid #ccedff9e;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.dots button:hover:after,
+.dots button:focus-visible:after {
+  transform: scale(1.25);
+  border-color: white;
+}
+.dots button[aria-pressed="true"]:after {
+  background: #ffda8526;
+  border-color: #ffd58a;
+}
+.dots button[aria-pressed="true"]:before {
+  background: #fff5ce;
+  box-shadow:
+    0 0 6px 2px #ffd882,
+    0 0 23px 7px #ffb058ab;
+}
+.dots button span {
+  position: absolute;
+  top: 89%;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 1px 5px black;
+  padding: 1px 5px;
+  background: #040e219e;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dots button[aria-pressed="false"] span {
+  visibility: hidden;
+}
+.sky-notes {
+  padding: clamp(24px, 3vw, 44px);
+  align-self: center;
+}
+.sky-notes .kicker {
+  margin-bottom: 16px;
+}
+.sky-notes h2 {
+  font-size: clamp(2rem, 3.2vw, 3.15rem);
+  margin: 0 0 17px;
+}
+#clue {
+  color: #c8d5ef;
+  line-height: 1.68;
+  margin-bottom: 26px;
+}
+#progress-line {
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #e8efff;
+  gap: 5px;
+}
+#last-choice {
+  color: #ffda96;
+}
+.sky-notes progress {
+  display: block;
+  appearance: none;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #293856;
+  margin: 12px 0 23px;
+  width: 100%;
+  height: 5px;
+}
+.sky-notes progress::-webkit-progress-bar {
+  background: #293856;
+}
+.sky-notes progress::-webkit-progress-value {
+  background: #b9d9ff;
+}
+.sky-notes progress::-moz-progress-bar {
+  background: #b9d9ff;
+}
+.sky-notes .launch {
+  color: #09172c;
+  padding: 11px 19px;
+}
+.sky-notes .chapter-btn {
+  padding: 11px 17px;
+}
+.sky-result:not([hidden]) {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.sky-result .more {
+  font-size: 0.85rem;
+}
+.lab-end {
+  justify-content: space-between;
+  margin-top: 15px;
+}
+.lab-end p,
+.lab-links {
+  margin: 0;
+  color: var(--mist);
+  font-size: 0.84rem;
+}
+.lab-links {
+  margin-top: 26px;
+}
+.lab-links a {
+  display: inline-block;
+  color: #b8d2ff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 960px) {
+  .star-invite {
+    background-size:
+      cover,
+      auto 180%;
+  }
+  .sky-game {
+    grid-template-columns: 1fr;
+  }
+  .star-field {
+    min-height: 350px;
+  }
+  .plot {
+    width: 90%;
+    max-width: 680px;
+    margin: 55px 0 60px;
+  }
+  .sky-notes {
+    padding: 28px;
+  }
+  .star-room .lead {
+    max-width: 620px;
+  }
+}
+@media (max-width: 700px) {
+  .star-invite {
+    grid-template-columns: 1fr;
+    margin-bottom: 55px;
+    background:
+      linear-gradient(#081328 7%, #0c1838cc 39%, #0a153753),
+      url(../assets/about/night.webp) 65% top/auto 184%;
+  }
+  .invite-copy {
+    padding: 30px 25px 0;
+  }
+  .sky-medallion {
+    width: min(95%, 370px);
+    margin: 8px auto;
+  }
+  .star-room h1 {
+    font-size: clamp(2.4rem, 9vw, 3.8rem);
+  }
+  .star-room .lead {
+    font-size: 0.93rem;
+    line-height: 1.5;
+    margin-top: 14px;
+  }
+  .star-field {
+    min-height: 280px;
+  }
+  .pattern-picker {
+    gap: 6px;
+    margin-bottom: 15px;
+  }
+  .pattern-picker button {
+    padding: 9px 10px;
+    font-size: 0.76rem;
+    gap: 4px;
+    min-height: 40px;
+  }
+  .compass,
+  .field-note {
+    left: 16px;
+    font-size: 0.63rem;
+  }
+  .compass {
+    top: 18px;
+  }
+  .field-note {
+    bottom: 15px;
+  }
+  .plot {
+    width: 96%;
+    aspect-ratio: 1.45;
+  }
+  .dots button span {
+    font-size: 0.67rem;
+  }
+  .dots button:after {
+    width: 20px;
+    height: 20px;
+  }
+  .dots button:before {
+    width: 7px;
+    height: 7px;
+  }
+  .sky-notes {
+    padding: 24px 20px;
+  }
+  .sky-notes .kicker {
+    margin-bottom: 10px;
+  }
+  .sky-notes h2 {
+    font-size: 2.1rem;
+    margin-bottom: 12px;
+  }
+  #clue {
+    margin-bottom: 16px;
+    font-size: 0.94rem;
+  }
+  .lab-end {
+    gap: 2px;
+  }
+  .lab-links {
+    line-height: 2;
+  }
+  .star-room .crumb {
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 390px) {
+  .pattern-picker button {
+    font-size: 0.71rem;
+    padding: 8px 7px;
+  }
+  .dots button {
+    width: 38px;
+    height: 38px;
+  }
+  .dots button span {
+    font-size: 0.62rem;
+  }
+  .star-room {
+    width: calc(100% - 30px);
+  }
+}
+
+.star-room [hidden] {
+  display: none;
+}
+.pattern-picker {
+  scroll-margin-top: 12px;
+}
