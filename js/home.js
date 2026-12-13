@@ -158,3 +158,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const backToTopButton = document.getElementById("back-to-top");
+
+  if (!backToTopButton) return;
+
+  const updateButton = () => {
+    backToTopButton.classList.toggle("is-visible", window.scrollY > 400);
+  };
+
+  window.addEventListener("scroll", updateButton, { passive: true });
+
+  backToTopButton.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+
+  updateButton();
+});
