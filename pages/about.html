@@ -18,6 +18,8 @@
     <script src="../js/main.js" defer></script>
     <link rel="stylesheet" href="../css/aok-stars.css" />
     <link rel="stylesheet" href="../css/aok-outreach.css" />
+    <link rel="stylesheet" href="../css/aok-moon.css" />
+    <script src="../js/about/moon.js" defer></script>
   </head>
   <body class="aok">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -210,9 +212,59 @@
           </a>
         </div>
       </section>
+      <section class="moon-lab" id="moon" aria-labelledby="moon-title">
+        <div class="page-container duo">
+          <div class="night-copy">
+            <div class="kicker">✦ &nbsp; Sky workshop &nbsp; / &nbsp; 01</div>
+            <h2 class="feature-title" id="moon-title">A month of <span>moonlight.</span></h2>
+            <p>
+              Half of the Moon is always sunlit outside an eclipse. As it orbits Earth, the part of that
+              bright half we can see changes. Slide through a lunar month to see how.
+            </p>
+            <div class="lunar-output">
+              <strong id="phase-name">Waxing gibbous</strong><span id="lit">85% lit</span>
+            </div>
+            <input
+              type="range"
+              id="phase"
+              aria-label="Days since new moon"
+              min="0"
+              max="1000"
+              value="375"
+            />
+            <div class="ends"><span>New moon</span><span>Full moon</span><span>New moon</span></div>
+            <div class="phase-actions">
+              <button class="chapter-btn" id="play-cycle" type="button">Play cycle</button
+              ><button class="more" id="full" type="button">Full moon</button>
+            </div>
+            <small
+              >Illustrated 29.5-day cycle &nbsp; · &nbsp;
+              <a href="https://science.nasa.gov/moon/moon-phases/" target="_blank" rel="noopener"
+                >NASA phase guide
+                <svg
+                  aria-hidden="true"
+                  width="0.91em"
+                  height="0.91em"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M3 17 17 3M4 3H17V16" /></svg></a
+            ></small>
+          </div>
+          <div class="lunar-sky" aria-hidden="true">
+            <div class="track"><i></i></div>
+            <div class="lunar-disc">
+              <svg viewBox="0 0 100 100"><path id="moon-shade" fill="#030a1bee"></path></svg>
+            </div>
+            <div class="lunar-day">Day <span>11.1</span></div>
+          </div>
+        </div>
+      </section>
       <section class="page-container star-invite" aria-labelledby="invite-heading">
         <div class="invite-copy">
-          <div class="kicker"><span aria-hidden="true">✦</span> AOK · Sky workshop</div>
+          <div class="kicker"><span aria-hidden="true">✦</span> Sky workshop &nbsp; / &nbsp; 02</div>
           <h2 id="invite-heading">Connect the <span>stars.</span></h2>
           <p>
             Can you find a W in the night sky? Join five bright stars to reveal Cassiopeia, then try two
