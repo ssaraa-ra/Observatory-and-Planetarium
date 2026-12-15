@@ -109,3 +109,40 @@
     font-size: 0.94rem;
   }
 }
+.blueprint {
+  margin: 0;
+  background: radial-gradient(ellipse at 26% 55%, #1f426d, #0f1d37);
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: #c4e4ff;
+}
+.blueprint svg {
+  width: 100%;
+}
+.blueprint text {
+  text-anchor: middle;
+  font: 500 17px var(--font-display);
+  fill: currentColor;
+  stroke: none;
+}
+.blueprint figcaption {
+  font-size: 0.78rem;
+  color: var(--mist);
+  padding: 12px 0 0;
+  text-align: center;
+}
+.dome-shape {
+  transition: opacity 0.35s;
+}
+.dome-story:has(button:first-child[aria-pressed="true"]) .dome-shape:last-child,
+.dome-story:has(button:last-child[aria-pressed="true"]) .dome-shape:not(:last-child) {
+  opacity: 0.38;
+}
+.dome-story .choice-text {
+  min-height: 7em;
+  margin: 0;
+}
+.dome-story .pick-row {
+  margin-top: 26px;
+}

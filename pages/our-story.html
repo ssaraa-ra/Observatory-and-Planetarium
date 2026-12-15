@@ -18,6 +18,8 @@
     <script src="../js/main.js" defer></script>
     <link rel="stylesheet" href="../css/aok-story.css" />
     <script src="../js/about/story.js" defer></script>
+    <link rel="stylesheet" href="../css/aok-outreach.css" />
+    <script src="../js/about/choices.js" defer></script>
   </head>
   <body class="aok">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -140,28 +142,88 @@
           <button class="more" id="next" type="button">Next chapter →</button>
         </div>
       </section>
-    </main>
-    <div class="credits page-container">
-      <span>Illustrations are artistic interpretations of the observatory.</span>
-      <div>
-        Sources &nbsp;
-        <a href="https://news.ucsc.edu/2024/06/kosovo-observatory/" target="_blank" rel="noopener"
-          >UC Santa Cruz ↗︎</a
-        >
-        <a
-          href="https://prishtinainsight.com/kosovos-first-observatory-and-planetarium-inspires-a-new-generation-of-stargazers-mag/"
-          target="_blank"
-          rel="noopener"
-          >Prishtina Insight ↗︎</a
-        >
-        <a
-          href="https://www.evropaelire.org/a/hapet-observatori-planeteriumi-pare-kombetar-kosove/32999784.html"
-          target="_blank"
-          rel="noopener"
-          >Radio Evropa e Lirë ↗︎</a
-        >
+      <div class="page-container">
+        <section class="duo feature-band dome-story">
+          <div>
+            <div class="kicker">✦ &nbsp; Building the observatory</div>
+            <h2 class="feature-title">Why <span>two domes?</span></h2>
+            <p>
+              From the outside, both roofs look like pieces of the sky. Inside, one admits a narrow beam
+              of real starlight. The other becomes a screen.
+            </p>
+            <div class="pick-row" role="group" aria-label="Highlight a dome">
+              <button class="chapter-btn" aria-pressed="true">Observatory</button
+              ><button class="chapter-btn" aria-pressed="false">Planetarium</button>
+            </div>
+            <div aria-live="polite">
+              <p class="choice-text">
+                The 6-metre observing dome houses the 14-inch telescope. The opening in the roof lets the
+                instrument look out while the walls shelter the equipment.
+              </p>
+              <p class="choice-text" hidden>
+                The 9-metre dome curves around 50 seats. From below, the projection fills your field of
+                view and makes the stars appear to surround you.
+              </p>
+            </div>
+          </div>
+          <figure class="blueprint">
+            <svg
+              viewBox="0 0 560 304"
+              role="img"
+              aria-label="Illustration comparing the diameters of the observatory and planetarium domes"
+            >
+              <defs>
+                <pattern id="gridline" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M0 20V0H20" fill="none" stroke="#9db7de" stroke-opacity=".18" />
+                </pattern>
+                <linearGradient id="lit-glass" x2="0" y2="1">
+                  <stop stop-color="#95cdff" stop-opacity=".64" />
+                  <stop offset="1" stop-color="#467de1" stop-opacity=".04" />
+                </linearGradient>
+              </defs>
+              <rect width="560" height="304" fill="url(#gridline)" />
+              <g stroke="currentColor" stroke-width="1.4" fill="none">
+                <path d="M20 235H540M20 241H540" opacity=".6" />
+                <g class="dome-shape">
+                  <path d="M46 163a88 88 0 0 1 176 0Z" fill="url(#lit-glass)" />
+                  <path
+                    d="M112 163Q112 93 140 75M151 163Q150 100 148 76M46 170H222V235H46ZM47 163V170M221 163V170M56 180H212M61 181V235M206 181V235M112 235V193H155V235M133 194V235M46 254v13m0-6h176m0-7v13"
+                  />
+                  <path d="M134 75V32M46 166V37M222 166V37" stroke-dasharray="3 6" opacity=".7" />
+                  <text x="134" y="288">6 m</text>
+                </g>
+                <g class="dome-shape">
+                  <path d="M258 163a132 132 0 0 1 264 0Z" fill="url(#lit-glass)" />
+                  <path
+                    d="M390 31V163M389 31Q316 44 316 163M391 31Q464 44 464 163M260 163V170M520 163V170M258 170H522V235H258ZM268 180H512M274 181V235M506 181V235M363 235V193H417V235M390 194V235M258 254v13m0-6h264m0-7v13"
+                  />
+                  <path d="M390 31V8M258 165V20M522 165V20" stroke-dasharray="3 6" opacity=".7" />
+                  <text x="390" y="288">9 m</text>
+                </g>
+              </g>
+            </svg>
+            <figcaption>Rashincë &nbsp; / &nbsp; Dome diameters · Schematic view</figcaption>
+          </figure>
+        </section>
       </div>
-    </div>
+      <div class="page-container route-on">
+        <a class="kicker" href="about.html#chapters">← &nbsp; Back to About AOK</a
+        ><a class="more" href="inside.html"
+          >Step inside in 360°
+          <span aria-hidden="true"
+            ><svg
+              aria-hidden="true"
+              width="0.91em"
+              height="0.91em"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M3 17 17 3M4 3H17V16" /></svg></span
+        ></a>
+      </div>
+    </main>
     <footer class="site-footer">
     <div class="page-container footer-main">
       <div class="footer-brand-block">
