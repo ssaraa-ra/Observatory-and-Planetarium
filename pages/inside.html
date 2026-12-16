@@ -20,6 +20,8 @@
     <script src="../js/about/vendor/react.min.js" defer></script>
     <script src="../js/about/vendor/react-dom.min.js" defer></script>
     <script src="../js/about/tour.js" defer></script>
+    <link rel="stylesheet" href="../css/aok-outreach.css" />
+    <script src="../js/about/focus.js" defer></script>
   </head>
   <body class="aok">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -71,6 +73,58 @@
           not shown to scale.
         </p>
       </section>
+      <div class="page-container">
+        <section id="focus" class="duo feature-band focus-lab">
+          <div class="eye-ring" aria-hidden="true"><div class="lunar-disc"></div></div>
+          <div>
+            <div class="kicker">✦ &nbsp; At the eyepiece</div>
+            <h2 class="feature-title">Find the <span>focus.</span></h2>
+            <p>
+              Imagine you’ve just stepped up to the telescope. Slowly turn the focus knob with the slider.
+              Stop where the Moon’s craters look sharpest.
+            </p>
+            <label for="focus-dial">Focus knob</label>
+            <input id="focus-dial" type="range" min="0" max="100" value="20" />
+            <div class="focus-feedback">
+              <strong role="status">Out of focus</strong
+              ><button type="button" class="chapter-btn" id="refocus">Try again ↺</button>
+            </div>
+            <p class="scope-note">
+              Practice simulation ·
+              <a href="about.html#moon"
+                >Explore lunar phases
+                <svg
+                  aria-hidden="true"
+                  width="0.91em"
+                  height="0.91em"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M3 17 17 3M4 3H17V16" /></svg
+              ></a>
+            </p>
+          </div>
+        </section>
+      </div>
+      <div class="page-container route-on">
+        <a class="kicker" href="about.html#chapters">← &nbsp; Back to About AOK</a
+        ><a class="more" href="star-lab.html"
+          >Connect the stars
+          <span aria-hidden="true"
+            ><svg
+              aria-hidden="true"
+              width="0.91em"
+              height="0.91em"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M3 17 17 3M4 3H17V16" /></svg></span
+        ></a>
+      </div>
     </main>
     <footer class="site-footer">
     <div class="page-container footer-main">

@@ -315,3 +315,47 @@ body:has(.spin-dialog[open]) {
     height: 100%;
   }
 }
+.eye-ring {
+  width: min(100%, 440px);
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #607496;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(#000, #01030c 65%, #1b263c 65.4%, #090e19 69%, #50698d 69.5%, #000 70%);
+  box-shadow:
+    0 0 0 10px #101b32,
+    0 0 0 11px #233457,
+    0 0 60px #5888eb30;
+}
+.eye-ring .lunar-disc {
+  width: 67%;
+  box-shadow: none;
+}
+.focus-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #b7d1ff;
+  margin: 5px 0;
+}
+.focus-lab .scope-note {
+  font-size: 0.83rem;
+  margin-top: 25px;
+}
+.focus-lab label {
+  display: block;
+  margin-top: 26px;
+}
+.scope-note a {
+  color: white;
+}
+@media (max-width: 920px) {
+  .eye-ring {
+    width: 72%;
+    margin: 0 auto 20px;
+  }
+}
