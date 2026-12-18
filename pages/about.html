@@ -20,6 +20,8 @@
     <link rel="stylesheet" href="../css/aok-outreach.css" />
     <link rel="stylesheet" href="../css/aok-moon.css" />
     <script src="../js/about/moon.js" defer></script>
+    <link rel="stylesheet" href="../css/aok-gallery.css" />
+    <script src="../js/about/gallery.js" defer></script>
   </head>
   <body class="aok">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -299,6 +301,38 @@
         </svg>
       </section>
 
+      <section class="page-container night-gallery" aria-labelledby="gallery-heading">
+        <div class="kicker">✦ &nbsp; Illustrated gallery</div>
+        <h2 class="feature-title" id="gallery-heading">From dusk <span>to dawn.</span></h2>
+        <div class="night-frames">
+          <button class="night-photo" data-scene="0" aria-haspopup="dialog">
+            <span>Dusk</span><span aria-hidden="true">⤢</span>
+          </button>
+          <button class="night-photo" data-scene="1" aria-haspopup="dialog">
+            <span>Midnight</span><span aria-hidden="true">⤢</span>
+          </button>
+          <button class="night-photo" data-scene="2" aria-haspopup="dialog">
+            <span>Dawn</span><span aria-hidden="true">⤢</span>
+          </button>
+        </div>
+        <dialog id="night-view" aria-label="Illustrated gallery">
+          <div class="photo-body">
+            <div class="photo-bar">
+              <span class="photo-index"></span><button aria-label="Close gallery" autofocus>×</button>
+            </div>
+            <div class="night-photo" role="img"></div>
+            <div class="photo-caption">
+              <div aria-live="polite">
+                <h3></h3>
+                <p></p>
+              </div>
+              <div class="photo-arrows">
+                <button aria-label="Previous image">←</button><button aria-label="Next image">→</button>
+              </div>
+            </div>
+          </div>
+        </dialog>
+      </section>
       <section class="page-container duo questions" aria-labelledby="q-title">
         <div>
           <div class="kicker">✦ &nbsp; Before your visit</div>
