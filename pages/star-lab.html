@@ -18,6 +18,8 @@
     <script src="../js/main.js" defer></script>
     <link rel="stylesheet" href="../css/aok-stars.css" />
     <script src="../js/about/star-lab.js" defer></script>
+    <link rel="stylesheet" href="../css/aok-outreach.css" />
+    <script src="../js/about/quiz.js" defer></script>
   </head>
   <body class="aok">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -66,7 +68,7 @@
         <p class="lead">
           A mini planetarium workshop. Pick a pattern, then tap each bright star to draw it in the sky.
         </p>
-        <div class="pattern-picker" role="group" aria-label="Choose a pattern"></div>
+        <div class="pattern-picker" id="dipper" role="group" aria-label="Choose a pattern"></div>
         <div class="sky-game">
           <div class="star-field" role="group" aria-label="Interactive star chart">
             <div class="compass" aria-hidden="true">✦ &nbsp; AOK &nbsp; / &nbsp; SKY WORKSHOP</div>
@@ -95,7 +97,20 @@
         </div>
         <div class="lab-end">
           <p id="total"></p>
-          <a class="more" href="inside.html">Explore the 3D tour <span>↗︎</span></a>
+          <a class="more" href="inside.html"
+            >Explore the 360° tour
+            <span
+              ><svg
+                aria-hidden="true"
+                width="0.91em"
+                height="0.91em"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M3 17 17 3M4 3H17V16" /></svg></span
+          ></a>
         </div>
         <div class="lab-links">
           Further reading &nbsp;
@@ -118,6 +133,45 @@
           >
         </div>
       </section>
+      <div class="page-container">
+        <section class="duo feature-band sky-quiz">
+          <div>
+            <div class="kicker">✦ &nbsp; Memory challenge</div>
+            <h2 class="feature-title">Know your <span>night sky?</span></h2>
+            <p>
+              Try three questions about the patterns above. If you get stuck, the chart is yours to
+              explore again.
+            </p>
+            <a class="more" href="#dipper">Back to the chart ↑</a>
+          </div>
+          <div class="quiz-box">
+            <div id="quiz-question" tabindex="-1">
+              <div class="kicker" id="quiz-step"></div>
+              <h3 id="question"></h3>
+            </div>
+            <div class="options"></div>
+            <p role="status" id="feedback"></p>
+            <button class="chapter-btn" id="quiz-next" hidden>Next question →</button>
+          </div>
+        </section>
+      </div>
+      <div class="page-container route-on">
+        <a class="kicker" href="about.html#chapters">← &nbsp; Back to About AOK</a
+        ><a class="more" href="our-mission.html"
+          >Explore our mission
+          <span aria-hidden="true"
+            ><svg
+              aria-hidden="true"
+              width="0.91em"
+              height="0.91em"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M3 17 17 3M4 3H17V16" /></svg></span
+        ></a>
+      </div>
     </main>
     <footer class="site-footer">
     <div class="page-container footer-main">

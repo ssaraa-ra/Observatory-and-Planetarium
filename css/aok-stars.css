@@ -425,3 +425,41 @@
 .pattern-picker {
   scroll-margin-top: 12px;
 }
+.quiz-box {
+  padding: clamp(20px, 3.2vw, 52px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #0f1d37;
+}
+.quiz-box h3 {
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2vw, 2.15rem);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.options {
+  display: grid;
+  gap: 10px;
+}
+.options button {
+  border-radius: 12px;
+  background: #162846;
+  border: 1px solid var(--line);
+  padding: 12px 18px;
+  text-align: left;
+}
+.options button:enabled:hover,
+.options button:focus-visible {
+  background: #284167;
+}
+.options button:disabled {
+  cursor: default;
+}
+#feedback {
+  font-size: 0.97rem;
+  margin: 20px 0;
+}
+#feedback:empty,
+.quiz-box button[hidden] {
+  display: none;
+}
