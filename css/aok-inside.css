@@ -359,3 +359,5 @@ body:has(.spin-dialog[open]) {
     margin: 0 auto 20px;
   }
 }
+
+#tour [hidden] { display: none; }

@@ -1,7 +1,4 @@
-// React zgjedh pamjen. CSS shfaq kornizen perkatese te imazhit.
 function startTour() {
-  const h = React.createElement;
-  const { useState, useRef, useEffect } = React;
   const exhibits = [
     {
       name: "Telescope",
@@ -32,227 +29,116 @@ function startTour() {
       control: "Big Dipper guide",
     },
   ];
-  function Scene({ index }) {
+  const tour = document.querySelector("#tour");
+  const find = (selector) => tour.querySelector(selector);
+  const choices = tour.querySelectorAll(".choices button");
+  const viewer = find(".viewer"),
+    image = find(".still"),
+    area = find(".spin-area");
+  const slider = find(".slider input"),
+    guide = find(".switch input");
+  const dialog = find("dialog"),
+    expand = find(".expand");
+  let active = 0,
+    frame = 0,
+    zoom = 1,
+    drag = null;
+  function draw() {
+    const item = exhibits[active];
+    const row =
+      active === 2 ? Number(guide.checked) * 100 : slider.valueAsNumber * 50;
+    // Imazhi ka 12 kolona, nga nje per secilin kend.
+    image.style.backgroundPosition = (frame * 100) / 11 + "% " + row + "%";
+    image.style.transform = "scale(" + zoom + ")";
+    find(".frame-readout").textContent =
+      String(frame + 1).padStart(2, "0") + " / 12";
+    if (active !== 2) {
+      const value = (slider.valueAsNumber * item.max) / 2 + item.unit;
+      find("output").textContent = value;
+      slider.setAttribute("aria-valuetext", value);
+    }
+  }
+  function select(index) {
+    active = index;
     const item = exhibits[index];
-    const [frame, setFrame] = useState(0);
-    const [position, setPosition] = useState(1);
-    const [zoom, setZoom] = useState(1);
-    const [expanded, setExpanded] = useState(false);
-    const drag = useRef(null);
-    const dialog = useRef(null);
-    const wrap = (n) => ((n % 12) + 12) % 12;
-    const rotate = (direction) => setFrame((f) => wrap(f + direction));
-    useEffect(() => {
-      if (expanded) dialog.current.showModal();
-      else if (dialog.current.open) dialog.current.close();
-    }, [expanded]);
-    function reset() {
-      setFrame(0);
-      setZoom(1);
-    }
-    function begin(e) {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      drag.current = { x: e.clientX, frame };
-      e.currentTarget.setPointerCapture(e.pointerId);
-    }
-    function move(e) {
-      if (!drag.current) return;
-      const distance = e.clientX - drag.current.x;
-      setFrame(wrap(drag.current.frame - Math.round(distance / 25)));
-    }
-    const end = () => {
-      drag.current = null;
-    };
-    function view(full) {
-      const row = (position * 100) / (index === 2 ? 1 : 2);
-      return h(
-        "div",
-        { className: "viewer" },
-        h("div", {
-          className: "still still-" + index,
-          "aria-hidden": true,
-          style: {
-            backgroundPosition: (frame * 100) / 11 + "% " + row + "%",
-            transform: "scale(" + zoom + ")",
-          },
-        }),
-        h("div", {
-          className: "spin-area",
-          role: "group",
-          tabIndex: 0,
-          "aria-label":
-            item.name + ". Drag sideways or use the left and right arrow keys.",
-          onPointerDown: begin,
-          onPointerMove: move,
-          onPointerUp: end,
-          onPointerCancel: end,
-          onLostPointerCapture: end,
-          onKeyDown: (e) => {
-            if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-              e.preventDefault();
-              rotate(e.key === "ArrowLeft" ? -1 : 1);
-            }
-          },
-        }),
-        h("span", { className: "viewer-tag" }, "360° IMAGE VIEW"),
-        h(
-          "span",
-          { className: "frame-readout" },
-          String(frame + 1).padStart(2, "0") + " / 12",
-        ),
-        h(
-          "button",
-          {
-            className: "expand",
-            type: "button",
-            "aria-label": full ? "Close expanded view" : "Expand view",
-            onClick: () => setExpanded(!full),
-          },
-          full ? "×" : "⛶",
-        ),
-        h(
-          "div",
-          { className: "tools" },
-          h(
-            "button",
-            {
-              type: "button",
-              "aria-label": "Rotate left",
-              onClick: () => rotate(-1),
-            },
-            "←",
-          ),
-          h(
-            "button",
-            {
-              type: "button",
-              "aria-label": "Rotate right",
-              onClick: () => rotate(1),
-            },
-            "→",
-          ),
-          h(
-            "button",
-            {
-              type: "button",
-              "aria-label": "Zoom out",
-              disabled: zoom <= 0.7,
-              onClick: () => setZoom((z) => Math.max(0.7, z - 0.15)),
-            },
-            "−",
-          ),
-          h(
-            "button",
-            {
-              type: "button",
-              "aria-label": "Zoom in",
-              disabled: zoom >= 1.85,
-              onClick: () => setZoom((z) => Math.min(1.85, z + 0.15)),
-            },
-            "+",
-          ),
-          h(
-            "button",
-            { type: "button", "aria-label": "Reset view", onClick: reset },
-            "↺",
-          ),
-        ),
-        h("span", { className: "drag-hint" }, "Drag sideways to rotate"),
-      );
-    }
-    const control =
-      index === 2
-        ? h(
-            "label",
-            { className: "switch" },
-            h("input", {
-              type: "checkbox",
-              checked: position === 1,
-              onChange: (e) => setPosition(Number(e.target.checked)),
-            }),
-            item.control,
-          )
-        : h(
-            "label",
-            { className: "slider" },
-            item.control,
-            h("output", null, (position * item.max) / 2 + item.unit),
-            h("input", {
-              type: "range",
-              min: 0,
-              max: 2,
-              step: 1,
-              value: position,
-              "aria-label": item.control,
-              "aria-valuetext": (position * item.max) / 2 + item.unit,
-              onChange: (e) => setPosition(Number(e.target.value)),
-            }),
-          );
-    return h(
-      "div",
-      { className: "exhibit" },
-      expanded
-        ? h("div", { className: "viewer", "aria-hidden": true })
-        : view(false),
-      h(
-        "div",
-        { className: "notes" },
-        h("div", { className: "kicker" }, "Exhibit 0" + (index + 1) + " / 03"),
-        h("h2", null, item.title),
-        h("p", null, item.copy),
-        h(
-          "div",
-          { className: "metric" },
-          h("b", null, item.number),
-          item.metric,
-        ),
-        control,
-        index !== 2
-          ? h("p", { className: "preset-note" }, "3 preset positions")
-          : null,
-      ),
-      h(
-        "dialog",
-        {
-          className: "spin-dialog",
-          ref: dialog,
-          "aria-label": item.name + " expanded view",
-          onCancel: () => setExpanded(false),
-          onClose: () => setExpanded(false),
-        },
-        expanded ? view(true) : null,
-      ),
+    choices.forEach((btn, i) => btn.setAttribute("aria-pressed", i === index));
+    image.className = "still still-" + index;
+    area.setAttribute(
+      "aria-label",
+      item.name + ". Drag sideways or use the left and right arrow keys.",
     );
+    dialog.setAttribute("aria-label", item.name + " expanded view");
+    find(".notes .kicker").textContent = "Exhibit 0" + (index + 1) + " / 03";
+    find(".notes h2").textContent = item.title;
+    find(".notes p").textContent = item.copy;
+    find(".metric b").textContent = item.number;
+    find(".metric span").textContent = item.metric;
+    find(".slider span").textContent = item.control;
+    slider.setAttribute("aria-label", item.control);
+    find(".slider").hidden = find(".preset-note").hidden = index === 2;
+    find(".switch").hidden = index !== 2;
+    slider.value = 1;
+    guide.checked = true;
+    reset();
   }
-  function Tour() {
-    const [selected, setSelected] = useState(0);
-    return h(
-      React.Fragment,
-      null,
-      h(
-        "div",
-        {
-          className: "choices",
-          role: "group",
-          "aria-label": "Choose an exhibit",
-        },
-        ...exhibits.map((item, i) =>
-          h(
-            "button",
-            {
-              key: item.name,
-              type: "button",
-              "aria-pressed": i === selected,
-              onClick: () => setSelected(i),
-            },
-            item.name,
-          ),
-        ),
-      ),
-      h(Scene, { key: selected, index: selected }),
-    );
+  function rotate(n) {
+    frame = ((n % 12) + 12) % 12;
+    draw();
   }
-  const root = ReactDOM.createRoot(document.getElementById("tour"));
-  root.render(h(Tour));
+  const [left, right, minus, plus, home] =
+    tour.querySelectorAll(".tools button");
+  function scale(n) {
+    zoom = Math.max(0.7, Math.min(1.85, n));
+    minus.disabled = zoom <= 0.7;
+    plus.disabled = zoom >= 1.85;
+    draw();
+  }
+  function reset() {
+    frame = 0;
+    scale(1);
+  }
+  choices.forEach((btn, i) => (btn.onclick = () => select(i)));
+  slider.oninput = guide.onchange = draw;
+  left.onclick = () => rotate(frame - 1);
+  right.onclick = () => rotate(frame + 1);
+  minus.onclick = () => scale(zoom - 0.15);
+  plus.onclick = () => scale(zoom + 0.15);
+  home.onclick = reset;
+  area.onkeydown = (e) => {
+    if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+      e.preventDefault();
+      rotate(frame + (e.key === "ArrowLeft" ? -1 : 1));
+    }
+  };
+  area.onpointerdown = (e) => {
+    if (e.button !== 0 || !e.isPrimary) return;
+    drag = { x: e.clientX, frame, id: e.pointerId };
+    area.setPointerCapture(e.pointerId);
+  };
+  area.onpointermove = (e) => {
+    if (drag && drag.id === e.pointerId)
+      rotate(drag.frame - Math.round((e.clientX - drag.x) / 25));
+  };
+  area.onlostpointercapture = () => {
+    drag = null;
+  };
+  expand.onclick = () => {
+    if (dialog.open) {
+      dialog.close();
+      return;
+    }
+    dialog.append(viewer);
+    expand.textContent = "×";
+    expand.setAttribute("aria-label", "Close expanded view");
+    dialog.showModal();
+    area.focus();
+  };
+  dialog.onclose = () => {
+    find(".exhibit").prepend(viewer);
+    expand.textContent = "⛶";
+    expand.setAttribute("aria-label", "Expand view");
+    expand.focus();
+  };
+  select(0);
 }
 startTour();
