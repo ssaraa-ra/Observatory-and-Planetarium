@@ -1,0 +1,60 @@
+.aok .aok-numbers {
+  margin-block: 55px 20px;
+  padding: clamp(22px,5vw,70px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: linear-gradient(90deg,#061020df,transparent),linear-gradient(0deg,#060e1ff5,transparent 70%),url(../assets/about/night.webp) center 64%/cover;
+}
+.aok-numbers p { max-width: 360px; color: #dce9ff; line-height: 1.6; }
+.aok-stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  border-block: 1px solid #bddeff55;
+  margin: 65px 0 24px;
+  padding: 24px 0;
+  color: #dce9ff;
+}
+.aok-stats div + div { padding-left: 12%; border-left: 1px solid var(--line); }
+.aok-stats strong { display: block; color: white; font: 500 clamp(38px,5vw,70px)/1.2 var(--font-display); }
+.aok-stats small { font-size: 1.2rem; color: #accfff; }
+.aok .visit-action {
+  background: #b6d8ff;
+  color: #091327;
+  border: 0;
+  border-radius: 32px;
+  padding: 13px 22px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.aok .visit-action:hover { background: white; }
+.faq-search, #visit-comment {
+  color: white;
+  background: #101b30;
+  border: 1px solid #516886;
+  border-radius: 15px;
+  padding: 14px 16px;
+}
+.faq-search { display: flex; align-items: center; }
+.faq-search input { flex: 1; min-width: 0; background: none; color: inherit; font: inherit; border: 0; }
+.faq-search input::placeholder, #visit-comment::placeholder { color: #b7c6dc; }
+#faq-clear, #visit-stars button, #visit-delete { background: none; color: #adcfff; border: none; cursor: pointer; }
+#faq-clear { font-size: 24px; line-height: 1; }
+#faq-count, #visit-length { font-size: .9rem; color: #b9cbe4; margin: 12px 0; }
+.questions summary:hover, .questions details[open] summary { color: #a9d1ff; }
+.aok-review { border-top: 1px solid var(--line); padding-block: 64px; align-items: start; }
+.aok-review[hidden] { display: none; }
+#visit-stars { margin: 6px 0 22px; display: flex; }
+#visit-stars button { font-size: 36px; width: 44px; padding: 0; }
+#visit-stars button.lit, #visit-stars button:hover { color: #ffd286; }
+#visit-comment { width: 100%; display: block; resize: vertical; margin-top: 10px; font: inherit; box-sizing: border-box; }
+#visit-length { text-align: right; }
+#visit-message { margin-top: 14px; color: #a8d7ff; min-height: 24px; }
+#visit-message.error { color: #ffc6a4; }
+#visit-delete { padding: 12px; text-decoration: underline; }
+:is(.aok-review,.questions,.aok-numbers) :focus-visible { outline: 2px solid #abd8ff; outline-offset: 3px; }
+@media (max-width: 580px) {
+  .aok-stats { grid-template-columns: 1fr; margin-top: 35px; gap: 12px; }
+  .aok-stats div, .aok-stats div + div { display: flex; align-items: center; border: 0; padding: 0; }
+  .aok-stats strong { min-width: 98px; }
+  .aok-review { padding-block: 38px; }
+}

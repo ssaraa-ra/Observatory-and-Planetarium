@@ -26,6 +26,9 @@
     <script src="../js/about/gallery.js" defer></script>
     <link rel="stylesheet" href="../css/aok-passport.css" />
     <script src="../js/about/passport.js" defer></script>
+    <link rel="stylesheet" href="../css/aok-visit.css" />
+    <script src="../js/about/vendor/jquery-3.6.1.min.js" defer></script>
+    <script src="../js/about/visit.js" defer></script>
   </head>
   <body class="aok">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -132,6 +135,17 @@
             Rashincë, Shtime · Kosovo</span
           >
         </div>
+      </section>
+      <section class="page-container aok-numbers" aria-labelledby="numbers-title">
+        <div class="kicker">✦ &nbsp; Rashincë, Kosovo</div>
+        <h2 class="feature-title" id="numbers-title">AOK in <span>numbers.</span></h2>
+        <p>One dome opens to the real sky. The other brings the night sky indoors.</p>
+        <div class="aok-stats">
+          <div><strong>2</strong>Domes</div>
+          <div><strong>6 <small>m</small></strong>Observatory dome diameter</div>
+          <div><strong>14 <small>in</small></strong>Telescope aperture</div>
+        </div>
+        <button class="visit-action" id="replay-numbers" type="button" hidden>↻ &nbsp; Replay</button>
       </section>
       <section class="mission-intro page-container duo" id="purpose" aria-labelledby="mission-title">
         <div>
@@ -383,6 +397,13 @@
           ></a>
         </div>
         <div>
+          <div id="faq-tools" hidden>
+            <div class="faq-search">
+              <input id="faq-query" aria-label="Search questions and answers" placeholder="Search questions…" />
+              <button type="button" id="faq-clear" aria-label="Clear search" hidden>×</button>
+            </div>
+            <div id="faq-count" role="status"></div>
+          </div>
           <details open>
             <summary>What does AOK stand for?</summary>
             <p>
@@ -409,11 +430,34 @@
           <details>
             <summary>Can I explore from home?</summary>
             <p>
-              Yes. Open the <a href="inside.html">3D tour</a> to move the telescope, or try the
+              Yes. Open the <a href="inside.html">360° tour</a> to move the telescope, or try the
               <a href="star-lab.html">star workshop</a> to find three patterns in the sky.
             </p>
           </details>
         </div>
+      </section>
+      <section class="page-container duo aok-review" aria-labelledby="review-title" hidden>
+        <div>
+          <div class="kicker">✦ &nbsp; Your virtual visit</div>
+          <h2 id="review-title" class="feature-title">Share your <span>experience.</span></h2>
+          <p>Your rating and comment are saved only in this browser. They are not sent to AOK.</p>
+        </div>
+        <form id="aok-review-form" novalidate>
+          <div id="rating-label">How was your virtual visit?</div>
+          <div id="visit-stars" role="group" aria-labelledby="rating-label">
+              <button type="button" aria-label="1 out of 5" aria-pressed="false">☆</button>
+              <button type="button" aria-label="2 out of 5" aria-pressed="false">☆</button>
+              <button type="button" aria-label="3 out of 5" aria-pressed="false">☆</button>
+              <button type="button" aria-label="4 out of 5" aria-pressed="false">☆</button>
+              <button type="button" aria-label="5 out of 5" aria-pressed="false">☆</button>
+          </div>
+          <label for="visit-comment">Your highlight</label>
+          <textarea id="visit-comment" maxlength="300" rows="4" required placeholder="What stayed with you?"></textarea>
+          <div id="visit-length">0 / 300</div>
+          <button type="submit" class="visit-action">Save on this device</button>
+          <button type="button" id="visit-delete" hidden>Delete saved rating</button>
+          <div id="visit-message" role="status"></div>
+        </form>
       </section>
     </main>
     <footer class="site-footer">
