@@ -131,6 +131,7 @@ function drawPattern() {
     : "Pattern 0" + (active + 1) + " / 03";
   document.querySelector("#total").textContent =
     complete === 3 ? "All three patterns complete!" : complete + " of 3 patterns complete";
+  if (done) document.dispatchEvent(new CustomEvent("aok:stamp", { detail: "chart" }));
   result.hidden = !done;
   hint.hidden = done;
   hint.setAttribute("aria-pressed", guide);
