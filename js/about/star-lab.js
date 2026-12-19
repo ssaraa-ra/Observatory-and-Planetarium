@@ -236,4 +236,6 @@ document.querySelector("#save-chart").onclick = () => {
   a.download = pattern.name.replaceAll(" ", "-") + "-AOK.png";
   a.click();
 };
-choosePattern(0);
+choosePattern(
+  location.hash === "#dipper" || document.documentElement.dataset.entry === "#dipper" ? 1 : 0,
+);
