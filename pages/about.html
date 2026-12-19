@@ -24,6 +24,8 @@
     <script src="../js/about/moon.js" defer></script>
     <link rel="stylesheet" href="../css/aok-gallery.css" />
     <script src="../js/about/gallery.js" defer></script>
+    <link rel="stylesheet" href="../css/aok-passport.css" />
+    <script src="../js/about/passport.js" defer></script>
   </head>
   <body class="aok">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -215,6 +217,32 @@
             <span class="chapter-btn">Meet the team <span aria-hidden="true">→</span></span>
           </a>
         </div>
+      </section>
+      <section class="page-container passport" id="passport" aria-labelledby="pass-title">
+        <div class="pass-intro">
+          <div class="kicker">✦ &nbsp; Visitor activities</div>
+          <h2 id="pass-title" tabindex="-1">Astronomy <span>Passport.</span></h2>
+          <p>Pick a stamp to start an activity. Collect all four to download your night sky keepsake.</p>
+          <button id="pass-save" class="chapter-btn" hidden>Download passport ↓</button>
+        </div>
+        <div>
+          <div class="pass-grid"></div>
+          <div class="pass-line">
+            <span id="pass-count" aria-live="polite"></span
+            ><progress id="pass-track" max="4" value="0" aria-label="Stamps collected"></progress>
+          </div>
+          <div class="pass-line">
+            <small id="pass-info"></small><button type="button" id="pass-reset" hidden>Reset</button>
+          </div>
+        </div>
+        <dialog id="pass-dialog" aria-labelledby="reset-question">
+          <form method="dialog">
+            <h3 id="reset-question">Clear your stamps?</h3>
+            <p>This removes your Astronomy Passport progress from this browser.</p>
+            <button class="chapter-btn" value="keep" autofocus>Keep stamps</button>
+            <button class="chapter-btn" value="clear">Clear stamps</button>
+          </form>
+        </dialog>
       </section>
       <section class="moon-lab" id="moon" aria-labelledby="moon-title">
         <div class="page-container duo">

@@ -30,6 +30,7 @@
     options.replaceChildren();
     feedback.textContent = "";
     if (number === questions.length) {
+      document.dispatchEvent(new CustomEvent("aok:stamp", { detail: "quiz" }));
       step.textContent = "Challenge complete";
       heading.textContent = score + " out of 3 correct";
       next.textContent = "Try again ↺";
