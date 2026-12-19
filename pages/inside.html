@@ -17,8 +17,6 @@
     <link rel="stylesheet" href="../css/about.css" />
     <script src="../js/main.js" defer></script>
     <link rel="stylesheet" href="../css/aok-inside.css" />
-    <script src="../js/about/vendor/react.min.js" defer></script>
-    <script src="../js/about/vendor/react-dom.min.js" defer></script>
     <script src="../js/about/tour.js" defer></script>
     <link rel="stylesheet" href="../css/aok-outreach.css" />
     <script src="../js/about/focus.js" defer></script>
@@ -67,7 +65,63 @@
           <a href="about.html#chapters">← About AOK</a><span>/</span>Inside the observatory
         </div>
         <h1>Inside the <span>observatory.</span></h1>
-        <div id="tour"><p>Loading the exhibits…</p></div>
+        <div id="tour">
+          <div class="choices" role="group" aria-label="Choose an exhibit">
+            <button type="button" aria-pressed="true">Telescope</button
+            ><button type="button" aria-pressed="false">Dome</button
+            ><button type="button" aria-pressed="false">Planetarium</button>
+          </div>
+          <div class="exhibit">
+            <div class="viewer">
+              <div
+                class="still still-0"
+                aria-hidden="true"
+                style="background-position: 0% 50%; transform: scale(1)"
+              ></div>
+              <div
+                class="spin-area"
+                role="group"
+                tabindex="0"
+                aria-label="Telescope. Drag sideways or use the left and right arrow keys."
+              ></div>
+              <span class="viewer-tag">360° IMAGE VIEW</span
+              ><span class="frame-readout">01 / 12</span
+              ><button class="expand" type="button" aria-label="Expand view">⛶</button>
+              <div class="tools">
+                <button type="button" aria-label="Rotate left">←</button
+                ><button type="button" aria-label="Rotate right">→</button
+                ><button type="button" aria-label="Zoom out">−</button
+                ><button type="button" aria-label="Zoom in">+</button
+                ><button type="button" aria-label="Reset view">↺</button>
+              </div>
+              <span class="drag-hint">Drag sideways to rotate</span>
+            </div>
+            <div class="notes">
+              <div class="kicker">Exhibit 01 / 03</div>
+              <h2>The main telescope</h2>
+              <p>
+                Look around the telescope from twelve angles. Try its three positions and
+                see how the tube points higher into the sky.
+              </p>
+              <div class="metric"><b>14 in</b><span>Mirror diameter</span></div>
+              <label class="slider"
+                ><span>Telescope tilt</span><output>40°</output
+                ><input
+                  type="range"
+                  min="0"
+                  max="2"
+                  step="1"
+                  aria-label="Telescope tilt"
+                  aria-valuetext="40°"
+                  value="1" /></label
+              ><label class="switch" hidden
+                ><input type="checkbox" checked />Big Dipper guide</label
+              >
+              <p class="preset-note">3 preset positions</p>
+            </div>
+            <dialog class="spin-dialog" aria-label="Telescope expanded view"></dialog>
+          </div>
+        </div>
         <p class="fine">
           Explore 12 prepared views of each exhibit. The telescope and dome have three preset positions. The building and instruments are
           not shown to scale.
