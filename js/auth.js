@@ -147,5 +147,27 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  
+    // Administrator login uses a separate role and destination.
+  if (adminForm) {
+    adminForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const email = adminForm.elements.email.value.trim().toLowerCase();
+      const password = adminForm.elements.password.value;
+
+      if (!email || !password) {
+        app.showMessage(adminForm, "Enter the administrator email and password.", false);
+        return;
+      }
+
+      if (email !== "admin@aok-ks.org" || password !== "OrbitAdmin26!") {
+        app.showMessage(adminForm, "The administrator details are incorrect.", false);
+        return;
+      }
+
+      app.setSession({ role: "admin" });
+      window.location.href = "admin.html";
+    });
+  }
+
 });
