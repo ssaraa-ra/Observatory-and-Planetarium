@@ -1,14 +1,125 @@
 /* Faqja e eventeve: filtrat, kartelat e eventeve dhe popup-i me detaje. */
 
 .events-hero {
-  padding-top: calc(var(--header-height) + 60px);
-  padding-bottom: 10px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  padding-top: var(--header-height);
+  background:
+    linear-gradient(90deg, rgba(3, 9, 24, .78) 0%, rgba(3, 9, 24, .3) 55%, rgba(3, 9, 24, .78) 100%),
+    linear-gradient(0deg, #050a18 0%, rgba(5, 10, 24, .15) 35%, transparent 65%),
+    url("../assets/images/events-hero-sky.jpg") center / cover no-repeat;
+}
+
+.events-hero .page-container {
+  position: relative;
+  z-index: 1;
+}
+.events-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 23px;
+  color: #b8d0ff;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.events-kicker .spark {
+  width: 20px;
+  height: 20px;
 }
 
 .events-hero-title {
-  margin: 10px 0 20px;
+  margin: 0;
   color: var(--color-white);
-  font: 700 clamp(2.2rem, 5vw, 4rem) / 1.1 var(--font-display);
+  font: 500 clamp(4.4rem, 7.1vw, 7.5rem) / 0.98 var(--font-display);
+  letter-spacing: -0.061em;
+  word-spacing: 0.04em;
+}
+
+.events-hero-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-top: 20px;
+}
+
+.events-launch,
+.events-more {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .93rem;
+  font-weight: 600;
+  transition: .23s;
+}
+
+.events-launch {
+  background: #b7d2ff;
+  color: #081329;
+  padding: 15px 24px;
+  border-radius: 40px;
+  justify-content: center;
+}
+
+.events-launch:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+.events-more {
+  background: none;
+  border: 0;
+  padding: 5px 0;
+  gap: 9px;
+  width: fit-content;
+  color: var(--color-dim);
+}
+
+.events-more:hover {
+  color: var(--color-ice);
+}
+
+.events-hero .events-hero-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+
+.events-hero-foot .down {
+  display: inline-grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.events-hero-foot span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.events-hero-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-dim);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 
 .events-hero-title span {
@@ -410,4 +521,121 @@
 .events-page .experiences-section.section-pad {
   padding-top: 20px;
 }
+/* Rrethi i kapacitetit mbi kartelen e eventit */
+.capacity-ring {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 44px;
+  height: 44px;
+}
+
+.capacity-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.capacity-ring .ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 4;
+}
+
+.capacity-ring .ring-fill {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 113.1;
+  stroke-dashoffset: calc(113.1 - (113.1 * var(--percent)) / 100);
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+.capacity-ring.ring-safe .ring-fill { stroke: #3ddc84; }
+.capacity-ring.ring-warning .ring-fill { stroke: #f5c543; }
+.capacity-ring.ring-danger .ring-fill { stroke: #ff5555; }
+
+.capacity-ring .ring-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.capacity-ring.ring-danger {
+  animation: ring-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 85, 85, 0.6)); }
+  50% { filter: drop-shadow(0 0 6px rgba(255, 85, 85, 0.9)); }
+}
+/* Kalkulatori i biletave brenda popup-it */
+.ticket-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-line);
+  background: rgba(255, 255, 255, .025);
+}
+
+.ticket-stepper-label {
+  color: var(--color-dim);
+  font-size: .62rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ticket-stepper-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ticket-stepper-controls button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-night);
+  color: var(--color-white);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .2s ease, transform .15s ease;
+}
+
+.ticket-stepper-controls button:hover:not(:disabled) {
+  border-color: var(--color-ice);
+  transform: scale(1.08);
+}
+
+.ticket-stepper-controls button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+#event-ticket-count {
+  min-width: 18px;
+  color: var(--color-white);
+  font-weight: 700;
+  text-align: center;
+}
+
+.ticket-stepper-total {
+  color: var(--color-dim);
+  font-size: .78rem;
+}
+
+.ticket-stepper-total strong {
+  color: var(--color-ice);
 }
