@@ -149,6 +149,15 @@
           <div><span>Availability</span><strong id="event-dialog-availability"></strong></div>
           <div><span>Ticket price</span><strong id="event-dialog-price"></strong></div>
         </div>
+                <div class="ticket-stepper">
+          <span class="ticket-stepper-label">Tickets</span>
+          <div class="ticket-stepper-controls">
+            <button type="button" id="event-ticket-decrease" aria-label="Decrease tickets">−</button>
+            <span id="event-ticket-count">1</span>
+            <button type="button" id="event-ticket-increase" aria-label="Increase tickets">+</button>
+          </div>
+          <span class="ticket-stepper-total">Total: <strong id="event-ticket-total"></strong></span>
+        </div>
         <button class="button button-primary event-dialog-book" id="event-dialog-book" type="button">
           <span id="event-dialog-book-label">Continue to booking</span>
           <span class="button-arrow" aria-hidden="true">↗</span>
