@@ -5,10 +5,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!adminContent) return;
 
-  // Kontrollojme nese administratori eshte kycur.
+  // Admin protection.
+  // Only authenticated administrators can access the admin dashboard.
   const session = app.getSession();
 
   if (!session || session.role !== "admin") {
+    app.clearSession();
     window.location.href = "admin-login.html";
     return;
   }
