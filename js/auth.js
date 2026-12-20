@@ -112,3 +112,40 @@ document.addEventListener("DOMContentLoaded", function () {
       window.location.href = "my-bookings.html";
     });
   }
+
+// Member login.
+  if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const email = form.elements.email.value.trim().toLowerCase();
+      const password = form.elements.password.value;
+
+      if (!email || !password) {
+        app.showMessage(form, "Enter your email address and password.", false);
+        return;
+      }
+
+      if (!isValidEmail(email)) {
+        app.showMessage(form, "Please enter a valid email address.", false);
+        return;
+      }
+
+      const data = app.getData();
+      const user = data.users.find(function (item) {
+        return item.email.toLowerCase() === email && item.password === password && item.active;
+      });
+
+      if (!user) {
+        app.showMessage(form, "The email or password is incorrect.", false);
+        return;
+      }
+
+      app.setSession({ role: "member", userId: user.id });
+      window.location.href = "my-bookings.html";
+    });
+  }
+
+  
+});
