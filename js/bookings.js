@@ -5,10 +5,13 @@ document.addEventListener("DOMContentLoaded", function () {
   // This script is only needed on My Bookings.
   if (!list) return;
 
+  // Member protection.
   const app = window.Observatory;
+  const session = app.getSession();
   const user = app.getCurrentUser();
 
-  if (!user) {
+  if (!session || session.role !== "member" || !user) {
+    app.clearSession();
     window.location.href = "login.html";
     return;
   }
