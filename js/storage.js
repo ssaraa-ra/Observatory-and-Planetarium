@@ -162,7 +162,7 @@
           status: "Confirmed",
           created: getDate(-1)
         },
-        {
+               {
           id: "AOK-2026-00098",
           userId: "USR-001",
           eventId: "EV-004",
@@ -173,6 +173,18 @@
           totalPrice: 5,
           status: "Confirmed",
           created: getDate(-22)
+        }
+      ],
+
+      messages: [
+        {
+          id: "MSG-100045",
+          name: "Dren Hoxha",
+          email: "dren@example.com",
+          subject: "Group visit",
+          message: "Hello, we are a group of 15 students and would like to arrange a visit.",
+          created: getDate(-3),
+          status: "New"
         }
       ]
     };
@@ -194,8 +206,13 @@
     try {
       const data = JSON.parse(savedData);
 
-      if (data && data.users && data.events && data.bookings) {
+            if (data && data.users && data.events && data.bookings) {
         let changed = false;
+
+        if (!data.messages) {
+          data.messages = [];
+          changed = true;
+        }
 
         data.events.forEach(function (event) {
           if (event.price === undefined || event.price === null ||
@@ -252,7 +269,7 @@
     sessionStorage.removeItem(SESSION_KEY);
   }
 
-  function getCurrentUser() {
+    function getCurrentUser() {
     const session = getSession();
 
     if (!session || session.role !== "member") {
@@ -262,6 +279,26 @@
     return getData().users.find(function (user) {
       return user.id === session.userId;
     }) || null;
+  }
+
+  // Ruan nji mesazh t'ri nga forma e Contact.
+  function addMessage(message) {
+    const data = getData();
+
+    const newMessage = {
+      id: makeId("MSG"),
+      name: message.name,
+      email: message.email,
+      subject: message.subject,
+      message: message.message,
+      created: getDate(0),
+      status: "New"
+    };
+
+    data.messages.push(newMessage);
+    saveData(data);
+
+    return newMessage;
   }
 
   function formatDate(value) {
@@ -302,7 +339,6 @@
       messageBox.classList.remove("success");
     }, 5000);
   }
-
   window.Observatory = {
     getDate,
     makeId,
@@ -312,6 +348,7 @@
     setSession,
     clearSession,
     getCurrentUser,
+    addMessage,
     formatDate,
     getEventPrice,
     getEventImage,
