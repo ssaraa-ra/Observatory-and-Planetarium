@@ -1,3 +1,4 @@
+
 // T'dhana demo t'perbashketa per faqet e anetareve dhe adminit.
 (function () {
   const DATA_KEY = "observatoryDemoData";
@@ -162,7 +163,7 @@
           status: "Confirmed",
           created: getDate(-1)
         },
-               {
+        {
           id: "AOK-2026-00098",
           userId: "USR-001",
           eventId: "EV-004",
@@ -186,7 +187,10 @@
           created: getDate(-3),
           status: "New"
         }
-      ]
+      ],
+
+      // Rating System
+      ratings: []
     };
   }
 
@@ -206,11 +210,17 @@
     try {
       const data = JSON.parse(savedData);
 
-            if (data && data.users && data.events && data.bookings) {
+      if (data && data.users && data.events && data.bookings) {
         let changed = false;
 
         if (!data.messages) {
           data.messages = [];
+          changed = true;
+        }
+
+        // Siguron qe perdoruesit ekzistues te kene edhe ratings.
+        if (!Array.isArray(data.ratings)) {
+          data.ratings = [];
           changed = true;
         }
 
@@ -226,6 +236,7 @@
           const event = data.events.find(function (item) {
             return item.id === booking.eventId;
           });
+
           const unitPrice = Number.isFinite(Number(booking.pricePerPerson))
             ? Number(booking.pricePerPerson)
             : getEventPrice(event);
@@ -269,7 +280,7 @@
     sessionStorage.removeItem(SESSION_KEY);
   }
 
-    function getCurrentUser() {
+  function getCurrentUser() {
     const session = getSession();
 
     if (!session || session.role !== "member") {
@@ -280,10 +291,11 @@
       return user.id === session.userId;
     }) || null;
   }
-  
-  // Ruan vleresimin e nje anetari per observatorin.
+
+  // Ruan ose perditeson vleresimin e nje anetari.
   function addRating(rating) {
     const data = getData();
+
     const existingIndex = data.ratings.findIndex(function (item) {
       return item.userId === rating.userId;
     });
@@ -293,8 +305,8 @@
       userId: rating.userId,
       userName: rating.userName,
       stars: Number(rating.stars),
-      comment: rating.comment,
-      created: getDate(0)
+      comment: rating.comment.trim(),
+      created: new Date().toISOString()
     };
 
     if (existingIndex >= 0) {
@@ -308,7 +320,7 @@
     return newRating;
   }
 
-  // Ruan nji mesazh t'ri nga forma e Contact.
+  // Ruan nje mesazh te ri nga forma e Contact.
   function addMessage(message) {
     const data = getData();
 
@@ -331,7 +343,7 @@
   function formatDate(value) {
     if (!value) return "Date not set";
 
-    return new Date(`${value}T12:00:00`).toLocaleDateString("en-GB", {
+    return new Date(value.includes("T") ? value : `${value}T12:00:00`).toLocaleDateString("en-GB", {
       day: "numeric",
       month: "short",
       year: "numeric"
@@ -366,6 +378,7 @@
       messageBox.classList.remove("success");
     }, 5000);
   }
+
   window.Observatory = {
     getDate,
     makeId,
@@ -376,6 +389,7 @@
     clearSession,
     getCurrentUser,
     addMessage,
+    addRating,
     formatDate,
     getEventPrice,
     getEventImage,
