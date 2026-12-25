@@ -48,7 +48,9 @@
   }
 
   function makeId(prefix) {
-    return `${prefix}-${Date.now().toString().slice(-6)}`;
+    const timePart = Date.now().toString(36).toUpperCase();
+    const randomPart = Math.random().toString(36).slice(2, 7).toUpperCase();
+    return `${prefix}-${timePart}-${randomPart}`;
   }
 
   function makeSampleData() {
@@ -185,12 +187,38 @@
           subject: "Group visit",
           message: "Hello, we are a group of 15 students and would like to arrange a visit.",
           created: getDate(-3),
-          status: "New"
+          status: "New",
+          updatedAt: null
         }
       ],
 
-      // Rating System
-      ratings: []
+      // Member ratings are attached to the same member records used by the account system.
+      ratings: [
+        {
+          id: "RATING-001",
+          userId: "USR-001",
+          userName: "Mira K.",
+          stars: 5,
+          comment: "The planetarium presentation made the scale of the solar system much easier to understand. The team was welcoming and took time to answer our questions.",
+          created: getDate(-8)
+        },
+        {
+          id: "RATING-002",
+          userId: "USR-002",
+          userName: "Arben B.",
+          stars: 5,
+          comment: "A lovely evening for anyone curious about the night sky. Seeing the Moon through the telescope was a highlight, and the explanations were clear without feeling rushed.",
+          created: getDate(-5)
+        },
+        {
+          id: "RATING-003",
+          userId: "USR-003",
+          userName: "Elira G.",
+          stars: 4,
+          comment: "I enjoyed the hands-on approach and how approachable the astronomy topics were. It would be great to have even more observing sessions during the year.",
+          created: getDate(-2)
+        }
+      ]
     };
   }
 
@@ -213,10 +241,33 @@
       if (data && data.users && data.events && data.bookings) {
         let changed = false;
 
-        if (!data.messages) {
+        if (!Array.isArray(data.messages)) {
           data.messages = [];
           changed = true;
         }
+
+        data.messages.forEach(function (message) {
+          if (!message.status) { message.status = "New"; changed = true; }
+          if (message.updatedAt === undefined) { message.updatedAt = null; changed = true; }
+        });
+
+        // Normalize legacy booking records so old and new reservations share one shape.
+        data.bookings.forEach(function (booking) {
+          const event = data.events.find(function (item) { return item.id === booking.eventId; });
+          const unitPrice = booking.pricePerPerson !== undefined && booking.pricePerPerson !== null &&
+            Number.isFinite(Number(booking.pricePerPerson))
+            ? Number(booking.pricePerPerson)
+            : getEventPrice(event);
+          if (booking.pricePerPerson === undefined || booking.pricePerPerson === null) {
+            booking.pricePerPerson = unitPrice;
+            changed = true;
+          }
+          if (booking.totalPrice === undefined || booking.totalPrice === null) {
+            booking.totalPrice = unitPrice * (Number(booking.visitors) || 0);
+            changed = true;
+          }
+          if (!booking.created) { booking.created = booking.date || getDate(0); changed = true; }
+        });
 
         // Siguron qe perdoruesit ekzistues te kene edhe ratings.
         if (!Array.isArray(data.ratings)) {
@@ -224,30 +275,49 @@
           changed = true;
         }
 
+        // Populate the initial member accounts with starter feedback only when no reviews exist.
+        // These records use the same user IDs and shape as reviews submitted through Contact.
+        if (data.ratings.length === 0) {
+          const starterReviews = [
+            {
+              id: "RATING-001",
+              userId: "USR-001",
+              userName: "Mira K.",
+              stars: 5,
+              comment: "The planetarium presentation made the scale of the solar system much easier to understand. The team was welcoming and took time to answer our questions.",
+              created: getDate(-8)
+            },
+            {
+              id: "RATING-002",
+              userId: "USR-002",
+              userName: "Arben B.",
+              stars: 5,
+              comment: "A lovely evening for anyone curious about the night sky. Seeing the Moon through the telescope was a highlight, and the explanations were clear without feeling rushed.",
+              created: getDate(-5)
+            },
+            {
+              id: "RATING-003",
+              userId: "USR-003",
+              userName: "Elira G.",
+              stars: 4,
+              comment: "I enjoyed the hands-on approach and how approachable the astronomy topics were. It would be great to have even more observing sessions during the year.",
+              created: getDate(-2)
+            }
+          ];
+          const knownMemberIds = data.users.map(function (user) { return user.id; });
+          const matchingStarterReviews = starterReviews.filter(function (review) {
+            return knownMemberIds.includes(review.userId);
+          });
+          if (matchingStarterReviews.length) {
+            data.ratings = matchingStarterReviews;
+            changed = true;
+          }
+        }
+
         data.events.forEach(function (event) {
           if (event.price === undefined || event.price === null ||
               !Number.isFinite(Number(event.price))) {
             event.price = getEventPrice(event);
-            changed = true;
-          }
-        });
-
-        data.bookings.forEach(function (booking) {
-          const event = data.events.find(function (item) {
-            return item.id === booking.eventId;
-          });
-
-          const unitPrice = Number.isFinite(Number(booking.pricePerPerson))
-            ? Number(booking.pricePerPerson)
-            : getEventPrice(event);
-
-          if (booking.pricePerPerson === undefined) {
-            booking.pricePerPerson = unitPrice;
-            changed = true;
-          }
-
-          if (booking.totalPrice === undefined) {
-            booking.totalPrice = unitPrice * (Number(booking.visitors) || 0);
             changed = true;
           }
         });
@@ -330,14 +400,26 @@
       email: message.email,
       subject: message.subject,
       message: message.message,
-      created: getDate(0),
-      status: "New"
+      created: new Date().toISOString(),
+      status: "New",
+      updatedAt: null
     };
 
     data.messages.push(newMessage);
     saveData(data);
 
     return newMessage;
+  }
+
+  function getReservedPlaces(eventId, excludeBookingId) {
+    return getData().bookings
+      .filter(function (booking) {
+        return booking.eventId === eventId && booking.id !== excludeBookingId &&
+          ["Pending", "Confirmed"].includes(booking.status);
+      })
+      .reduce(function (total, booking) {
+        return total + (Number(booking.visitors) || 0);
+      }, 0);
   }
 
   function formatDate(value) {
@@ -393,6 +475,7 @@
     formatDate,
     getEventPrice,
     getEventImage,
+    getReservedPlaces,
     escapeHTML,
     showMessage
   };

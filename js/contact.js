@@ -5,24 +5,60 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!app) return;
 
   if (contactForm) {
+    let isSubmitting = false;
+    let lastSubmittedAt = 0;
     contactForm.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (isSubmitting || Date.now() - lastSubmittedAt < 1200) return;
+
       const name = contactForm.elements["name"].value.trim();
-      const email = contactForm.elements["email"].value.trim();
+      const email = contactForm.elements["email"].value.trim().toLowerCase();
       const subject = contactForm.elements["subject"].value.trim();
       const message = contactForm.elements["message"].value.trim();
+      const submitButton = contactForm.querySelector('button[type="submit"]');
 
       if (!name || !email || !subject || !message) {
         app.showMessage(contactForm, "Please complete every field.", false);
         return;
       }
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+      if (name.length < 2 || name.length > 80) {
+        app.showMessage(contactForm, "Your name must contain between 2 and 80 characters.", false);
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         app.showMessage(contactForm, "Please enter a valid email address.", false);
         return;
       }
-      app.addMessage({ name: name, email: email, subject: subject, message: message });
-      app.showMessage(contactForm, "Thank you! Your message has been sent successfully.", true);
-      contactForm.reset();
+      if (subject.length < 3 || subject.length > 120) {
+        app.showMessage(contactForm, "Your subject must contain between 3 and 120 characters.", false);
+        return;
+      }
+      if (message.length < 20 || message.length > 2000) {
+        app.showMessage(contactForm, "Your message must contain between 20 and 2,000 characters.", false);
+        return;
+      }
+
+      isSubmitting = true;
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.dataset.originalText = submitButton.textContent;
+        submitButton.textContent = "Sending message…";
+      }
+
+      try {
+        app.addMessage({ name: name, email: email, subject: subject, message: message });
+        lastSubmittedAt = Date.now();
+        app.showMessage(contactForm, "Your message has been saved. The Observatory team can review it in the admin inbox.", true);
+        contactForm.reset();
+      } catch (error) {
+        app.showMessage(contactForm, "We couldn't save your message. Please try again.", false);
+      } finally {
+        isSubmitting = false;
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = submitButton.dataset.originalText || "Send message";
+        }
+      }
     });
   }
 

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050812">
+  <meta name="description" content="Your personal space at the National Observatory and Planetarium of Kosovo.">
+  <title>My Profile — National Observatory &amp; Planetarium of Kosovo</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/motion.css">
+  <link rel="stylesheet" href="../css/platform.css">
+  <link rel="stylesheet" href="../css/member-profile.css">
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/profile.js" defer></script>
+</head>
+<body class="member-profile-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="../index.html" aria-label="National Observatory and Planetarium of Kosovo home">
+      <span class="brand-symbol" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <circle class="brand-orbit" cx="24" cy="24" r="17"/>
+          <ellipse class="brand-orbit brand-orbit-tilt" cx="24" cy="24" rx="21" ry="9"/>
+          <circle class="brand-core" cx="24" cy="24" r="4"/>
+          <path class="brand-ray" d="M24 1v8M24 39v8M1 24h8M39 24h8"/>
+        </svg>
+      </span>
+      <span class="brand-stack">
+        <span class="brand-word">OBSERVATORY<span class="brand-period">.</span></span>
+        <span class="brand-caption">NATIONAL OBSERVATORY &amp; PLANETARIUM OF KOSOVO</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+      <a class="nav-link" href="../index.html">Home</a>
+      <a class="nav-link" href="events.html">Events</a>
+      <a class="nav-link" href="discover.html">Discover</a>
+      <a class="nav-link" href="about.html">About AOK</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="login-link" href="my-profile.html">My Profile</a>
+      <a class="button button-header" href="my-bookings.html">
+        <span>My bookings</span><span class="button-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" class="member-profile-main">
+    <div class="profile-shell page-container">
+      <div class="profile-topline">
+        <p class="profile-breadcrumb"><span>MEMBER SPACE</span><i></i> ACCOUNT / 01</p>
+        <p class="profile-topline-note">A PERSONAL VIEW OF YOUR OBSERVATORY</p>
+      </div>
+
+      <section class="profile-editorial" aria-labelledby="profile-title">
+        <div class="profile-editorial-copy">
+          <p class="profile-kicker"><span class="profile-kicker-star">✳</span> YOUR ACCOUNT, IN ORBIT</p>
+          <h1 id="profile-title">A place<br>among the <em>stars.</em></h1>
+          <p class="profile-editorial-lead">Your visits, your details, your next discovery — all gathered in one place.</p>
+          <div class="profile-editorial-links">
+            <a href="my-bookings.html">Explore my bookings <span aria-hidden="true">↗</span></a>
+            <span class="profile-link-divider"></span>
+            <a href="events.html">Find your next event <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <aside class="profile-id-card" aria-label="Member identity">
+          <div class="profile-id-image" aria-hidden="true"></div>
+          <div class="profile-id-overlay"></div>
+          <div class="profile-id-top">
+            <span>OBSERVATORY / MEMBER</span>
+            <span class="profile-live-dot"></span>
+          </div>
+          <div class="profile-id-orbit" aria-hidden="true">
+            <span class="profile-id-orbit-ring ring-a"></span>
+            <span class="profile-id-orbit-ring ring-b"></span>
+            <span class="profile-id-avatar" id="profile-initials">A</span>
+          </div>
+          <div class="profile-id-bottom">
+            <span class="profile-id-label">YOUR MEMBERSHIP</span>
+            <h2 id="profile-display-name">Your account</h2>
+            <p id="profile-member-since">Member since —</p>
+            <div class="profile-id-number"><span>MEMBER ID</span><strong id="profile-member-id">—</strong></div>
+          </div>
+        </aside>
+      </section>
+
+      <div class="profile-content-rule">
+        <span>01 — ACCOUNT DETAILS</span>
+        <span class="profile-rule-line"></span>
+        <span>PERSONAL / PRIVATE</span>
+      </div>
+
+      <div class="profile-workspace">
+        <aside class="profile-rail">
+          <p class="profile-rail-label">YOUR SPACE</p>
+          <a class="profile-rail-link is-current" href="#personal-information"><span>01</span> Personal information</a>
+          <a class="profile-rail-link" href="#account-security"><span>02</span> Account security</a>
+          <a class="profile-rail-link" href="my-bookings.html"><span>03</span> My reservations <b aria-hidden="true">↗</b></a>
+          <div class="profile-rail-note">
+            <span class="profile-rail-star">✳</span>
+            <p>Your next chapter is written under the same sky.</p>
+          </div>
+        </aside>
+
+        <div class="profile-main-column">
+          <section class="profile-section profile-personal" id="personal-information" aria-labelledby="personal-title">
+            <div class="profile-section-heading">
+              <div>
+                <p class="profile-section-index">01 / IDENTITY</p>
+                <h2 id="personal-title">Personal <em>information.</em></h2>
+                <p>Keep the details connected to your Observatory visits up to date.</p>
+              </div>
+              <span class="profile-section-mark" aria-hidden="true">✧</span>
+            </div>
+
+            <form id="profile-form" class="profile-form" novalidate>
+              <div class="profile-fields-row">
+                <label>First name
+                  <input type="text" name="firstName" autocomplete="given-name" maxlength="40" required>
+                </label>
+                <label>Last name
+                  <input type="text" name="lastName" autocomplete="family-name" maxlength="40" required>
+                </label>
+              </div>
+              <label>Email address
+                <input type="email" name="email" autocomplete="email" maxlength="120" required>
+              </label>
+              <div class="profile-form-bottom">
+                <p class="form-message" aria-live="polite"></p>
+                <button class="button button-primary" type="submit">Save changes <span class="button-arrow" aria-hidden="true">↗</span></button>
+              </div>
+            </form>
+
+            <div class="profile-account-meta">
+              <div><span>ACCOUNT STATUS</span><strong class="profile-active-status"><i></i> Active member</strong></div>
+              <div><span>MEMBER NUMBER</span><strong id="profile-member-id-secondary">—</strong></div>
+              <div><span>MEMBERSHIP SINCE</span><strong id="profile-member-since-secondary">—</strong></div>
+            </div>
+          </section>
+
+          <section class="profile-section profile-security" id="account-security" aria-labelledby="security-title">
+            <div class="profile-security-intro">
+              <p class="profile-section-index">02 / SECURITY</p>
+              <h2 id="security-title">Keep your<br><em>orbit secure.</em></h2>
+              <p>Update your password to keep your account details private.</p>
+              <span class="profile-security-symbol" aria-hidden="true">⌑</span>
+            </div>
+
+            <form id="password-form" class="profile-form profile-password-form" novalidate>
+              <label>Current password
+                <input type="password" name="currentPassword" autocomplete="current-password" required>
+              </label>
+              <label>New password
+                <input type="password" name="newPassword" autocomplete="new-password" minlength="8" required>
+                <small>Use at least 8 characters and include a number.</small>
+              </label>
+              <label>Confirm new password
+                <input type="password" name="confirmPassword" autocomplete="new-password" minlength="8" required>
+              </label>
+              <div class="profile-form-bottom">
+                <p class="form-message" aria-live="polite"></p>
+                <button class="button button-outline" type="submit">Update password <span class="button-arrow" aria-hidden="true">↗</span></button>
+              </div>
+            </form>
+          </section>
+
+          <section class="profile-next-visit">
+            <div>
+              <p class="profile-section-index">YOUR NEXT DISCOVERY</p>
+              <h2>The universe<br>is still <em>waiting.</em></h2>
+            </div>
+            <div class="profile-next-actions">
+              <a class="button button-primary" href="events.html">Explore upcoming events <span class="button-arrow" aria-hidden="true">↗</span></a>
+              <button class="profile-logout" type="button" data-profile-logout>Log out of your account</button>
+            </div>
+            <span class="profile-next-orbit" aria-hidden="true"></span>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-container footer-main">
+      <div class="footer-brand-block">
+        <a class="brand" href="../index.html">
+          <span class="brand-symbol" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle class="brand-orbit" cx="24" cy="24" r="17"/><ellipse class="brand-orbit brand-orbit-tilt" cx="24" cy="24" rx="21" ry="9"/><circle class="brand-core" cx="24" cy="24" r="4"/><path class="brand-ray" d="M24 1v8M24 39v8M1 24h8M39 24h8"/></svg>
+          </span>
+          <span class="brand-stack"><span class="brand-word">OBSERVATORY<span class="brand-period">.</span></span><span class="brand-caption">NATIONAL OBSERVATORY &amp; PLANETARIUM OF KOSOVO</span></span>
+        </a>
+        <p>Astronomy education, public outreach and opportunities to explore the night sky.</p>
+        <p class="footer-institution">National Observatory &amp; Planetarium of Kosovo · Developed with Astronomy Outreach of Kosovo (AOK).</p>
+      </div>
+      <div class="footer-column">
+        <p class="footer-title">EXPLORE</p>
+        <a href="events.html">Events</a><a href="discover.html">Discover</a><a href="about.html">About AOK</a>
+      </div>
+      <div class="footer-column">
+        <p class="footer-title">CONNECT</p>
+        <a href="contact.html">Contact</a><a href="my-profile.html">Your account</a><a href="my-bookings.html">My bookings</a>
+      </div>
+      <div class="footer-signoff"><span>LOOK UP.</span><span>THINK BIGGER.</span></div>
+    </div>
+    <div class="page-container footer-bottom">
+      <small>© 2026 National Observatory &amp; Planetarium of Kosovo. All rights reserved.</small>
+      <small>ASTRONOMY OUTREACH OF KOSOVO</small>
+    </div>
+  </footer>
+</body>
+</html>
