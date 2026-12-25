@@ -17,23 +17,8 @@
   background: var(--ink);
   color: #f7faff;
 }
-.aok .site-header {
-  background: #050b1899;
-  backdrop-filter: blur(9px);
-}
-.aok .nav-link,
-.aok .login-link {
-  font-size: 0.88rem;
-}
-.aok .brand-caption {
-  color: #adbbd1;
-}
-.aok .button-header {
-  border-radius: 30px;
-  padding-inline: 21px;
-  font-size: 0.84rem;
-}
-.aok button {
+.aok .site-header { color: var(--color-white); }
+.aok main button {
   cursor: pointer;
   color: inherit;
 }
@@ -333,16 +318,6 @@ a.chapter:hover .go {
   background: radial-gradient(ellipse at 80% 0%, #132347, transparent 55%), #070c19;
 }
 @media (max-width: 1020px) {
-  .aok .site-header {
-    gap: 12px;
-  }
-  .aok .nav-link,
-  .aok .login-link {
-    font-size: 0.76rem;
-  }
-  .aok .button-header {
-    padding-inline: 12px;
-  }
   .sky {
     background-position: 63% center;
   }
@@ -354,9 +329,6 @@ a.chapter:hover .go {
   }
 }
 @media (max-width: 800px) {
-  .aok .site-header {
-    padding-inline: 25px;
-  }
   .intro p {
     max-width: 57%;
   }
@@ -393,16 +365,6 @@ a.chapter:hover .go {
   }
 }
 @media (max-width: 600px) {
-  .aok .site-header {
-    padding-inline: 18px;
-  }
-  .aok .header-actions .button-header {
-    font-size: 0.68rem;
-    gap: 6px;
-  }
-  .aok .brand-caption {
-    display: none;
-  }
   .sky {
     min-height: 0;
     background:
@@ -475,22 +437,6 @@ a.chapter:hover .go {
   }
 }
 @media (max-width: 385px) {
-  .aok .brand-symbol {
-    width: 24px;
-    height: 24px;
-  }
-  .aok .brand {
-    gap: 6px;
-  }
-  .aok .brand-word {
-    font-size: 0.59rem;
-  }
-  .aok .button-header .button-arrow {
-    display: none;
-  }
-  .aok .site-header {
-    padding-inline: 12px;
-  }
   .hero-links {
     gap: 15px;
   }

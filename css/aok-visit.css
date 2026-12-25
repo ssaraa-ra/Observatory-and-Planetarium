@@ -27,7 +27,7 @@
   cursor: pointer;
 }
 .aok .visit-action:hover { background: white; }
-.faq-search, #visit-comment {
+.faq-search {
   color: white;
   background: #101b30;
   border: 1px solid #516886;
@@ -36,25 +36,14 @@
 }
 .faq-search { display: flex; align-items: center; }
 .faq-search input { flex: 1; min-width: 0; background: none; color: inherit; font: inherit; border: 0; }
-.faq-search input::placeholder, #visit-comment::placeholder { color: #b7c6dc; }
-#faq-clear, #visit-stars button, #visit-delete { background: none; color: #adcfff; border: none; cursor: pointer; }
+.faq-search input::placeholder { color: #b7c6dc; }
+#faq-clear { background: none; color: #adcfff; border: none; cursor: pointer; }
 #faq-clear { font-size: 24px; line-height: 1; }
-#faq-count, #visit-length { font-size: .9rem; color: #b9cbe4; margin: 12px 0; }
+#faq-count { font-size: .9rem; color: #b9cbe4; margin: 12px 0; }
 .questions summary:hover, .questions details[open] summary { color: #a9d1ff; }
-.aok-review { border-top: 1px solid var(--line); padding-block: 64px; align-items: start; }
-.aok-review[hidden] { display: none; }
-#visit-stars { margin: 6px 0 22px; display: flex; }
-#visit-stars button { font-size: 36px; width: 44px; padding: 0; }
-#visit-stars button.lit, #visit-stars button:hover { color: #ffd286; }
-#visit-comment { width: 100%; display: block; resize: vertical; margin-top: 10px; font: inherit; box-sizing: border-box; }
-#visit-length { text-align: right; }
-#visit-message { margin-top: 14px; color: #a8d7ff; min-height: 24px; }
-#visit-message.error { color: #ffc6a4; }
-#visit-delete { padding: 12px; text-decoration: underline; }
-:is(.aok-review,.questions,.aok-numbers) :focus-visible { outline: 2px solid #abd8ff; outline-offset: 3px; }
+:is(.questions,.aok-numbers) :focus-visible { outline: 2px solid #abd8ff; outline-offset: 3px; }
 @media (max-width: 580px) {
   .aok-stats { grid-template-columns: 1fr; margin-top: 35px; gap: 12px; }
   .aok-stats div, .aok-stats div + div { display: flex; align-items: center; border: 0; padding: 0; }
   .aok-stats strong { min-width: 98px; }
-  .aok-review { padding-block: 38px; }
 }
