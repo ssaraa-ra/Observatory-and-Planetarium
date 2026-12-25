@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       if (!acceptedTerms) {
-        app.showMessage(form, "Please accept the terms to continue.", false);
+        app.showMessage(form, "Please accept the demo terms to continue.", false);
         return;
       }
 
