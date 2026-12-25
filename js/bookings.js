@@ -23,22 +23,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.getElementById("member-name").textContent = user.firstName;
 
-  function updateDashboardOverview() {
-    const bookings = app.getData().bookings.filter(function (booking) {
-      return booking.userId === user.id;
-    });
-    const upcoming = bookings.filter(function (booking) {
-      return booking.date >= app.getDate(0) && booking.status !== "Cancelled";
-    });
-    const confirmed = bookings.filter(function (booking) {
-      return booking.status === "Confirmed";
-    });
-
-    document.getElementById("dashboard-total-bookings").textContent = bookings.length;
-    document.getElementById("dashboard-upcoming-bookings").textContent = upcoming.length;
-    document.getElementById("dashboard-confirmed-bookings").textContent = confirmed.length;
-  }
-
   document.querySelector("[data-member-logout]").addEventListener("click", function () {
     app.clearSession();
     window.location.href = "login.html";
@@ -206,7 +190,6 @@ document.addEventListener("DOMContentLoaded", function () {
     form.reset();
     loadEvents();
     showBookings();
-    updateDashboardOverview();
   });
 
   // Cancel a booking from the list.
@@ -229,11 +212,8 @@ document.addEventListener("DOMContentLoaded", function () {
     app.saveData(data);
     loadEvents();
     showBookings();
-    updateDashboardOverview();
   });
 
   loadEvents();
   showBookings();
-  updateDashboardOverview();
 });
-
