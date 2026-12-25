@@ -176,6 +176,8 @@
         }
       ],
 
+      ratings: [],
+
       messages: [
         {
           id: "MSG-100045",
@@ -211,6 +213,11 @@
 
         if (!data.messages) {
           data.messages = [];
+          changed = true;
+        }
+
+        if (!data.ratings) {
+          data.ratings = [];
           changed = true;
         }
 
@@ -281,6 +288,33 @@
     }) || null;
   }
 
+  // Ruan vleresimin e nje anetari per observatorin.
+  function addRating(rating) {
+    const data = getData();
+    const existingIndex = data.ratings.findIndex(function (item) {
+      return item.userId === rating.userId;
+    });
+
+    const newRating = {
+      id: makeId("RATING"),
+      userId: rating.userId,
+      userName: rating.userName,
+      stars: Number(rating.stars),
+      comment: rating.comment,
+      created: getDate(0)
+    };
+
+    if (existingIndex >= 0) {
+      newRating.id = data.ratings[existingIndex].id;
+      data.ratings[existingIndex] = newRating;
+    } else {
+      data.ratings.unshift(newRating);
+    }
+
+    saveData(data);
+    return newRating;
+  }
+
   // Ruan nji mesazh t'ri nga forma e Contact.
   function addMessage(message) {
     const data = getData();
@@ -349,6 +383,7 @@
     clearSession,
     getCurrentUser,
     addMessage,
+    addRating,
     formatDate,
     getEventPrice,
     getEventImage,
