@@ -271,6 +271,43 @@
           </button>
         </form>
       </div>
+      
+      <!-- Ratings system -->
+    </section>
+     <section class="observatory-rating page-container" aria-labelledby="rating-title">
+      <div class="rating-intro">
+        <p class="eyebrow">AOK / MEMBER FEEDBACK</p>
+        <h2 id="rating-title">Your experience<br><span>matters.</span></h2>
+        <p>Have you visited the Observatory? Share your experience and help us make every visit better.</p>
+      </div>
+      <div class="rating-panel">
+        <div id="rating-login-prompt" class="rating-login-prompt" hidden>
+          <h3>Member feedback</h3>
+          <p>Please <a href="login.html">sign in</a> to rate the Observatory and leave a comment.</p>
+        </div>
+        <form id="rating-form" class="demo-form" hidden novalidate>
+          <span class="auth-index">RATE YOUR VISIT</span>
+          <h3>How would you rate us?</h3>
+          <fieldset class="star-rating">
+            <legend class="visually-hidden">Choose a rating from 1 to 5 stars</legend>
+            <label><input type="radio" name="stars" value="1" required><span aria-hidden="true">★</span><span class="visually-hidden">1 star</span></label>
+            <label><input type="radio" name="stars" value="2"><span aria-hidden="true">★</span><span class="visually-hidden">2 stars</span></label>
+            <label><input type="radio" name="stars" value="3"><span aria-hidden="true">★</span><span class="visually-hidden">3 stars</span></label>
+            <label><input type="radio" name="stars" value="4"><span aria-hidden="true">★</span><span class="visually-hidden">4 stars</span></label>
+            <label><input type="radio" name="stars" value="5"><span aria-hidden="true">★</span><span class="visually-hidden">5 stars</span></label>
+          </fieldset>
+          <p id="rating-value-label" class="rating-value-label">Select 1 to 5 stars</p>
+          <label for="rating-comment">Tell us why you chose this rating</label>
+          <textarea id="rating-comment" name="comment" rows="4" maxlength="600" placeholder="Share what you enjoyed or what we could improve..." required></textarea>
+          <p class="form-message" aria-live="polite"></p>
+          <button class="button button-primary auth-submit" type="submit">Submit review <span class="button-arrow">↗</span></button>
+          <p class="rating-edit-note">You can update your rating and comment later.</p>
+        </form>
+      </div>
+      <div class="rating-reviews-wrap">
+        <div class="panel-heading"><div><span class="auth-index">COMMUNITY VOICES</span><h3>Visitor reviews</h3></div><span id="rating-average" class="rating-average">No ratings yet</span></div>
+        <div id="rating-reviews" class="rating-reviews" aria-live="polite"></div>
+      </div>
     </section>
   </main>
 
