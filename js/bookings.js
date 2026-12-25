@@ -20,13 +20,11 @@ document.addEventListener("DOMContentLoaded", function () {
   const eventSelect = document.getElementById("booking-event");
   const eventInfo = document.getElementById("selected-event-info");
   const filter = document.getElementById("member-booking-filter");
+  const requestedEventId = new URLSearchParams(window.location.search).get("event");
+  const requestedTickets = Number(new URLSearchParams(window.location.search).get("tickets"));
+  let lastBookingAt = 0;
 
   document.getElementById("member-name").textContent = user.firstName;
-
-  document.querySelector("[data-member-logout]").addEventListener("click", function () {
-    app.clearSession();
-    window.location.href = "login.html";
-  });
 
   function getBookedPlaces(eventId) {
     const data = app.getData();
@@ -37,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
           ["Pending", "Confirmed"].includes(booking.status);
       })
       .reduce(function (total, booking) {
-        return total + booking.visitors;
+        return total + (Number(booking.visitors) || 0);
       }, 0);
   }
 
@@ -51,6 +49,13 @@ document.addEventListener("DOMContentLoaded", function () {
     eventSelect.innerHTML = availableEvents.map(function (item) {
       return `<option value="${app.escapeHTML(item.id)}">${app.escapeHTML(item.title)}</option>`;
     }).join("");
+
+    if (requestedEventId && availableEvents.some(function (item) { return item.id === requestedEventId; })) {
+      eventSelect.value = requestedEventId;
+    }
+    if (Number.isInteger(requestedTickets) && requestedTickets > 0) {
+      form.elements.visitors.value = Math.min(requestedTickets, 200);
+    }
 
     if (availableEvents.length === 0) {
       eventSelect.innerHTML = '<option value="">No upcoming events available</option>';
@@ -74,9 +79,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const reservedPlaces = getBookedPlaces(selectedEvent.id);
     const placesLeft = Math.max(0, selectedEvent.capacity - reservedPlaces);
 
+    const price = app.getEventPrice(selectedEvent);
     eventInfo.textContent =
-      `${app.formatDate(selectedEvent.date)} · ${placesLeft} places available`;
-
+      `${app.formatDate(selectedEvent.date)} · ${placesLeft} places available · €${price.toFixed(2)} per visitor`;
+    form.elements.visitors.max = Math.max(1, placesLeft);
+    if (Number(form.elements.visitors.value) > placesLeft && placesLeft > 0) {
+      form.elements.visitors.value = placesLeft;
+    }
     form.querySelector("button[type='submit']").disabled = placesLeft === 0;
   }
 
@@ -98,6 +107,8 @@ document.addEventListener("DOMContentLoaded", function () {
           <p>${app.formatDate(booking.date)} · ${app.escapeHTML(booking.time)} · ${booking.visitors} visitor(s)</p>
           <div class="booking-meta">
             <span>REFERENCE: ${app.escapeHTML(booking.id)}</span>
+            <span>${Number(booking.visitors) || 0} × €${Number(booking.pricePerPerson || 0).toFixed(2)}</span>
+            <strong>€${Number(booking.totalPrice || 0).toFixed(2)} total</strong>
           </div>
           <div class="booking-actions">${cancelButton}</div>
         </div>
@@ -146,6 +157,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (Date.now() - lastBookingAt < 1200) {
+      app.showMessage(form, "Please wait a moment before submitting another reservation.", false);
+      return;
+    }
 
     const data = app.getData();
     const selectedEvent = data.events.find(function (item) {
@@ -159,8 +174,8 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    if (!Number.isInteger(visitors) || visitors < 1) {
-      app.showMessage(form, "Choose a time and at least one visitor.", false);
+    if (!Number.isInteger(visitors) || visitors < 1 || visitors > 200) {
+      app.showMessage(form, "Choose a time and between 1 and 200 visitors.", false);
       return;
     }
 
@@ -179,15 +194,20 @@ document.addEventListener("DOMContentLoaded", function () {
       date: selectedEvent.date,
       time: time,
       visitors: visitors,
+      pricePerPerson: app.getEventPrice(selectedEvent),
+      totalPrice: app.getEventPrice(selectedEvent) * visitors,
       status: "Pending",
-      created: app.getDate(0)
+      created: new Date().toISOString()
     };
 
     data.bookings.unshift(booking);
     app.saveData(data);
+    lastBookingAt = Date.now();
 
-    app.showMessage(form, "Your booking request has been saved.", true);
+    app.showMessage(form, "Your booking request has been saved. Reference: " + booking.id + " · Total: €" + booking.totalPrice.toFixed(2), true);
     form.reset();
+    requestedEventId && (eventSelect.value = requestedEventId);
+    requestedEventId && (form.elements.visitors.value = "1");
     loadEvents();
     showBookings();
   });
@@ -210,6 +230,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     booking.status = "Cancelled";
     app.saveData(data);
+    const feedback = document.getElementById("booking-history-feedback");
+    feedback.textContent = "Booking " + booking.id + " has been cancelled.";
+    feedback.classList.add("is-visible");
     loadEvents();
     showBookings();
   });

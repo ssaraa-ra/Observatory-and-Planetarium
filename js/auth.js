@@ -4,6 +4,31 @@ document.addEventListener("DOMContentLoaded", function () {
   const registerForm = document.getElementById("register-form");
   const loginForm = document.getElementById("login-form");
   const adminForm = document.getElementById("admin-login-form");
+  const requestedNext = new URLSearchParams(window.location.search).get("next");
+
+  // Only allow the local booking page as a post-authentication return target.
+  function getPostAuthDestination() {
+    if (!requestedNext) return "my-bookings.html";
+    try {
+      const target = new URL(requestedNext, window.location.href);
+      if (target.origin === window.location.origin && target.pathname.endsWith("/my-bookings.html")) {
+        return target.pathname.split("/").pop() + target.search;
+      }
+    } catch (error) {
+      // Fall back to the member dashboard for malformed destinations.
+    }
+    return "my-bookings.html";
+  }
+
+  // Preserve the booking destination if a visitor switches between sign-in and registration.
+  if (requestedNext) {
+    document.querySelectorAll(".auth-switch a").forEach(function (link) {
+      const destination = link.getAttribute("href");
+      if (destination && !destination.includes("?next=")) {
+        link.setAttribute("href", destination + "?next=" + encodeURIComponent(requestedNext));
+      }
+    });
+  }
 
   // Redirect users who already have a valid session to the correct dashboard.
   const session = app.getSession();
@@ -109,7 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
       data.users.push(newUser);
       app.saveData(data);
       app.setSession({ role: "member", userId: newUser.id });
-      window.location.href = "my-bookings.html";
+      window.location.href = getPostAuthDestination();
     });
   }
 
@@ -143,7 +168,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       app.setSession({ role: "member", userId: user.id });
-      window.location.href = "my-bookings.html";
+      window.location.href = getPostAuthDestination();
     });
   }
 
