@@ -17,8 +17,8 @@
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/motion.css">
   <link rel="stylesheet" href="../css/platform.css">
-  <script src="../js/main.js" defer></script>
   <script src="../js/storage.js" defer></script>
+  <script src="../js/main.js" defer></script>
   <script src="../js/contact.js" defer></script>
 </head>
 
@@ -255,7 +255,7 @@
               rows="5"
               placeholder="Your message"
               aria-label="Message"
-              maxlength="600"
+              maxlength="2000"
               required
             ></textarea>
           </label>
@@ -298,7 +298,7 @@
           </fieldset>
           <p id="rating-value-label" class="rating-value-label">Select 1 to 5 stars</p>
           <label for="rating-comment">Tell us why you chose this rating</label>
-          <textarea id="rating-comment" name="comment" rows="4" maxlength="600" placeholder="Share what you enjoyed or what we could improve..." required></textarea>
+          <textarea id="rating-comment" name="comment" rows="4" maxlength="2000" placeholder="Share what you enjoyed or what we could improve..." required></textarea>
           <p class="form-message" aria-live="polite"></p>
           <button class="button button-primary auth-submit" type="submit">Submit review <span class="button-arrow">↗</span></button>
           <p class="rating-edit-note">You can update your rating and comment later.</p>
