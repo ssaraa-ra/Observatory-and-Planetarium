@@ -1042,6 +1042,9 @@
     align-items: flex-start;
     flex-direction: column;
   }
+  .booking-filter-row select {
+    width: 100%;
+  }
 }
 
 @media (max-width:480px) {
@@ -1083,6 +1086,13 @@
   align-items: start;
 }
 
+.member-booking-layout > *,
+.booking-list,
+.booking-item,
+.booking-filter-row {
+  min-width: 0;
+}
+
 .booking-form {
   gap: 14px;
 }
@@ -1099,6 +1109,18 @@
 @media (max-width: 900px) {
   .member-booking-layout {
     grid-template-columns: 1fr;
+  }
+  .form-two {
+    grid-template-columns: 1fr;
+  }
+  .booking-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .booking-item > .status-pill {
+    justify-self: start;
+  }
+  .booking-meta {
+    overflow-wrap: anywhere;
   }
 }
 
