@@ -317,3 +317,36 @@ button.login-link {
 button.login-link {
   min-height: 0;
 }
+
+
+/* Shared About-page rocket scroll-to-top control. */
+#aok-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #a9c8ff66;
+  background: #102042ef;
+  box-shadow: 0 6px 24px #0004;
+  color: #d4e5ff;
+  z-index: 15;
+  padding: 0;
+  cursor: pointer;
+}
+#aok-top:not([hidden]) {
+  display: grid;
+  place-items: center;
+}
+#aok-top:hover {
+  background: #abcaff;
+  color: #0c1a35;
+}
+#aok-top svg { transition: transform 0.24s; }
+#aok-top:hover svg { transform: translateY(-3px); }
+.mobile-account-link { display: none; }
+@media (max-width: 800px) {
+  #aok-top { width: 39px; height: 39px; right: 10px; bottom: 12px; }
+  .mobile-account-link:not([hidden]) { display: block; }
+}
