@@ -22,11 +22,18 @@ document.addEventListener("DOMContentLoaded", function () {
   const dialogPrice = document.getElementById("event-dialog-price");
   const dialogBookButton = document.getElementById("event-dialog-book");
   const dialogBookLabel = document.getElementById("event-dialog-book-label");
+    const ticketDecrease = document.getElementById("event-ticket-decrease");
+  const ticketIncrease = document.getElementById("event-ticket-increase");
+  const ticketCountEl = document.getElementById("event-ticket-count");
+  const ticketTotalEl = document.getElementById("event-ticket-total");
 
   if (!emptyState || !searchInput || !categoryFilter || !dateFilter ||
       !resetButton || !dialog || !dialogBookButton || !dialogBookLabel) return;
 
   let currentEventId = "";
+    let selectedTickets = 1;
+  let currentPlacesLeft = 0;
+  let currentPricePerPerson = 0;
 
   function getBookedPlaces(data, eventId) {
     return data.bookings
@@ -51,6 +58,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function formatPrice(event) {
     return "€" + app.getEventPrice(event).toFixed(2);
+  }
+    // Perditeson numrin e biletave, cmimin total dhe gjendjen e butonave (kalkulatori i biletave).
+  function updateTicketStepper(isFull) {
+    if (isFull) {
+      ticketCountEl.textContent = "0";
+      ticketTotalEl.textContent = "€0.00";
+      ticketDecrease.disabled = true;
+      ticketIncrease.disabled = true;
+      return;
+    }
+
+    if (selectedTickets < 1) selectedTickets = 1;
+    if (selectedTickets > currentPlacesLeft) selectedTickets = currentPlacesLeft;
+
+    const total = currentPricePerPerson * selectedTickets;
+
+    ticketCountEl.textContent = selectedTickets;
+    ticketTotalEl.textContent = "€" + total.toFixed(2);
+    ticketDecrease.disabled = selectedTickets <= 1;
+    ticketIncrease.disabled = selectedTickets >= currentPlacesLeft;
+
+    dialogBookLabel.textContent = "Book " + selectedTickets +
+      (selectedTickets === 1 ? " ticket — " : " tickets — ") +
+      "€" + total.toFixed(2);
   }
 
   // Veç evente aktive dhe t'ardhshme, renditun sipas dates.
@@ -78,12 +109,27 @@ document.addEventListener("DOMContentLoaded", function () {
       }).join("");
 
     categoryFilter.value = categories.includes(selectedCategory) ? selectedCategory : "all";
+    }
+
+  const eventsPageImages = {
+    "Telescope observation": "../assets/images/nightsky.jpg",
+    "Planetarium": "../assets/images/planetarium.jpg",
+    "Solar astronomy": "../assets/images/solar-observation.jpg",
+    "Workshop": "../assets/images/astronomy.jpg"
+  };
+
+  function getEventsPageImage(event) {
+    return eventsPageImages[event ? event.category : ""] || app.getEventImage(event);
   }
 
   function createEventCard(event, data) {
-    const placesLeft = getPlacesLeft(event, data);
+      const placesLeft = getPlacesLeft(event, data);
     const isFull = placesLeft === 0;
-    const image = app.getEventImage(event);
+        const image = getEventsPageImage(event);
+
+    const capacity = Number(event.capacity) || 0;
+    const percentFilled = capacity > 0 ? Math.round(((capacity - placesLeft) / capacity) * 100) : 0;
+    const ringLevel = percentFilled >= 85 ? "ring-danger" : percentFilled >= 60 ? "ring-warning" : "ring-safe";
 
     return `
       <article class="experience-card event-card">
@@ -91,6 +137,13 @@ document.addEventListener("DOMContentLoaded", function () {
           <img src="${app.escapeHTML(image)}" alt="${app.escapeHTML(event.title)}" loading="lazy">
           <span class="experience-label">${app.escapeHTML(event.category.toUpperCase())}</span>
           <span class="image-arrow" aria-hidden="true">↗</span>
+                    <div class="capacity-ring ${ringLevel}" aria-hidden="true">
+            <svg viewBox="0 0 44 44">
+              <circle class="ring-bg" cx="22" cy="22" r="18"></circle>
+              <circle class="ring-fill" cx="22" cy="22" r="18" style="--percent: ${percentFilled}"></circle>
+            </svg>
+            <span class="ring-label">${isFull ? "FULL" : placesLeft}</span>
+          </div>
         </div>
         <div class="experience-info">
           <p class="card-overline">${app.formatDate(event.date)}</p>
@@ -153,7 +206,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const placesLeft = getPlacesLeft(selectedEvent, data);
     const isFull = placesLeft === 0;
 
-    dialogImage.src = app.getEventImage(selectedEvent);
+        dialogImage.src = getEventsPageImage(selectedEvent);
     dialogImage.alt = selectedEvent.title;
     dialogCategory.textContent = selectedEvent.category;
     dialogDate.textContent = app.formatDate(selectedEvent.date);
@@ -161,15 +214,19 @@ document.addEventListener("DOMContentLoaded", function () {
     dialogDescription.textContent = selectedEvent.description;
     dialogAvailability.textContent = placesLeft + " places available";
     dialogPrice.textContent = formatPrice(selectedEvent) + " per person";
-    dialogBookButton.disabled = isFull;
-    dialogBookLabel.textContent = isFull ? "Fully booked" : "Continue to booking";
+       dialogBookButton.disabled = isFull;
+    currentPlacesLeft = placesLeft;
+    currentPricePerPerson = app.getEventPrice(selectedEvent);
+    selectedTickets = 1;
+    updateTicketStepper(isFull);
 
     dialog.showModal();
   }
 
   // Kerkon login para se me vazhdu ne rezervim (vendim i ekipit).
-  function goToBooking(eventId) {
-    const nextPage = "my-bookings.html?event=" + encodeURIComponent(eventId);
+    function goToBooking(eventId) {
+    const nextPage = "my-bookings.html?event=" + encodeURIComponent(eventId) +
+      "&tickets=" + encodeURIComponent(selectedTickets);
     const user = app.getCurrentUser();
 
     if (user) {
@@ -190,6 +247,19 @@ document.addEventListener("DOMContentLoaded", function () {
   dialogBookButton.addEventListener("click", function () {
     if (currentEventId && !dialogBookButton.disabled) {
       goToBooking(currentEventId);
+    }
+  });
+    ticketIncrease.addEventListener("click", function () {
+    if (selectedTickets < currentPlacesLeft) {
+      selectedTickets++;
+      updateTicketStepper(false);
+    }
+  });
+
+  ticketDecrease.addEventListener("click", function () {
+    if (selectedTickets > 1) {
+      selectedTickets--;
+      updateTicketStepper(false);
     }
   });
 

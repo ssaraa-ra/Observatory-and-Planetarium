@@ -5,10 +5,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!adminContent) return;
 
-  // Kontrollojme nese administratori eshte kycur.
+  // Admin protection.
+  // Only authenticated administrators can access the admin dashboard.
   const session = app.getSession();
 
   if (!session || session.role !== "admin") {
+    app.clearSession();
     window.location.href = "admin-login.html";
     return;
   }
@@ -30,7 +32,8 @@ document.addEventListener("DOMContentLoaded", function () {
       overview: "Overview",
       bookings: "Bookings",
       events: "Events",
-      visitors: "Visitors"
+      visitors: "Visitors",
+      messages: "Messages"
     };
 
     pageTitle.textContent = titles[tabName] || "Overview";
@@ -78,6 +81,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }).join("");
 
     document.getElementById("pending-count").textContent = pending;
+    const unreadMessages = (data.messages || []).filter(function (message) {
+      return message.status === "New";
+    }).length;
+    document.getElementById("messages-count").textContent = unreadMessages;
+    document.getElementById("messages-count").hidden = unreadMessages === 0;
 
     const recentBookings = data.bookings.slice(0, 5);
 
@@ -192,7 +200,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <td>${app.escapeHTML(visitorName)}</td>
           <td>${app.escapeHTML(eventName)}</td>
           <td>${app.formatDate(booking.date)}<span class="table-sub">${app.escapeHTML(booking.time)}</span></td>
-          <td>${booking.visitors}</td>
+          <td>${Number(booking.visitors) || 0}<span class="table-sub">€${Number(booking.totalPrice || 0).toFixed(2)} total</span></td>
           <td><span class="status-pill ${statusClass}">${app.escapeHTML(booking.status)}</span></td>
           <td><div class="table-actions">${actionButtons}</div></td>
         </tr>
@@ -268,6 +276,49 @@ document.addEventListener("DOMContentLoaded", function () {
       rows.join("") || '<tr><td colspan="4">No visitors found.</td></tr>';
   }
 
+  function showMessages() {
+    const data = app.getData();
+    const container = document.getElementById("admin-messages-list");
+    const term = document.getElementById("message-search").value.trim().toLowerCase();
+    const status = document.getElementById("message-status-filter").value;
+    const messages = (data.messages || []).filter(function (message) {
+      const searchable = [message.name, message.email, message.subject, message.message].join(" ").toLowerCase();
+      return searchable.includes(term) && (status === "all" || message.status === status);
+    }).slice().sort(function (a, b) {
+      return new Date(b.created).getTime() - new Date(a.created).getTime();
+    });
+
+    container.innerHTML = messages.map(function (message) {
+      const safeId = app.escapeHTML(message.id);
+      const statusClass = "message-status-" + String(message.status || "New").toLowerCase();
+      const replySubject = "Re: " + message.subject;
+      const replyBody = "\n\n--- Original message ---\n" + message.message;
+      const replyHref = "mailto:" + encodeURIComponent(message.email) +
+        "?subject=" + encodeURIComponent(replySubject) + "&body=" + encodeURIComponent(replyBody);
+      return `
+        <article class="admin-message-card ${message.status === "New" ? "is-unread" : ""}">
+          <div class="admin-message-top">
+            <div><span class="auth-index">${app.escapeHTML(message.id)}</span><h3>${app.escapeHTML(message.subject)}</h3></div>
+            <span class="message-status ${statusClass}">${app.escapeHTML(message.status || "New")}</span>
+          </div>
+          <div class="admin-message-meta"><strong>${app.escapeHTML(message.name)}</strong><a href="mailto:${app.escapeHTML(message.email)}">${app.escapeHTML(message.email)}</a><time datetime="${app.escapeHTML(message.created)}">${app.formatDate(message.created)}</time></div>
+          <p class="admin-message-body">${app.escapeHTML(message.message)}</p>
+          <div class="admin-message-actions">
+            <a class="message-reply-link" href="${replyHref}">Reply by email ↗</a>
+            ${message.status !== "Read" && message.status !== "Replied" ? `<button type="button" data-message-action="Read" data-message-id="${safeId}">Mark as read</button>` : ""}
+            ${message.status !== "Replied" ? `<button type="button" data-message-action="Replied" data-message-id="${safeId}">Mark replied</button>` : ""}
+            <button class="message-delete" type="button" data-message-action="Delete" data-message-id="${safeId}">Delete</button>
+          </div>
+        </article>
+      `;
+    }).join("") || '<div class="admin-panel"><p class="empty-state">No messages match this filter.</p></div>';
+
+    const unread = (data.messages || []).filter(function (message) { return message.status === "New"; }).length;
+    const count = document.getElementById("messages-count");
+    count.textContent = unread;
+    count.hidden = unread === 0;
+  }
+
   function refreshPage() {
     const data = app.getData();
 
@@ -275,6 +326,7 @@ document.addEventListener("DOMContentLoaded", function () {
     showBookings();
     showEvents();
     showVisitors();
+    showMessages();
   }
 
   const eventForm = document.getElementById("admin-event-form");
@@ -397,6 +449,11 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       if (eventToEdit) {
+        const alreadyReserved = app.getReservedPlaces(eventId);
+        if (capacity < alreadyReserved) {
+          app.showMessage(eventForm, "Capacity cannot be lower than the " + alreadyReserved + " places already reserved.", false);
+          return;
+        }
         eventToEdit.title = title;
         eventToEdit.category = category;
         eventToEdit.description = description;
@@ -427,6 +484,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Veprimet e tabelave dhe kartave trajtohen ne nje vend.
   adminContent.addEventListener("click", function (event) {
+    const messageButton = event.target.closest("[data-message-action]");
+    if (messageButton) {
+      const data = app.getData();
+      const message = data.messages.find(function (item) { return item.id === messageButton.dataset.messageId; });
+      if (!message) return;
+      if (messageButton.dataset.messageAction === "Delete") {
+        if (!confirm("Delete this contact message?")) return;
+        data.messages = data.messages.filter(function (item) { return item.id !== message.id; });
+      } else {
+        message.status = messageButton.dataset.messageAction;
+        message.updatedAt = new Date().toISOString();
+      }
+      app.saveData(data);
+      refreshPage();
+      return;
+    }
+
     const bookingButton = event.target.closest("[data-booking-action]");
 
     if (bookingButton) {
@@ -436,7 +510,27 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       if (booking) {
-        booking.status = bookingButton.dataset.bookingAction;
+        const nextStatus = bookingButton.dataset.bookingAction;
+        if (nextStatus === "Cancelled" && !confirm("Cancel this reservation?")) return;
+        if (nextStatus === "Confirmed") {
+          const eventRecord = data.events.find(function (item) { return item.id === booking.eventId; });
+          if (!eventRecord) {
+            alert("This event no longer exists. The booking cannot be confirmed.");
+            return;
+          }
+          if (eventRecord.date < app.getDate(0)) {
+            alert("This event has already taken place. The booking cannot be confirmed.");
+            return;
+          }
+          const reservedWithoutThis = data.bookings
+            .filter(function (item) { return item.eventId === booking.eventId && item.id !== booking.id && ["Pending", "Confirmed"].includes(item.status); })
+            .reduce(function (total, item) { return total + (Number(item.visitors) || 0); }, 0);
+          if (reservedWithoutThis + Number(booking.visitors) > Number(eventRecord.capacity)) {
+            alert("There are not enough places available to confirm this booking.");
+            return;
+          }
+        }
+        booking.status = nextStatus;
         app.saveData(data);
         refreshPage();
       }
@@ -503,6 +597,8 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("booking-search").addEventListener("input", showBookings);
   document.getElementById("booking-status-filter").addEventListener("change", showBookings);
   document.getElementById("visitor-search").addEventListener("input", showVisitors);
+  document.getElementById("message-search").addEventListener("input", showMessages);
+  document.getElementById("message-status-filter").addEventListener("change", showMessages);
 
   document.querySelector("[data-admin-logout]").addEventListener("click", function () {
     app.clearSession();

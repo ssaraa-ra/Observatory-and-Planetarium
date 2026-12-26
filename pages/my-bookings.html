@@ -22,8 +22,8 @@
   <link rel="stylesheet" href="../css/motion.css">
   <link rel="stylesheet" href="../css/platform.css">
 
-  <script src="../js/main.js" defer></script>
   <script src="../js/storage.js" defer></script>
+  <script src="../js/main.js" defer></script>
   <script src="../js/bookings.js" defer></script>
 </head>
 
@@ -62,9 +62,8 @@
     </nav>
 
     <div class="header-actions">
-      <button class="login-link" type="button" data-member-logout>Log out</button>
-
-      <a class="button button-header" href="events.html">
+      <a class="login-link" href="my-profile.html">My Profile</a>
+<a class="button button-header" href="events.html">
         <span>Browse events</span>
         <span class="button-arrow" aria-hidden="true">↗</span>
       </a>
@@ -179,6 +178,7 @@
 
         </div>
 
+        <p id="booking-history-feedback" class="booking-history-feedback" aria-live="polite"></p>
         <div id="member-all-bookings" class="booking-list"></div>
 
       </section>
@@ -237,7 +237,7 @@
       <div class="footer-column">
         <p class="footer-title">INFORMATION</p>
         <a href="contact.html">Contact</a>
-        <a href="login.html">My account</a>
+        <a href="my-profile.html">My profile</a>
         <a href="events.html">Visit the observatory</a>
       </div>
 

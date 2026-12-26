@@ -15,11 +15,21 @@
     <link rel="stylesheet" href="../css/components.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
     <link rel="stylesheet" href="../css/about.css" />
-    <script src="../js/main.js" defer></script>
+    <link rel="stylesheet" href="../css/aok-effects.css" />
+    <script src="../js/about/effects.js" defer></script>
+    <script src="../js/storage.js" defer></script>
+  <script src="../js/main.js" defer></script>
     <link rel="stylesheet" href="../css/aok-stars.css" />
     <link rel="stylesheet" href="../css/aok-outreach.css" />
     <link rel="stylesheet" href="../css/aok-moon.css" />
     <script src="../js/about/moon.js" defer></script>
+    <link rel="stylesheet" href="../css/aok-gallery.css" />
+    <script src="../js/about/gallery.js" defer></script>
+    <link rel="stylesheet" href="../css/aok-passport.css" />
+    <script src="../js/about/passport.js" defer></script>
+    <link rel="stylesheet" href="../css/aok-visit.css" />
+    <script src="../js/about/vendor/jquery-3.6.1.min.js" defer></script>
+    <script src="../js/about/visit.js" defer></script>
   </head>
   <body class="aok">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -127,6 +137,17 @@
           >
         </div>
       </section>
+      <section class="page-container aok-numbers" aria-labelledby="numbers-title">
+        <div class="kicker">✦ &nbsp; Rashincë, Kosovo</div>
+        <h2 class="feature-title" id="numbers-title">AOK in <span>numbers.</span></h2>
+        <p>One dome opens to the real sky. The other brings the night sky indoors.</p>
+        <div class="aok-stats">
+          <div><strong>2</strong>Domes</div>
+          <div><strong>6 <small>m</small></strong>Observatory dome diameter</div>
+          <div><strong>14 <small>in</small></strong>Telescope aperture</div>
+        </div>
+        <button class="visit-action" id="replay-numbers" type="button" hidden>↻ &nbsp; Replay</button>
+      </section>
       <section class="mission-intro page-container duo" id="purpose" aria-labelledby="mission-title">
         <div>
           <div class="kicker">✦ &nbsp; Astronomy Outreach of Kosovo</div>
@@ -211,6 +232,32 @@
             <span class="chapter-btn">Meet the team <span aria-hidden="true">→</span></span>
           </a>
         </div>
+      </section>
+      <section class="page-container passport" id="passport" aria-labelledby="pass-title">
+        <div class="pass-intro">
+          <div class="kicker">✦ &nbsp; Visitor activities</div>
+          <h2 id="pass-title" tabindex="-1">Astronomy <span>Passport.</span></h2>
+          <p>Pick a stamp to start an activity. Collect all four to download your night sky keepsake.</p>
+          <button id="pass-save" class="chapter-btn" hidden>Download passport ↓</button>
+        </div>
+        <div>
+          <div class="pass-grid"></div>
+          <div class="pass-line">
+            <span id="pass-count" aria-live="polite"></span
+            ><progress id="pass-track" max="4" value="0" aria-label="Stamps collected"></progress>
+          </div>
+          <div class="pass-line">
+            <small id="pass-info"></small><button type="button" id="pass-reset" hidden>Reset</button>
+          </div>
+        </div>
+        <dialog id="pass-dialog" aria-labelledby="reset-question">
+          <form method="dialog">
+            <h3 id="reset-question">Clear your stamps?</h3>
+            <p>This removes your Astronomy Passport progress from this browser.</p>
+            <button class="chapter-btn" value="keep" autofocus>Keep stamps</button>
+            <button class="chapter-btn" value="clear">Clear stamps</button>
+          </form>
+        </dialog>
       </section>
       <section class="moon-lab" id="moon" aria-labelledby="moon-title">
         <div class="page-container duo">
@@ -299,6 +346,38 @@
         </svg>
       </section>
 
+      <section class="page-container night-gallery" aria-labelledby="gallery-heading">
+        <div class="kicker">✦ &nbsp; Illustrated gallery</div>
+        <h2 class="feature-title" id="gallery-heading">From dusk <span>to dawn.</span></h2>
+        <div class="night-frames">
+          <button class="night-photo" data-scene="0" aria-haspopup="dialog">
+            <span>Dusk</span><span aria-hidden="true">⤢</span>
+          </button>
+          <button class="night-photo" data-scene="1" aria-haspopup="dialog">
+            <span>Midnight</span><span aria-hidden="true">⤢</span>
+          </button>
+          <button class="night-photo" data-scene="2" aria-haspopup="dialog">
+            <span>Dawn</span><span aria-hidden="true">⤢</span>
+          </button>
+        </div>
+        <dialog id="night-view" aria-label="Illustrated gallery">
+          <div class="photo-body">
+            <div class="photo-bar">
+              <span class="photo-index"></span><button aria-label="Close gallery" autofocus>×</button>
+            </div>
+            <div class="night-photo" role="img"></div>
+            <div class="photo-caption">
+              <div aria-live="polite">
+                <h3></h3>
+                <p></p>
+              </div>
+              <div class="photo-arrows">
+                <button aria-label="Previous image">←</button><button aria-label="Next image">→</button>
+              </div>
+            </div>
+          </div>
+        </dialog>
+      </section>
       <section class="page-container duo questions" aria-labelledby="q-title">
         <div>
           <div class="kicker">✦ &nbsp; Before your visit</div>
@@ -319,6 +398,13 @@
           ></a>
         </div>
         <div>
+          <div id="faq-tools" hidden>
+            <div class="faq-search">
+              <input id="faq-query" aria-label="Search questions and answers" placeholder="Search questions…" />
+              <button type="button" id="faq-clear" aria-label="Clear search" hidden>×</button>
+            </div>
+            <div id="faq-count" role="status"></div>
+          </div>
           <details open>
             <summary>What does AOK stand for?</summary>
             <p>
@@ -345,7 +431,7 @@
           <details>
             <summary>Can I explore from home?</summary>
             <p>
-              Yes. Open the <a href="inside.html">3D tour</a> to move the telescope, or try the
+              Yes. Open the <a href="inside.html">360° tour</a> to move the telescope, or try the
               <a href="star-lab.html">star workshop</a> to find three patterns in the sky.
             </p>
           </details>

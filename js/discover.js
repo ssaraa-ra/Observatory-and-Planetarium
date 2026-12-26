@@ -1,6 +1,5 @@
-
 /* =========================================
-   01. ASTRONOMY ARTICLES
+1. ASTRONOMY ARTICLES
    Section 03 - preserved
 ========================================= */
 
@@ -11,29 +10,32 @@ const discoverArticles = [
     level: "Beginner",
     readTime: "4 min",
     title: "Inside the Milky Way",
-    summary: "Explore the barred spiral structure, star-forming arms, and the supermassive black hole at our galactic core.",
+    summary: "Discover the structure of our home spiral galaxy and the vast space beyond it.",
+    description: "Discover the structure of our home spiral galaxy and the vast space beyond it.",
     image: "../assets/images/milky-way.jpg",
-    alt: "Milky Way core across the night sky",
-    content: "The Milky Way is a barred spiral galaxy roughly 100,000 light-years across, home to more than 100 billion stars. Our Solar System sits in the Orion Spur about 26,000 light-years from Sagittarius A*, the supermassive black hole anchoring the galactic center."
+    alt: "Spiral galaxy in deep space",
+    content: "Our solar system sits within the Orion Spur of a barred spiral galaxy containing hundreds of billions of stars, dust lanes, and a supermassive black hole at its center."
   },
   {
     id: "planets",
     category: "PLANETS",
     level: "Beginner",
-    readTime: "5 min",
+    readTime: "4 min",
     title: "Worlds Around the Sun",
-    summary: "From rocky inner worlds to gas giants and ocean moons shaping our Solar System.",
+    summary: "A look at rocky worlds, gas giants and moons that shape our Solar System.",
+    description: "A look at rocky worlds, gas giants and moons that shape our Solar System.",
     image: "../assets/images/planets.jpg",
-    alt: "Planets of the Solar System",
-    content: "The Solar System spans four terrestrial planets (Mercury, Venus, Earth, Mars) and four giant worlds (Jupiter, Saturn, Uranus, Neptune). Ice moons such as Europa and Enceladus harbor subsurface oceans, making them prime targets in planetary science."
+    alt: "Planets orbiting in the Solar System",
+    content: "From inner rocky worlds to outer gas and ice giants, the eight planets and their moons preserve the dynamical history of the early Solar System."
   },
   {
     id: "nebula",
     category: "NEBULAE",
-    level: "Intermediate",
-    readTime: "4 min",
+    level: "Beginner",
+    readTime: "5 min",
     title: "Clouds Where Stars Are Born",
-    summary: "How vast clouds of ionized gas and cosmic dust collapse to ignite new generations of stars.",
+    summary: "How gas and dust clouds glow across space and nurture young stars.",
+    description: "How gas and dust clouds glow across space and nurture young stars.",
     image: "../assets/images/nebula.jpeg",
     alt: "Glowing cosmic nebula",
     content: "Nebulae act as stellar nurseries across interstellar space. When gravity overcomes gas pressure inside dense molecular clouds, cores heat up until nuclear fusion begins. Ultraviolet light from newborn stars excites surrounding gas into vivid hues."
@@ -86,7 +88,7 @@ const discoverArticles = [
 
 
 /* =========================================
-   02. HERO STATISTICS
+02. HERO STATISTICS
 ========================================= */
 
 const cosmicFacts = [
@@ -98,7 +100,7 @@ const cosmicFacts = [
 
 
 /* =========================================
-   03. COSMIC SCALE
+03. COSMIC SCALE
 ========================================= */
 
 const scaleSteps = [
@@ -126,7 +128,7 @@ const scaleSteps = [
 
 
 /* =========================================
-   04. OBSERVING GUIDES
+04. OBSERVING GUIDES
 ========================================= */
 
 const observingGuides = [
@@ -149,7 +151,7 @@ const observingGuides = [
 
 
 /* =========================================
-   05. ASTRONOMY GLOSSARY
+05. ASTRONOMY GLOSSARY
 ========================================= */
 
 const glossaryTerms = [
@@ -173,7 +175,7 @@ const glossaryTerms = [
 
 
 /* =========================================
-   06. QUIZ QUESTIONS
+06. QUIZ QUESTIONS
 ========================================= */
 
 const quizQuestions = [
@@ -196,7 +198,7 @@ const quizQuestions = [
 
 
 /* =========================================
-   07. FREQUENTLY ASKED QUESTIONS
+07. FREQUENTLY ASKED QUESTIONS
 ========================================= */
 
 const faqItems = [
@@ -216,7 +218,7 @@ const faqItems = [
 
 
 /* =========================================
-   08. QUIZ STORAGE
+08. QUIZ STORAGE
 ========================================= */
 
 const QUIZ_STORAGE_KEY = "aok_discover_quiz_v1";
@@ -258,7 +260,7 @@ function saveQuizState() {
 
 
 /* =========================================
-   09. ARTICLE FILTERS AND SEARCH
+09. ARTICLE FILTERS AND SEARCH
    Section 03 - preserved
 ========================================= */
 
@@ -346,15 +348,11 @@ function renderArticles() {
 
 
 /* =========================================
-   10. RENDER OTHER PAGE SECTIONS
+10. RENDER OTHER PAGE SECTIONS
 ========================================= */
 
 function renderSections() {
-
-  // HERO STATISTICS
-
   const facts = document.getElementById("cosmic-facts");
-
   if (facts) {
     facts.innerHTML = cosmicFacts
       .map((fact) => `
@@ -366,11 +364,7 @@ function renderSections() {
       .join("");
   }
 
-
-  // COSMIC SCALE
-
   const scale = document.getElementById("scale-ladder");
-
   if (scale) {
     scale.innerHTML = scaleSteps
       .map((step, index) => `
@@ -389,11 +383,7 @@ function renderSections() {
       .join("");
   }
 
-
-  // OBSERVING GUIDES
-
   const guides = document.getElementById("sky-highlights");
-
   if (guides) {
     guides.innerHTML = observingGuides
       .map((guide) => `
@@ -412,11 +402,7 @@ function renderSections() {
       .join("");
   }
 
-
-  // GLOSSARY
-
   const glossary = document.getElementById("discover-glossary");
-
   if (glossary) {
     glossary.innerHTML = glossaryTerms
       .map((item) => `
@@ -433,11 +419,7 @@ function renderSections() {
       .join("");
   }
 
-
-  // FAQ
-
   const faq = document.getElementById("discover-faq");
-
   if (faq) {
     faq.innerHTML = faqItems
       .map((item) => `
@@ -452,7 +434,7 @@ function renderSections() {
 
 
 /* =========================================
-   11. INTERACTIVE QUIZ
+11. INTERACTIVE QUIZ
 ========================================= */
 
 function renderQuiz() {
@@ -468,7 +450,6 @@ function renderQuiz() {
   container.innerHTML = quizQuestions
     .map((item, qIdx) => {
       const picked = quizState.answers[qIdx];
-
       const answered = typeof picked === "number";
       const isCorrect = answered && picked === item.answer;
 
@@ -486,7 +467,6 @@ function renderQuiz() {
 
       return `
         <article class="quiz-card" data-q="${qIdx}">
-
           <div class="pillar-num">
             QUESTION 0${qIdx + 1}
           </div>
@@ -526,44 +506,37 @@ function renderQuiz() {
           <p class="quiz-feedback" id="quiz-fb-${qIdx}">
             ${feedbackText}
           </p>
-
         </article>
       `;
     })
     .join("");
 
   quizState.score = score;
-
   saveQuizState();
 
   if (scoreEl) {
-    scoreEl.textContent =
-      `Score: ${score} / ${quizQuestions.length}`;
+    scoreEl.textContent = `Score: ${score} / ${quizQuestions.length}`;
   }
 
   if (container.dataset.bound === "1") return;
-
   container.dataset.bound = "1";
 
   container.addEventListener("click", (event) => {
     const button = event.target.closest(".quiz-btn");
-
     if (!button || button.disabled) return;
 
     const questionIndex = Number(button.dataset.q);
     const optionIndex = Number(button.dataset.opt);
 
     quizState.answers[questionIndex] = optionIndex;
-
     saveQuizState();
-
     renderQuiz();
   });
 }
 
 
 /* =========================================
-   12. ARTICLE MODAL AND PAGE EVENTS
+12. ARTICLE MODAL AND PAGE EVENTS
 ========================================= */
 
 function bindDiscover() {
@@ -574,11 +547,8 @@ function bindDiscover() {
   const modal = document.getElementById("discover-modal");
   const closeBtn = document.getElementById("modal-close");
 
-  // FILTER BUTTONS
-
   filters?.addEventListener("click", (event) => {
     const chip = event.target.closest(".filter-chip");
-
     if (!chip) return;
 
     filters
@@ -588,68 +558,44 @@ function bindDiscover() {
       });
 
     chip.classList.add("is-active");
-
     renderArticles();
   });
-
-
-  // SEARCH
 
   search?.addEventListener("input", () => {
     renderArticles();
   });
 
-
-  // ARTICLE MODAL
-
   grid?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-id]");
-
     if (!button || !modal) return;
 
     const item = discoverArticles.find(
       (article) => article.id === button.dataset.id
     );
-
     if (!item) return;
 
     const img = document.getElementById("modal-img");
-
     img.src = item.image;
     img.alt = item.alt;
-
     img.onerror = () => {
       img.src = "../assets/images/milky-way.jpg";
     };
 
     document.getElementById("modal-category").textContent =
       `${item.category} · ${item.level} · ${item.readTime}`;
-
-    document.getElementById("modal-title").textContent =
-      item.title;
-
-    document.getElementById("modal-text").textContent =
-      item.content;
+    document.getElementById("modal-title").textContent = item.title;
+    document.getElementById("modal-text").textContent = item.content;
 
     modal.hidden = false;
   });
 
-
-  // CLOSE MODAL
-
   closeBtn?.addEventListener("click", () => {
-    if (modal) {
-      modal.hidden = true;
-    }
+    if (modal) modal.hidden = true;
   });
 
   modal?.addEventListener("click", (event) => {
-    if (event.target === modal) {
-      modal.hidden = true;
-    }
+    if (event.target === modal) modal.hidden = true;
   });
-
-  // CLOSE MODAL WITH ESCAPE
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && modal && !modal.hidden) {
@@ -660,7 +606,7 @@ function bindDiscover() {
 
 
 /* =========================================
-   13. INITIALIZE DISCOVER PAGE
+13. INITIALIZE DISCOVER PAGE
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -669,6 +615,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderQuiz();
   bindDiscover();
 });
+
 /* Shto në fund të js/discover.js (vetëm për 05 & 06) */
 (() => {
   const sections = document.querySelectorAll('.sky-tonight-section, #glossary-section');
@@ -699,4 +646,4 @@ document.addEventListener("DOMContentLoaded", () => {
     draw();
     window.addEventListener('resize', draw, { passive: true });
   });
-})();
+})();  

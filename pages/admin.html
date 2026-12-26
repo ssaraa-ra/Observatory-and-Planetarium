@@ -16,7 +16,9 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../css/motion.css">
   <link rel="stylesheet" href="../css/platform.css">
+  <link rel="stylesheet" href="../css/admin.css">
   <script src="../js/storage.js" defer></script>
+  <script src="../js/main.js" defer></script>
   <script src="../js/admin.js" defer></script>
 </head>
 <body class="demo-page admin-page">
@@ -50,6 +52,10 @@
         </button>
         <button type="button" data-admin-tab="visitors">
           <i aria-hidden="true">♙</i> Visitors
+        </button>
+        <button type="button" data-admin-tab="messages">
+          <i aria-hidden="true">✉</i> Messages
+          <span class="nav-count" id="messages-count">0</span>
         </button>
       </nav>
 
@@ -218,6 +224,25 @@
 
           <div class="admin-event-grid" id="admin-events-grid"></div>
         </section>
+
+        <section class="admin-view" data-admin-view="messages">
+          <div class="admin-toolbar">
+            <div>
+              <span class="auth-index">OBSERVATORY INBOX</span>
+              <p>Review visitor enquiries saved by this browser.</p>
+            </div>
+            <div class="toolbar-controls">
+              <input id="message-search" type="search" placeholder="Search messages" aria-label="Search messages">
+              <select id="message-status-filter" aria-label="Filter messages by status">
+                <option value="all">All messages</option>
+                <option value="New">New</option>
+                <option value="Read">Read</option>
+                <option value="Replied">Replied</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-message-list" id="admin-messages-list" aria-live="polite"></div>
+</section>
 
         <section class="admin-view" data-admin-view="visitors">
           <div class="admin-toolbar">

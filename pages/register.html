@@ -17,8 +17,8 @@
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/motion.css">
   <link rel="stylesheet" href="../css/platform.css">
-  <script src="../js/main.js" defer></script>
   <script src="../js/storage.js" defer></script>
+  <script src="../js/main.js" defer></script>
   <script src="../js/auth.js" defer></script>
   
   
@@ -81,6 +81,7 @@
               name="firstName"
               autocomplete="given-name"
               placeholder="First name"
+              maxlength="40"
               required
             >
           </label>
@@ -92,6 +93,7 @@
               name="lastName"
               autocomplete="family-name"
               placeholder="Last name"
+              maxlength="40"
               required
             >
           </label>
@@ -104,6 +106,7 @@
             name="email"
             autocomplete="email"
             placeholder="you@example.com"
+            maxlength="120"
             required
           >
         </label>
@@ -116,6 +119,8 @@
               name="password"
               autocomplete="new-password"
               placeholder="At least 8 characters"
+              minlength="8"
+              maxlength="64"
               required
             >
             <button
@@ -134,6 +139,8 @@
             name="confirmPassword"
             autocomplete="new-password"
             placeholder="Repeat your password"
+            minlength="8"
+            maxlength="64"
             required
           >
         </label>
