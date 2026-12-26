@@ -349,23 +349,6 @@ The React Contact page also uses browser-based storage for its demonstration fun
 
 ---
 
-## ⚠️ Current Limitations
-
-The platform demonstrates client-side functionality. It does not currently use a production backend.
-
-| Area | Current Implementation |
-|:---|:---|
-| Authentication | Client-side demonstration |
-| Database | Browser storage |
-| Bookings | Locally stored demonstration bookings |
-| Payments | No payment gateway |
-| Contact | Local message storage, no email delivery |
-| Administration | No server-side authorization |
-| Synchronization | Data is browser- and origin-specific |
-
-A production deployment would require a backend API, database, secure authentication, server-side validation, and integrations for payment processing and email notifications.
-
----
 
 
 ## 🎓 Academic Context
