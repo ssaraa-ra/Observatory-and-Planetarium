@@ -1,0 +1,328 @@
+.contact-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 75% 10%, rgba(65, 105, 225, 0.16), transparent 42%),
+    #050812;
+  color: #edf3ff;
+  padding: 80px 0 120px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.eyebrow {
+  color: #b8d0ff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.contact-intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.contact-intro h1 {
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  margin-bottom: 16px;
+}
+
+.accent {
+  color: #9fb8ff;
+}
+
+.muted-text {
+  color: #9aa9c9;
+  line-height: 1.8;
+}
+
+.contact-body {
+  margin-bottom: 70px;
+}
+
+/* ===== Contact form card ===== */
+.contact-card {
+  background: linear-gradient(145deg, rgba(22, 34, 59, 0.8), rgba(12, 19, 34, 0.8));
+  border: 1px solid rgba(177, 196, 239, 0.13);
+  border-radius: 16px;
+  padding: clamp(24px, 4vw, 36px);
+  height: 100%;
+}
+
+.auth-index {
+  color: #7f93c2;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.contact-card .form-label {
+  color: #b8d0ff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.contact-card .form-control,
+.contact-card .form-select {
+  background: rgba(4, 9, 21, 0.58);
+  border: 1px solid rgba(173, 194, 240, 0.19);
+  color: #edf3ff;
+  border-radius: 10px;
+  padding: 10px 14px 10px 42px;
+}
+
+.contact-card .form-control:focus,
+.contact-card .form-select:focus {
+  background: rgba(4, 9, 21, 0.75);
+  border-color: rgba(111, 139, 255, 0.8);
+  box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.25);
+  color: #edf3ff;
+}
+
+.contact-card .form-control::placeholder {
+  color: #687794;
+}
+
+.contact-card .form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237f93c2' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  color: #687794;
+}
+
+.contact-card .form-select:valid {
+  color: #edf3ff;
+}
+
+/* icon inside field */
+.field-icon-wrap {
+  position: relative;
+}
+
+.field-icon-svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7f93c2;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.field-icon-top .field-icon-svg {
+  top: 18px;
+  transform: none;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #4a6cf7, #6f8bff);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, #5578ff, #7d98ff);
+}
+
+/* ===== Right stack: map + info grid ===== */
+.right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+}
+
+.contact-map {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  flex: 1;
+  border: 1px solid rgba(176, 198, 255, 0.15);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid rgba(177, 196, 239, 0.13);
+  background: linear-gradient(145deg, rgba(22, 34, 59, 0.8), rgba(12, 19, 34, 0.8));
+  border-radius: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(159, 184, 255, 0.45);
+}
+
+.info-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(162, 187, 255, 0.24);
+  border-radius: 50%;
+  color: #9fb8ff;
+}
+
+.info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-text strong {
+  color: #edf3ff;
+  font-size: 0.86rem;
+}
+
+.info-text span:last-child {
+  color: #9aa9c9;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+/* ===== Ratings section ===== */
+.ratings-section {
+  border-top: 1px solid rgba(177, 196, 239, 0.13);
+  padding-top: 50px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ratings-section h2 {
+  font-weight: 600;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 14px;
+}
+
+.rating-panel {
+  background: linear-gradient(145deg, rgba(22, 34, 59, 0.8), rgba(12, 19, 34, 0.8));
+  border: 1px solid rgba(177, 196, 239, 0.13);
+  border-radius: 16px;
+  padding: clamp(24px, 4vw, 34px);
+  margin-top: 24px;
+}
+
+.rating-panel .form-control {
+  background: rgba(4, 9, 21, 0.58);
+  border: 1px solid rgba(173, 194, 240, 0.19);
+  color: #edf3ff;
+  border-radius: 10px;
+}
+
+.rating-panel .form-control:focus {
+  border-color: rgba(111, 139, 255, 0.8);
+  box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.25);
+  color: #edf3ff;
+}
+
+.star-rating {
+  display: flex;
+  gap: 8px;
+  font-size: 2rem;
+  margin: 14px 0 4px;
+}
+
+.star {
+  color: rgba(159, 184, 255, 0.25);
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.star:hover {
+  transform: scale(1.1);
+}
+
+.star.filled {
+  color: #9fb8ff;
+}
+
+.rating-value-label {
+  color: #9aa9c9;
+  font-size: 0.8rem;
+  margin-bottom: 18px;
+}
+
+/* ===== Reviews list ===== */
+.reviews-wrap {
+  margin-top: 40px;
+}
+
+.reviews-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.rating-average {
+  color: #9fb8ff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.review-card {
+  background: linear-gradient(145deg, rgba(22, 34, 59, 0.6), rgba(12, 19, 34, 0.6));
+  border: 1px solid rgba(177, 196, 239, 0.13);
+  border-radius: 14px;
+  padding: 18px 20px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(159, 184, 255, 0.3);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.review-stars {
+  color: #9fb8ff;
+  font-size: 0.9rem;
+}
+
+.review-card p {
+  color: #9aa9c9;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
