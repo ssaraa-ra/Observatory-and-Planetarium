@@ -5,7 +5,6 @@
   let target = 67;
   function adjust() {
     const distance = Math.abs(dial.valueAsNumber - target);
-    if (distance <= 2) document.dispatchEvent(new CustomEvent("aok:stamp", { detail: "focus" }));
     const blur = Math.max(0, distance - 2) * 0.22;
     moon.style.filter = "blur(" + blur + "px)";
     const report =
