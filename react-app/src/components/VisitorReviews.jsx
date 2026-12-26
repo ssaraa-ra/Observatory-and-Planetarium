@@ -1,15 +1,15 @@
 export default function VisitorReviews({ reviews }) {
-  const total = reviews.reduce((sum, review) => sum + review.stars, 0)
+  const total = reviews.reduce((sum, review) => sum + Number(review.stars), 0)
   const average = reviews.length ? (total / reviews.length).toFixed(1) : null
 
   return (
-    <section aria-labelledby="visitor-title" className="aok-voices">
-      <div className="voices-heading">
+    <section aria-labelledby="visitor-title" className="rating-reviews-wrap">
+      <div className="panel-heading">
         <div>
-          <span>COMMUNITY VOICES</span>
+          <span className="auth-index">COMMUNITY VOICES</span>
           <h3 id="visitor-title">Visitor reviews</h3>
         </div>
-        <span aria-live="polite">
+        <span className="rating-average" aria-live="polite">
           {average
             ? average +
               ' / 5 · ' +
@@ -18,28 +18,29 @@ export default function VisitorReviews({ reviews }) {
             : 'No ratings yet'}
         </span>
       </div>
-      <div className="aok-review-list">
+      <div className="rating-reviews">
+        {!reviews.length && (
+          <p className="empty-state">
+            Be the first member to share an Observatory review.
+          </p>
+        )}
         {reviews.map((review) => (
-          <article key={review.userId}>
-            <div className="voices-top">
+          <article className="rating-review" key={review.userId}>
+            <div className="rating-review-top">
               <strong>{review.userName}</strong>
               <span
-                className="voices-stars"
+                className="review-stars"
                 role="img"
                 aria-label={review.stars + ' out of 5 stars'}
               >
                 {'★'.repeat(review.stars)}
-                <span className="voices-empty">
+                <span className="empty-stars">
                   {'★'.repeat(5 - review.stars)}
                 </span>
               </span>
             </div>
             <p>{review.comment}</p>
-            <small>
-              {new Date(review.created).toLocaleDateString('en-GB', {
-                day: 'numeric', month: 'short', year: 'numeric',
-              })}
-            </small>
+            <small>{window.Observatory.formatDate(review.created)}</small>
           </article>
         ))}
       </div>
