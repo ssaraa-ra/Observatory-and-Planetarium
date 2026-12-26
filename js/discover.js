@@ -12,8 +12,9 @@ const discoverArticles = [
     title: "Inside the Milky Way",
     summary: "Discover the structure of our home spiral galaxy and the vast space beyond it.",
     description: "Discover the structure of our home spiral galaxy and the vast space beyond it.",
-    image: "../assets/images/milky-way.jpg",
-    alt: "Spiral galaxy in deep space",
+    image: "https://images-assets.nasa.gov/image/PIA10748/PIA10748~large.jpg",
+    alt: "NASA artist concept showing the barred spiral structure of the Milky Way",
+    sourceUrl: "https://images.nasa.gov/details/PIA10748",
     content: "Our solar system sits within the Orion Spur of a barred spiral galaxy containing hundreds of billions of stars, dust lanes, and a supermassive black hole at its center."
   },
   {
@@ -24,8 +25,9 @@ const discoverArticles = [
     title: "Worlds Around the Sun",
     summary: "A look at rocky worlds, gas giants and moons that shape our Solar System.",
     description: "A look at rocky worlds, gas giants and moons that shape our Solar System.",
-    image: "../assets/images/planets.jpg",
-    alt: "Planets orbiting in the Solar System",
+    image: "https://images-assets.nasa.gov/image/PIA00545/PIA00545~large.jpg",
+    alt: "NASA montage of the eight planets and Earth's Moon",
+    sourceUrl: "https://images.nasa.gov/details/PIA00545",
     content: "From inner rocky worlds to outer gas and ice giants, the eight planets and their moons preserve the dynamical history of the early Solar System."
   },
   {
@@ -36,8 +38,9 @@ const discoverArticles = [
     title: "Clouds Where Stars Are Born",
     summary: "How gas and dust clouds glow across space and nurture young stars.",
     description: "How gas and dust clouds glow across space and nurture young stars.",
-    image: "../assets/images/nebula.jpeg",
-    alt: "Glowing cosmic nebula",
+    image: "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~large.jpg",
+    alt: "James Webb Space Telescope view of the star-forming Cosmic Cliffs in the Carina Nebula",
+    sourceUrl: "https://images.nasa.gov/details/carina_nebula",
     content: "Nebulae act as stellar nurseries across interstellar space. When gravity overcomes gas pressure inside dense molecular clouds, cores heat up until nuclear fusion begins. Ultraviolet light from newborn stars excites surrounding gas into vivid hues."
   },
   {
@@ -47,8 +50,9 @@ const discoverArticles = [
     readTime: "4 min",
     title: "Rings & Ice Moons of Saturn",
     summary: "An iconic ring system made of ice and rock alongside Titan, the only moon with a dense atmosphere.",
-    image: "../assets/images/saturn-rings.jpg",
-    alt: "Saturn and its ring system",
+    image: "https://images-assets.nasa.gov/image/PIA05413/PIA05413~large.jpg",
+    alt: "Cassini spacecraft image of Saturn and its rings",
+    sourceUrl: "https://images.nasa.gov/details/PIA05413",
     content: "Saturn's rings stretch hundreds of thousands of kilometers wide while remaining remarkably thin. Its largest moon, Titan, features a thick nitrogen-rich atmosphere and liquid hydrocarbon lakes, offering a unique analog for planetary chemistry."
   },
   {
@@ -58,8 +62,9 @@ const discoverArticles = [
     readTime: "5 min",
     title: "Andromeda: Our Galactic Neighbor",
     summary: "The largest spiral galaxy in the Local Group, visible as a faint smudge under dark skies.",
-    image: "../assets/images/andromeda.jpg",
-    alt: "Andromeda galaxy M31",
+    image: "https://images-assets.nasa.gov/image/PIA26276/PIA26276~large.jpg",
+    alt: "Infrared composite image of the Andromeda Galaxy from NASA's Spitzer Space Telescope",
+    sourceUrl: "https://images.nasa.gov/details/PIA26276",
     content: "Located about 2.5 million light-years away, Andromeda (M31) contains roughly one trillion stars. It is moving toward the Milky Way, and billions of years from now the two systems will merge into a larger elliptical galaxy."
   },
   {
@@ -69,8 +74,9 @@ const discoverArticles = [
     readTime: "6 min",
     title: "Beyond the Solar System",
     summary: "Transit photometry, super-Earths, and how astronomers probe distant atmospheres.",
-    image: "../assets/images/Beyondthesolarsystem.jpeg",
-    alt: "Exoplanetary systems overview",
+    image: "https://images-assets.nasa.gov/image/PIA21472/PIA21472~large.jpg",
+    alt: "NASA artist concept of the hot Jupiter exoplanet KELT-9b orbiting its star",
+    sourceUrl: "https://images.nasa.gov/details/PIA21472",
     content: "More than 5,500 exoplanets have been confirmed to date. Transit photometry measures tiny, periodic dips in starlight as a planet crosses its host star, while transmission spectroscopy helps identify atmospheric gases."
   },
   {
@@ -80,8 +86,9 @@ const discoverArticles = [
     readTime: "4 min",
     title: "Field Guide: Moon, Auroras & Dark Skies",
     summary: "Dark adaptation, magnification choices, and reading solar-terrestrial sky phenomena.",
-    image: "../assets/images/moon-craters.jpg",
-    alt: "Lunar craters through a telescope",
+    image: "https://images-assets.nasa.gov/image/art002e010032/art002e010032~large.jpg",
+    alt: "Artemis II view of the lunar terminator, with sunlight casting deep shadows across craters",
+    sourceUrl: "https://images.nasa.gov/details/art002e010032",
     content: "For sharper sessions, avoid full Moon nights when hunting faint deep-sky objects, start with low magnification to locate targets, and observe craters along the lunar terminator where shadows maximize relief."
   }
 ];
@@ -92,8 +99,8 @@ const discoverArticles = [
 ========================================= */
 
 const cosmicFacts = [
-  { number: "100B+", label: "Stars in the Milky Way" },
-  { number: "5,500+", label: "Confirmed exoplanets" },
+  { number: "100B+", label: "Stars in our galaxy" },
+  { number: "5,500+", label: "Worlds beyond our Sun" },
   { number: "2.5M ly", label: "Distance to Andromeda" },
   { number: "13.8B", label: "Estimated age of the universe" }
 ];
@@ -197,24 +204,6 @@ const quizQuestions = [
 ];
 
 
-/* =========================================
-07. FREQUENTLY ASKED QUESTIONS
-========================================= */
-
-const faqItems = [
-  {
-    q: "Why do nebula images have such vivid colours?",
-    a: "Many astronomical images combine narrowband filters, such as hydrogen, sulfur and oxygen, or map infrared wavelengths into visible colours. These techniques reveal structures and details that the unaided eye cannot detect directly."
-  },
-  {
-    q: "What is the difference between a star, a planet, and a galaxy?",
-    a: "A star is a luminous sphere of plasma powered by nuclear fusion. A planet orbits a star and reflects its light. A galaxy is a vast gravitationally bound system containing stars, gas, dust and dark matter."
-  },
-  {
-    q: "How can someone start observing on a modest budget?",
-    a: "Begin with a sky-chart app, a pair of steady binoculars and a clear night away from direct streetlights. You do not need an expensive telescope to start exploring the night sky."
-  }
-];
 
 
 /* =========================================
@@ -314,12 +303,22 @@ function renderArticles() {
     .map((item) => `
       <article class="article-card">
         <div class="article-media">
-          <img
-            src="${item.image}"
-            alt="${item.alt}"
-            loading="lazy"
-            onerror="this.src='../assets/images/milky-way.jpg'"
+          <a
+            class="article-image-source"
+            style="display:block;width:100%;height:100%;"
+            href="${item.sourceUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View the original NASA image for ${item.title}"
           >
+            <img
+              src="${item.image}"
+              alt="${item.alt}"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="this.onerror=null;this.src='../assets/images/discover-observatory-hero.webp'"
+            >
+          </a>
           <span class="article-badge">${item.category}</span>
         </div>
 
@@ -419,17 +418,6 @@ function renderSections() {
       .join("");
   }
 
-  const faq = document.getElementById("discover-faq");
-  if (faq) {
-    faq.innerHTML = faqItems
-      .map((item) => `
-        <details class="faq-item">
-          <summary>${item.q}</summary>
-          <p>${item.a}</p>
-        </details>
-      `)
-      .join("");
-  }
 }
 
 
@@ -546,6 +534,14 @@ function bindDiscover() {
 
   const modal = document.getElementById("discover-modal");
   const closeBtn = document.getElementById("modal-close");
+  const modalPanel = modal?.querySelector('[role="dialog"]');
+  let lastTrigger = null;
+
+  function closeArticleModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    lastTrigger?.focus();
+  }
 
   filters?.addEventListener("click", (event) => {
     const chip = event.target.closest(".filter-chip");
@@ -558,6 +554,9 @@ function bindDiscover() {
       });
 
     chip.classList.add("is-active");
+    filters.querySelectorAll(".filter-chip").forEach((element) => {
+      element.setAttribute("aria-pressed", String(element === chip));
+    });
     renderArticles();
   });
 
@@ -572,13 +571,14 @@ function bindDiscover() {
     const item = discoverArticles.find(
       (article) => article.id === button.dataset.id
     );
+    lastTrigger = button;
     if (!item) return;
 
     const img = document.getElementById("modal-img");
     img.src = item.image;
     img.alt = item.alt;
     img.onerror = () => {
-      img.src = "../assets/images/milky-way.jpg";
+      img.src = "../assets/images/discover-observatory-hero.webp";
     };
 
     document.getElementById("modal-category").textContent =
@@ -587,19 +587,17 @@ function bindDiscover() {
     document.getElementById("modal-text").textContent = item.content;
 
     modal.hidden = false;
+    modalPanel?.focus();
   });
 
-  closeBtn?.addEventListener("click", () => {
-    if (modal) modal.hidden = true;
-  });
-
-  modal?.addEventListener("click", (event) => {
-    if (event.target === modal) modal.hidden = true;
+  closeBtn?.addEventListener("click", closeArticleModal);
+  modal?.querySelectorAll("[data-modal-close]").forEach((element) => {
+    element.addEventListener("click", closeArticleModal);
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && modal && !modal.hidden) {
-      modal.hidden = true;
+      closeArticleModal();
     }
   });
 }
@@ -615,35 +613,3 @@ document.addEventListener("DOMContentLoaded", () => {
   renderQuiz();
   bindDiscover();
 });
-
-/* Shto në fund të js/discover.js (vetëm për 05 & 06) */
-(() => {
-  const sections = document.querySelectorAll('.sky-tonight-section, #glossary-section');
-  sections.forEach((sec) => {
-    if (sec.querySelector('.cosmic-stars-canvas')) return;
-    const canvas = document.createElement('canvas');
-    canvas.className = 'cosmic-stars-canvas';
-    canvas.setAttribute('aria-hidden', 'true');
-    sec.prepend(canvas);
-
-    const ctx = canvas.getContext('2d');
-    const draw = () => {
-      const w = (canvas.width = sec.clientWidth);
-      const h = (canvas.height = sec.clientHeight);
-      ctx.clearRect(0, 0, w, h);
-      const count = Math.min(140, Math.floor((w * h) / 7000));
-      for (let i = 0; i < count; i++) {
-        const x = Math.random() * w;
-        const y = Math.random() * h;
-        const r = Math.random() * 1.25 + 0.25;
-        const a = Math.random() * 0.45 + 0.12;
-        ctx.fillStyle = i % 5 === 0 ? `rgba(169,197,255,${a})` : `rgba(241,245,255,${a})`;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    };
-    draw();
-    window.addEventListener('resize', draw, { passive: true });
-  });
-})();  
