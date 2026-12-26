@@ -1,0 +1,1142 @@
+/* =========================================================
+   OBSERVATORY — DISCOVER PAGE
+   Design direction: Dark Editorial / Scientific Institution
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+.discover-page {
+  --cosmic-bg: #070d1b;
+  --cosmic-surface: #0d1729;
+  --cosmic-card: #111e33;
+  --cosmic-border: rgba(160, 185, 220, 0.16);
+  --cosmic-blue: #a9c5ff;
+  --cosmic-cyan: #8cccf2;
+  --cosmic-text: #f1f5ff;
+  --cosmic-muted: #9eb0c9;
+
+  position: relative;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(140, 204, 242, 0.1), transparent 40%),
+    radial-gradient(circle at 84% 55%, rgba(115, 160, 255, 0.1), transparent 45%),
+    linear-gradient(180deg, #070d1b 0%, #091224 55%, #070d1b 100%);
+  color: var(--cosmic-text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: clip;
+  padding-bottom: 4rem;
+}
+
+.discover-page h1,
+.discover-page h2,
+.discover-page h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--cosmic-text);
+}
+
+.discover-page p {
+  line-height: 1.65;
+}
+
+.discover-page .page-container {
+  position: relative;
+  z-index: 1;
+  width: min(1065px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.discover-page .eyebrow {
+  color: var(--cosmic-blue);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.card-copy,
+.results-count,
+.quiz-score,
+.modal-title,
+.modal-text {
+  margin: 0;
+}
+
+.card-copy {
+  opacity: 0.88;
+  margin-bottom: 1rem;
+}
+
+.results-count {
+  opacity: 0.82;
+  font-size: 0.9rem;
+}
+
+.quiz-score {
+  padding: 0.55rem 0.95rem;
+  color: var(--cosmic-blue);
+  background: rgba(169, 197, 255, 0.08);
+  border: 1px solid rgba(169, 197, 255, 0.22);
+  border-radius: 30px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* =========================================================
+   01 — HERO
+========================================================= */
+
+.discover-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 515px;
+  display: flex;
+  align-items: center;
+  padding: 4.5rem 0 4.25rem;
+  background:
+    linear-gradient(90deg, rgba(5, 11, 24, 0.72) 0%, rgba(6, 13, 28, 0.28) 54%, rgba(6, 14, 30, 0.04) 100%),
+    linear-gradient(180deg, rgba(5, 10, 22, 0.16) 0%, transparent 55%, var(--cosmic-bg) 100%),
+    url("../assets/images/deep space nebula 4k landscape.jpg") 62% center / cover no-repeat;
+}
+
+.discover-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 72% 45%, rgba(140, 204, 242, 0.22), transparent 52%);
+  pointer-events: none;
+}
+
+.discover-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  align-items: center;
+  gap: 3.25rem;
+}
+
+.discover-hero .eyebrow {
+  margin-bottom: 1rem;
+}
+
+.discover-hero .simple-page-title {
+  max-width: 560px;
+  font-size: clamp(2.85rem, 5vw, 4.45rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  margin: 0 0 1.2rem;
+  text-shadow: 0 8px 28px rgba(2, 7, 18, 0.72);
+}
+
+.discover-hero .simple-page-description {
+  max-width: 470px;
+  color: #dbe7fa;
+  font-size: 0.94rem;
+  line-height: 1.72;
+  margin: 0;
+  text-shadow: 0 4px 18px rgba(2, 7, 18, 0.75);
+}
+
+.discover-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.65rem;
+}
+
+.discover-btn-primary,
+.discover-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.62rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.discover-btn-primary {
+  background: #b8ceff;
+  color: #071224;
+  border: 1px solid #b8ceff;
+}
+
+.discover-btn-primary:hover {
+  background: #d5e3ff;
+  border-color: #d5e3ff;
+  transform: translateY(-2px);
+}
+
+.discover-btn-ghost {
+  color: #dce6f7;
+  background: rgba(9, 19, 36, 0.72);
+  border: 1px solid rgba(165, 192, 235, 0.22);
+  backdrop-filter: blur(8px);
+}
+
+.discover-btn-ghost:hover {
+  background: rgba(24, 42, 71, 0.85);
+  border-color: rgba(169, 197, 255, 0.45);
+  transform: translateY(-2px);
+}
+
+.discover-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.stat-card {
+  min-height: 106px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.15rem 1.2rem;
+  background: rgba(7, 16, 32, 0.52);
+  border: 1px solid rgba(185, 210, 245, 0.28);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(169, 197, 255, 0.45);
+}
+
+.stat-card strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #f4f7ff;
+}
+
+.stat-card span {
+  color: #9eb0c9;
+  font-size: 0.74rem;
+  margin-top: 0.35rem;
+}
+
+/* =========================================================
+   GENERAL SECTIONS
+========================================================= */
+
+.discover-section {
+  position: relative;
+  padding: 4.5rem 0;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.discover-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(241, 245, 255, 0.22) 1px, transparent 1px),
+    radial-gradient(rgba(169, 197, 255, 0.14) 1px, transparent 1px);
+  background-size: 105px 105px, 165px 165px;
+  background-position: 0 0, 42px 56px;
+  opacity: 0.65;
+  z-index: 0;
+}
+
+.cosmic-stars-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+.section-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.9rem;
+}
+
+.section-header .eyebrow {
+  margin-bottom: 0.6rem;
+}
+
+.section-header h2 {
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.discover-page .pillar-num {
+  color: #7da7e8;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.discover-grid-3 {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* =========================================================
+   02 — FOUNDATIONS
+========================================================= */
+
+.foundations-section {
+  padding-top: 3.75rem;
+  background: radial-gradient(ellipse at 12% 45%, rgba(83, 111, 180, 0.08), transparent 48%);
+}
+
+.foundations-orb {
+  width: 185px;
+  height: 102px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(169, 197, 255, 0.25);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.pillar-card {
+  position: relative;
+  min-height: 175px;
+  padding: 1.25rem 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(155deg, #101d34, #0a1324);
+  border: 1px solid rgba(155, 182, 224, 0.15);
+  border-radius: 12px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(169, 197, 255, 0.42);
+}
+
+.pillar-card h3 {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin: 0.65rem 0 0.55rem;
+}
+
+.pillar-card p {
+  color: #8f9fb8;
+  font-size: 0.82rem;
+  line-height: 1.62;
+  margin: 0 0 1rem;
+}
+
+.pillar-img {
+  display: block;
+  width: 100%;
+  height: 132px;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+  border-radius: 10px;
+  margin-top: auto;
+  border: 1px solid rgba(169, 197, 255, 0.18);
+}
+
+/* =========================================================
+   03 — ASTRONOMY ARTICLES
+========================================================= */
+
+#articles-section {
+  background-color: rgba(8, 15, 30, 0.65);
+}
+
+#articles-section .discover-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.article-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(155deg, #14223a, #0c1629);
+  border: 1px solid var(--cosmic-border);
+  border-radius: 13px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.article-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(169, 197, 255, 0.45);
+}
+
+.article-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.article-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.article-card:hover .article-media img {
+  transform: scale(1.04);
+}
+
+.article-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 8px;
+  color: #eaf2ff;
+  background: rgba(5, 13, 28, 0.82);
+  border: 1px solid rgba(190, 215, 255, 0.2);
+  border-radius: 30px;
+  font-size: 0.61rem;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(8px);
+}
+
+.article-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.article-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: #94a8c4;
+  font-size: 0.66rem;
+}
+
+.article-body h3 {
+  font-size: 1.02rem;
+  line-height: 1.35;
+  margin: 0.65rem 0 0.5rem;
+}
+
+.article-body p {
+  color: var(--cosmic-muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  margin: 0 0 0.8rem;
+}
+
+.article-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0;
+  color: var(--cosmic-blue);
+  background: none;
+  border: none;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.article-btn:hover {
+  color: #e0eaff;
+}
+
+.discover-toolbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 1.4rem;
+}
+
+.discover-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-chip {
+  padding: 0.48rem 0.8rem;
+  color: #b8c6db;
+  background: #101b2e;
+  border: 1px solid var(--cosmic-border);
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.filter-chip:hover,
+.filter-chip.is-active {
+  color: #081326;
+  background: var(--cosmic-blue);
+  border-color: var(--cosmic-blue);
+}
+
+.discover-search {
+  width: min(240px, 100%);
+  padding: 0.65rem 0.85rem;
+  color: var(--cosmic-text);
+  background: #101b2e;
+  border: 1px solid var(--cosmic-border);
+  border-radius: 30px;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.76rem;
+}
+
+.discover-search:focus {
+  border-color: var(--cosmic-blue);
+}
+
+/* =========================================================
+   04 — COSMIC JOURNEY
+========================================================= */
+
+#scale-section .page-container {
+  width: min(1440px, calc(100% - 40px));
+}
+
+#scale-section .scale-intro {
+  max-width: 760px;
+  margin-top: 0.75rem;
+  color: var(--cosmic-muted);
+  font-size: 0.98rem;
+}
+
+#scale-section .cosmic-journey {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 2.25rem;
+}
+
+#scale-section .cosmic-journey::before {
+  content: "";
+  position: absolute;
+  top: 125px;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: var(--cosmic-border);
+}
+
+#scale-section .journey-item {
+  position: relative;
+  min-width: 0;
+  z-index: 1;
+}
+
+#scale-section .journey-visual {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--cosmic-card);
+  border: 1px solid var(--cosmic-border);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+#scale-section .journey-item:hover .journey-visual {
+  transform: translateY(-4px);
+  border-color: var(--cosmic-blue);
+}
+
+#scale-section .journey-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+#scale-section .journey-item:hover .journey-visual img {
+  transform: scale(1.05);
+}
+
+#scale-section .journey-number {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+  padding: 6px 11px;
+  border-radius: 5px;
+  color: #ffffff;
+  background: rgba(5, 12, 25, 0.78);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+#scale-section .journey-content {
+  padding: 18px 4px;
+}
+
+#scale-section .journey-distance {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--cosmic-cyan);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+#scale-section .journey-content h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+#scale-section .journey-content p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--cosmic-muted);
+}
+
+/* =========================================================
+   05 & 06 — SKY TONIGHT + GLOSSARY + RAINY STARS
+========================================================= */
+
+.sky-tonight-section,
+#glossary-section {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle at 22% 45%, rgba(140, 204, 242, 0.16), transparent 44%),
+    radial-gradient(circle at 82% 65%, rgba(115, 160, 255, 0.16), transparent 48%),
+    linear-gradient(180deg, rgba(7, 13, 27, 0.88) 0%, rgba(10, 19, 38, 0.96) 100%);
+}
+
+.sky-tonight-section::before,
+#glossary-section::before {
+  content: "";
+  position: absolute;
+  inset: -140px 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1.4px 8px at 12% 10%, rgba(226, 238, 255, 0.55), transparent),
+    radial-gradient(1.2px 10px at 34% 38%, rgba(169, 197, 255, 0.48), transparent),
+    radial-gradient(1.5px 9px at 58% 18%, rgba(140, 204, 242, 0.52), transparent),
+    radial-gradient(1.2px 11px at 79% 52%, rgba(241, 245, 255, 0.5), transparent),
+    radial-gradient(1.3px 7px at 91% 28%, rgba(169, 197, 255, 0.42), transparent);
+  background-size: 240px 260px;
+  animation: rainy-stars-fall 7.5s linear infinite;
+}
+
+@keyframes rainy-stars-fall {
+  0% {
+    transform: translate3d(22px, -120px, 0) skewX(-12deg);
+  }
+  100% {
+    transform: translate3d(-22px, 140px, 0) skewX(-12deg);
+  }
+}
+
+.sky-tonight-section::after {
+  content: "42.5°N · RASHINCË";
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: rgba(169, 197, 255, 0.24);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sky-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) 360px;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+#sky-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-card {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 1.35rem 1.25rem;
+  background: rgba(15, 28, 48, 0.88);
+  border: 1px solid var(--cosmic-border);
+  border-radius: 16px;
+}
+
+.guide-card h3 {
+  font-size: 1.05rem;
+  margin: 0.65rem 0 0.45rem;
+}
+
+.guide-card p {
+  color: var(--cosmic-muted);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.glossary-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 440px;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+#discover-glossary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.glossary-card {
+  min-width: 0;
+  min-height: 150px;
+  box-sizing: border-box;
+  padding: 1.3rem 1.35rem;
+  background: linear-gradient(155deg, #14223a, #0c1629);
+  border: 1px solid var(--cosmic-border);
+  border-top: 2px solid rgba(169, 197, 255, 0.65);
+  border-radius: 14px;
+}
+
+.glossary-card h3 {
+  font-size: 1.05rem;
+  margin: 0.55rem 0 0.45rem;
+}
+
+.glossary-card p {
+  color: var(--cosmic-muted);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.sky-image {
+  position: relative;
+  width: 360px;
+  aspect-ratio: 1 / 1;
+  justify-self: end;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid rgba(140, 204, 242, 0.25);
+  box-shadow: 0 0 0 1px rgba(140, 204, 242, 0.55), 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.glossary-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  justify-self: end;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(169, 197, 255, 0.35);
+  box-shadow: 0 0 0 10px rgba(115, 160, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.sky-image img,
+.glossary-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 2;
+  white-space: nowrap;
+  max-width: calc(100% - 36px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(5, 13, 28, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  padding: 0.45rem 0.8rem;
+  backdrop-filter: blur(8px);
+}
+
+/* =========================================================
+   07 — QUIZ & 08 — FAQ
+========================================================= */
+
+#quiz-section {
+  position: relative;
+  background:
+    radial-gradient(ellipse 68% 50% at 15% 22%, rgba(88, 136, 255, 0.28), transparent 62%),
+    radial-gradient(ellipse 62% 52% at 88% 35%, rgba(140, 204, 242, 0.24), transparent 64%),
+    radial-gradient(ellipse 75% 58% at 52% 88%, rgba(124, 98, 255, 0.22), transparent 68%),
+    linear-gradient(180deg, #071024 0%, #0b1833 52%, #070f21 100%);
+}
+
+#quiz-section + .discover-section,
+#faq-section,
+.faq-section {
+  position: relative;
+  background:
+    radial-gradient(ellipse 68% 52% at 88% 20%, rgba(214, 154, 108, 0.2), transparent 62%),
+    radial-gradient(ellipse 60% 48% at 14% 72%, rgba(162, 118, 232, 0.22), transparent 64%),
+    radial-gradient(circle at 50% 45%, rgba(62, 48, 96, 0.22), transparent 72%),
+    linear-gradient(180deg, #0b0d1f 0%, #131129 52%, #070d1b 100%);
+}
+
+.quiz-card {
+  min-height: 230px;
+  padding: 1.3rem;
+  background: linear-gradient(145deg, #14223a, #0c1629);
+  border: 1px solid var(--cosmic-border);
+  border-radius: 14px;
+}
+
+.quiz-card h3 {
+  font-size: 0.98rem;
+  line-height: 1.45;
+  margin: 0.8rem 0;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.quiz-btn {
+  padding: 0.65rem 0.8rem;
+  color: #dce7f8;
+  text-align: left;
+  background: #172640;
+  border: 1px solid rgba(160, 185, 220, 0.15);
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.quiz-btn.is-correct {
+  color: #b8f2d0;
+  background: rgba(34, 130, 88, 0.18);
+  border-color: rgba(80, 190, 130, 0.5);
+}
+
+.quiz-btn.is-wrong {
+  color: #ffc2c2;
+  background: rgba(180, 55, 55, 0.15);
+  border-color: rgba(220, 90, 90, 0.4);
+}
+
+.quiz-feedback {
+  min-height: 1.3rem;
+  color: var(--cosmic-cyan);
+  font-size: 0.75rem;
+  margin-top: 0.7rem;
+}
+
+.faq-list {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.faq-item {
+  padding: 1.1rem 1.3rem;
+  background: linear-gradient(145deg, #14223a, #0c1629);
+  border: 1px solid var(--cosmic-border);
+  border-radius: 12px;
+}
+
+.faq-item[open] {
+  border-color: rgba(169, 197, 255, 0.45);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--cosmic-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  color: var(--cosmic-blue);
+  font-size: 1.3rem;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  color: var(--cosmic-muted);
+  font-size: 0.82rem;
+  margin: 0.9rem 0 0;
+}
+
+/* =========================================================
+   MODAL & BACK TO TOP
+========================================================= */
+
+.discover-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 999;
+  background: rgba(2, 6, 18, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+.discover-modal[hidden] {
+  display: none;
+}
+
+.discover-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 1.85rem;
+  background: #101c32;
+  border: 1px solid rgba(169, 197, 255, 0.3);
+  border-radius: 18px;
+}
+
+.discover-modal-img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  margin: 0.45rem 0 0.9rem;
+}
+
+.modal-text {
+  line-height: 1.7;
+  opacity: 0.92;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  font-size: 1.15rem;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.35rem;
+  bottom: 1.35rem;
+  z-index: 900;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  color: #dce6f7;
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: rgba(9, 18, 34, 0.92);
+  border: 1px solid rgba(169, 197, 255, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1024px) {
+  .discover-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .discover-hero-stats {
+    max-width: 550px;
+  }
+
+  #scale-section .cosmic-journey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #scale-section .cosmic-journey::before {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .sky-layout,
+  .glossary-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .sky-image,
+  .glossary-image {
+    order: -1;
+    width: min(290px, 80vw);
+    justify-self: center;
+  }
+
+  #sky-highlights,
+  #discover-glossary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .discover-page .page-container {
+    width: calc(100% - 32px);
+  }
+
+  .discover-hero {
+    min-height: auto;
+    padding: 4.5rem 0 3.5rem;
+  }
+
+  .discover-grid-3,
+  #articles-section .discover-grid-3,
+  #sky-highlights,
+  #discover-glossary {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .foundations-orb {
+    display: none;
+  }
+
+  #scale-section .cosmic-journey {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #scale-section .journey-item {
+    display: grid;
+    grid-template-columns: 125px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+  }
+
+  #scale-section .journey-visual {
+    height: 125px;
+  }
+
+  #scale-section .journey-content {
+    padding: 0;
+  }
+
+  .glossary-card {
+    min-height: 0;
+  }
+
+  .discover-search {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discover-page *,
+  .discover-page *::before,
+  .discover-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 06 — GLOSSARY: teksti siç është, foto e zgjeruar horizontalisht */
+#glossary-section .page-container {
+  width: min(1320px, calc(100% - 48px));
+}
+
+#glossary-section .glossary-layout {
+  grid-template-columns: minmax(0, 0.92fr) minmax(560px, 1.28fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+#glossary-section #discover-glossary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#glossary-section .glossary-image {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  justify-self: stretch;
+}
