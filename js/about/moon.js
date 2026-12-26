@@ -20,7 +20,6 @@
     const quadrant = Math.round(fraction * 4);
     const nearQuarter = Math.abs(fraction * 4 - quadrant) <= 0.022;
     const phase = names[nearQuarter ? (quadrant * 2) % 8 : Math.floor(fraction * 4) * 2 + 1];
-    if (nearQuarter && quadrant === 2) document.dispatchEvent(new CustomEvent("aok:stamp", { detail: "moon" }));
     const lit = Math.round(light * 100) + "% lit";
     // Hija kufizohet nga skaji i diskut dhe nje gjysme elipse.
     const direction = fraction <= 0.5 ? 1 : -1;
