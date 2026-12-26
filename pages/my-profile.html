@@ -63,135 +63,75 @@
 
   <main id="main-content" class="member-profile-main">
     <div class="profile-shell page-container">
-      <div class="profile-topline">
-        <p class="profile-breadcrumb"><span>MEMBER SPACE</span><i></i> ACCOUNT / 01</p>
-        <p class="profile-topline-note">A PERSONAL VIEW OF YOUR OBSERVATORY</p>
-      </div>
-
-      <section class="profile-editorial" aria-labelledby="profile-title">
-        <div class="profile-editorial-copy">
-          <p class="profile-kicker"><span class="profile-kicker-star">✳</span> YOUR ACCOUNT, IN ORBIT</p>
-          <h1 id="profile-title">A place<br>among the <em>stars.</em></h1>
-          <p class="profile-editorial-lead">Your visits, your details, your next discovery — all gathered in one place.</p>
-          <div class="profile-editorial-links">
-            <a href="my-bookings.html">Explore my bookings <span aria-hidden="true">↗</span></a>
-            <span class="profile-link-divider"></span>
-            <a href="events.html">Find your next event <span aria-hidden="true">↗</span></a>
-          </div>
+      <section class="profile-hero" aria-labelledby="profile-title">
+        <div class="profile-hero-copy">
+          <p class="profile-kicker"><span aria-hidden="true">✧</span> YOUR OBSERVATORY SPACE</p>
+          <h1 id="profile-title">Hello, <em id="profile-display-name">stargazer.</em></h1>
+          <p class="profile-hero-subtitle">A little space among the stars, just for you.</p>
+          <p class="profile-member-since" id="profile-member-since">Member since —</p>
         </div>
-
-        <aside class="profile-id-card" aria-label="Member identity">
-          <div class="profile-id-image" aria-hidden="true"></div>
-          <div class="profile-id-overlay"></div>
-          <div class="profile-id-top">
-            <span>OBSERVATORY / MEMBER</span>
-            <span class="profile-live-dot"></span>
-          </div>
-          <div class="profile-id-orbit" aria-hidden="true">
-            <span class="profile-id-orbit-ring ring-a"></span>
-            <span class="profile-id-orbit-ring ring-b"></span>
-            <span class="profile-id-avatar" id="profile-initials">A</span>
-          </div>
-          <div class="profile-id-bottom">
-            <span class="profile-id-label">YOUR MEMBERSHIP</span>
-            <h2 id="profile-display-name">Your account</h2>
-            <p id="profile-member-since">Member since —</p>
-            <div class="profile-id-number"><span>MEMBER ID</span><strong id="profile-member-id">—</strong></div>
-          </div>
-        </aside>
+        <div class="profile-portrait" aria-label="Your member avatar">
+          <span class="profile-orbit profile-orbit-one" aria-hidden="true"></span>
+          <span class="profile-orbit profile-orbit-two" aria-hidden="true"></span>
+          <span class="profile-id-avatar" id="profile-initials">A</span>
+          <span class="profile-portrait-star" aria-hidden="true">✦</span>
+        </div>
+        <a class="profile-hero-link" href="#personal-information">Manage account <span aria-hidden="true">↘</span></a>
       </section>
 
-      <div class="profile-content-rule">
-        <span>01 — ACCOUNT DETAILS</span>
-        <span class="profile-rule-line"></span>
-        <span>PERSONAL / PRIVATE</span>
+      <section class="profile-shortcuts" aria-label="Account shortcuts">
+        <a class="profile-shortcut" href="my-bookings.html"><span class="shortcut-icon" aria-hidden="true">⌑</span><span><strong>My bookings</strong><small>See your upcoming visits</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span></a>
+        <a class="profile-shortcut" href="contact.html#rating-form"><span class="shortcut-icon" aria-hidden="true">✧</span><span><strong>My reviews</strong><small>Share your Observatory experience</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span></a>
+      </section>
+
+      <div class="profile-settings-heading">
+        <div><p class="profile-kicker">YOUR DETAILS &amp; PREFERENCES</p><h2>Account <em>settings.</em></h2></div>
+        <span class="profile-member-number">MEMBER NO. <strong id="profile-member-id">—</strong></span>
       </div>
 
-      <div class="profile-workspace">
-        <aside class="profile-rail">
-          <p class="profile-rail-label">YOUR SPACE</p>
-          <a class="profile-rail-link is-current" href="#personal-information"><span>01</span> Personal information</a>
-          <a class="profile-rail-link" href="#account-security"><span>02</span> Account security</a>
-          <a class="profile-rail-link" href="my-bookings.html"><span>03</span> My reservations <b aria-hidden="true">↗</b></a>
-          <div class="profile-rail-note">
-            <span class="profile-rail-star">✳</span>
-            <p>Your next chapter is written under the same sky.</p>
-          </div>
-        </aside>
+      <div class="profile-settings-layout">
+        <nav class="profile-settings-nav" aria-label="Profile settings">
+          <a class="is-current" href="#personal-information"><span aria-hidden="true">◉</span> Personal details</a>
+          <a href="#account-security"><span aria-hidden="true">✧</span> Password &amp; security</a>
+          <a href="my-bookings.html"><span aria-hidden="true">⌑</span> Reservations <span class="nav-external" aria-hidden="true">↗</span></a>
+        </nav>
 
-        <div class="profile-main-column">
+        <div class="profile-settings-content">
           <section class="profile-section profile-personal" id="personal-information" aria-labelledby="personal-title">
             <div class="profile-section-heading">
-              <div>
-                <p class="profile-section-index">01 / IDENTITY</p>
-                <h2 id="personal-title">Personal <em>information.</em></h2>
-                <p>Keep the details connected to your Observatory visits up to date.</p>
-              </div>
+              <div><p class="profile-section-index">01 / PERSONAL DETAILS</p><h3 id="personal-title">The details <em>that are you.</em></h3><p>Keep your account information up to date.</p></div>
               <span class="profile-section-mark" aria-hidden="true">✧</span>
             </div>
-
             <form id="profile-form" class="profile-form" novalidate>
               <div class="profile-fields-row">
-                <label>First name
-                  <input type="text" name="firstName" autocomplete="given-name" maxlength="40" required>
-                </label>
-                <label>Last name
-                  <input type="text" name="lastName" autocomplete="family-name" maxlength="40" required>
-                </label>
+                <label>First name<input type="text" name="firstName" autocomplete="given-name" maxlength="40" required></label>
+                <label>Last name<input type="text" name="lastName" autocomplete="family-name" maxlength="40" required></label>
               </div>
-              <label>Email address
-                <input type="email" name="email" autocomplete="email" maxlength="120" required>
-              </label>
-              <div class="profile-form-bottom">
-                <p class="form-message" aria-live="polite"></p>
-                <button class="button button-primary" type="submit">Save changes <span class="button-arrow" aria-hidden="true">↗</span></button>
-              </div>
+              <label>Email address<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+              <div class="profile-form-bottom"><p class="form-message" aria-live="polite"></p><button class="button button-primary" type="submit">Save details <span class="button-arrow" aria-hidden="true">↗</span></button></div>
             </form>
-
             <div class="profile-account-meta">
               <div><span>ACCOUNT STATUS</span><strong class="profile-active-status"><i></i> Active member</strong></div>
               <div><span>MEMBER NUMBER</span><strong id="profile-member-id-secondary">—</strong></div>
-              <div><span>MEMBERSHIP SINCE</span><strong id="profile-member-since-secondary">—</strong></div>
+              <div><span>MEMBER SINCE</span><strong id="profile-member-since-secondary">—</strong></div>
             </div>
           </section>
 
           <section class="profile-section profile-security" id="account-security" aria-labelledby="security-title">
-            <div class="profile-security-intro">
-              <p class="profile-section-index">02 / SECURITY</p>
-              <h2 id="security-title">Keep your<br><em>orbit secure.</em></h2>
-              <p>Update your password to keep your account details private.</p>
-              <span class="profile-security-symbol" aria-hidden="true">⌑</span>
+            <div class="profile-section-heading">
+              <div><p class="profile-section-index">02 / ACCOUNT SECURITY</p><h3 id="security-title">Keep your account <em>safe.</em></h3><p>Choose a password that keeps your personal details private.</p></div>
+              <span class="profile-section-mark" aria-hidden="true">⌑</span>
             </div>
-
             <form id="password-form" class="profile-form profile-password-form" novalidate>
-              <label>Current password
-                <input type="password" name="currentPassword" autocomplete="current-password" required>
-              </label>
-              <label>New password
-                <input type="password" name="newPassword" autocomplete="new-password" minlength="8" required>
-                <small>Use at least 8 characters and include a number.</small>
-              </label>
-              <label>Confirm new password
-                <input type="password" name="confirmPassword" autocomplete="new-password" minlength="8" required>
-              </label>
-              <div class="profile-form-bottom">
-                <p class="form-message" aria-live="polite"></p>
-                <button class="button button-outline" type="submit">Update password <span class="button-arrow" aria-hidden="true">↗</span></button>
+              <label>Current password<input type="password" name="currentPassword" autocomplete="current-password" required></label>
+              <div class="profile-fields-row">
+                <label>New password<input type="password" name="newPassword" autocomplete="new-password" minlength="8" required><small>At least 8 characters and one number.</small></label>
+                <label>Confirm new password<input type="password" name="confirmPassword" autocomplete="new-password" minlength="8" required></label>
               </div>
+              <div class="profile-form-bottom"><p class="form-message" aria-live="polite"></p><button class="button button-outline" type="submit">Update password <span class="button-arrow" aria-hidden="true">↗</span></button></div>
             </form>
           </section>
-
-          <section class="profile-next-visit">
-            <div>
-              <p class="profile-section-index">YOUR NEXT DISCOVERY</p>
-              <h2>The universe<br>is still <em>waiting.</em></h2>
-            </div>
-            <div class="profile-next-actions">
-              <a class="button button-primary" href="events.html">Explore upcoming events <span class="button-arrow" aria-hidden="true">↗</span></a>
-              <button class="profile-logout" type="button" data-profile-logout>Log out of your account</button>
-            </div>
-            <span class="profile-next-orbit" aria-hidden="true"></span>
-          </section>
+          <div class="profile-signout"><span>That’s everything for now. Clear skies.</span><button class="profile-logout" type="button" data-profile-logout>Log out of your account <span aria-hidden="true">↗</span></button></div>
         </div>
       </div>
     </div>
