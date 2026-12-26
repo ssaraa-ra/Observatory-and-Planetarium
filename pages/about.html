@@ -21,17 +21,12 @@
   <script src="../js/main.js" defer></script>
     <link rel="stylesheet" href="../css/aok-stars.css" />
     <link rel="stylesheet" href="../css/aok-outreach.css" />
-    <link rel="stylesheet" href="../css/aok-moon.css" />
-    <script src="../js/about/moon.js" defer></script>
-    <link rel="stylesheet" href="../css/aok-gallery.css" />
-    <script src="../js/about/gallery.js" defer></script>
-    <link rel="stylesheet" href="../css/aok-passport.css" />
-    <script src="../js/about/passport.js" defer></script>
     <link rel="stylesheet" href="../css/aok-visit.css" />
     <script src="../js/about/vendor/jquery-3.6.1.min.js" defer></script>
     <script src="../js/about/visit.js" defer></script>
     <link rel="stylesheet" href="../css/aok-partners.css" />
     <script src="../js/about/partners.js" defer></script>
+    <link rel="stylesheet" href="../css/aok-explore.css" />
   </head>
   <body class="aok">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -235,150 +230,69 @@
           </a>
         </div>
       </section>
-      <section class="page-container passport" id="passport" aria-labelledby="pass-title">
-        <div class="pass-intro">
-          <div class="kicker">✦ &nbsp; Visitor activities</div>
-          <h2 id="pass-title" tabindex="-1">Astronomy <span>Passport.</span></h2>
-          <p>Pick a stamp to start an activity. Collect all four to download your night sky keepsake.</p>
-          <button id="pass-save" class="chapter-btn" hidden>Download passport ↓</button>
+      <section id="experiences" class="page-container">
+        <div class="kicker">✦ &nbsp; Interactive activities</div>
+        <h2 class="feature-title">Explore <span>&amp; experience.</span></h2>
+        <div class="ex-grid">
+          <a href="moon-phases.html"
+            ><small>01 &nbsp; / &nbsp; Simulator</small><i></i>
+            <h3>Moon Phases</h3>
+            <p>Move through a lunar month and watch the Moon change shape.</p>
+            <b
+              >Try the simulator
+              <em
+                ><svg aria-hidden="true" viewBox="0 0 20 20">
+                  <path
+                    d="M3 17L17 3M4 3H17V16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  /></svg></em></b
+          ></a>
+          <a href="star-lab.html"
+            ><small>02 &nbsp; / &nbsp; Activity</small>
+            <svg aria-hidden="true" viewBox="0 0 340 170" aria-hidden="true">
+              <path d="M38 45L97 118L165 65L221 128L292 29" stroke="#bbe1ff" stroke-width="1.6" fill="none" />
+              <circle cx="38" cy="45" r="5" fill="white" />
+              <circle cx="38" cy="45" r="12" fill="none" stroke="#bae0ff88" />
+              <circle cx="97" cy="118" r="5" fill="white" />
+              <circle cx="97" cy="118" r="12" fill="none" stroke="#bae0ff88" />
+              <circle cx="165" cy="65" r="5" fill="white" />
+              <circle cx="165" cy="65" r="12" fill="none" stroke="#bae0ff88" />
+              <circle cx="221" cy="128" r="5" fill="white" />
+              <circle cx="221" cy="128" r="12" fill="none" stroke="#bae0ff88" />
+              <circle cx="292" cy="29" r="5" fill="white" />
+              <circle cx="292" cy="29" r="12" fill="none" stroke="#bae0ff88" />
+            </svg>
+            <h3>Star Lab</h3>
+            <p>Connect bright stars to trace three patterns, then take the sky quiz.</p>
+            <b
+              >Connect the stars
+              <em
+                ><svg aria-hidden="true" viewBox="0 0 20 20">
+                  <path
+                    d="M3 17L17 3M4 3H17V16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  /></svg></em></b
+          ></a>
+          <a href="night-gallery.html"
+            ><small>03 &nbsp; / &nbsp; Gallery</small>
+            <h3>From Dusk to Dawn</h3>
+            <p>Follow the changing sky from the last light of day to the first light of morning.</p>
+            <b
+              >Open gallery
+              <em
+                ><svg aria-hidden="true" viewBox="0 0 20 20">
+                  <path
+                    d="M3 17L17 3M4 3H17V16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  /></svg></em></b
+          ></a>
         </div>
-        <div>
-          <div class="pass-grid"></div>
-          <div class="pass-line">
-            <span id="pass-count" aria-live="polite"></span
-            ><progress id="pass-track" max="4" value="0" aria-label="Stamps collected"></progress>
-          </div>
-          <div class="pass-line">
-            <small id="pass-info"></small><button type="button" id="pass-reset" hidden>Reset</button>
-          </div>
-        </div>
-        <dialog id="pass-dialog" aria-labelledby="reset-question">
-          <form method="dialog">
-            <h3 id="reset-question">Clear your stamps?</h3>
-            <p>This removes your Astronomy Passport progress from this browser.</p>
-            <button class="chapter-btn" value="keep" autofocus>Keep stamps</button>
-            <button class="chapter-btn" value="clear">Clear stamps</button>
-          </form>
-        </dialog>
-      </section>
-      <section class="moon-lab" id="moon" aria-labelledby="moon-title">
-        <div class="page-container duo">
-          <div class="night-copy">
-            <div class="kicker">✦ &nbsp; Sky workshop &nbsp; / &nbsp; 01</div>
-            <h2 class="feature-title" id="moon-title">A month of <span>moonlight.</span></h2>
-            <p>
-              Half of the Moon is always sunlit outside an eclipse. As it orbits Earth, the part of that
-              bright half we can see changes. Slide through a lunar month to see how.
-            </p>
-            <div class="lunar-output">
-              <strong id="phase-name">Waxing gibbous</strong><span id="lit">85% lit</span>
-            </div>
-            <input
-              type="range"
-              id="phase"
-              aria-label="Days since new moon"
-              min="0"
-              max="1000"
-              value="375"
-            />
-            <div class="ends"><span>New moon</span><span>Full moon</span><span>New moon</span></div>
-            <div class="phase-actions">
-              <button class="chapter-btn" id="play-cycle" type="button">Play cycle</button
-              ><button class="more" id="full" type="button">Full moon</button>
-            </div>
-            <small
-              >29.5-day cycle &nbsp; · &nbsp;
-              <a href="https://science.nasa.gov/moon/moon-phases/" target="_blank" rel="noopener"
-                >NASA phase guide
-                <svg
-                  aria-hidden="true"
-                  width="0.91em"
-                  height="0.91em"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                >
-                  <path d="M3 17 17 3M4 3H17V16" /></svg></a
-            ></small>
-          </div>
-          <div class="lunar-sky" aria-hidden="true">
-            <div class="track"><i></i></div>
-            <div class="lunar-disc">
-              <svg viewBox="0 0 100 100"><path id="moon-shade" fill="#030a1bee"></path></svg>
-            </div>
-            <div class="lunar-day">Day <span>11.1</span></div>
-          </div>
-        </div>
-      </section>
-      <section class="page-container star-invite" aria-labelledby="invite-heading">
-        <div class="invite-copy">
-          <div class="kicker"><span aria-hidden="true">✦</span> Sky workshop &nbsp; / &nbsp; 02</div>
-          <h2 id="invite-heading">Connect the <span>stars.</span></h2>
-          <p>
-            Can you find a W in the night sky? Join five bright stars to reveal Cassiopeia, then try two
-            more patterns.
-          </p>
-          <a class="launch" href="star-lab.html">Start stargazing <span aria-hidden="true">→</span></a>
-        </div>
-        <svg class="sky-medallion" viewBox="0 0 500 360" aria-hidden="true" fill="none">
-          <g stroke="#c2dfff" stroke-width="1" opacity=".35">
-            <circle cx="250" cy="180" r="142" stroke-dasharray="1 4" />
-            <circle cx="250" cy="180" r="158" />
-            <circle cx="250" cy="180" r="181" stroke-dasharray="1 12" />
-            <ellipse cx="250" cy="180" rx="225" ry="96" transform="rotate(-28 250 180)" />
-            <path d="M250 10v24m0 292v24M80 180h24m292 0h24" />
-          </g>
-          <g transform="rotate(-13 250 180)">
-            <path d="M122 136 184 229 252 148 330 206 370 94" stroke="#abd8ff" stroke-width="2" />
-            <g fill="white" class="invite-stars">
-              <circle cx="122" cy="136" r="4" />
-              <circle cx="184" cy="229" r="5" />
-              <circle cx="252" cy="148" r="5" />
-              <circle cx="330" cy="206" r="4" />
-              <circle cx="370" cy="94" r="5" />
-              <path
-                d="M184 207q1 21 22 22-21 1-22 22-1-21-22-22 21-1 22-22M370 78q1 15 16 16-15 1-16 16-1-15-16-16 15-1 16-16"
-              />
-            </g>
-          </g>
-          <text x="250" y="301" text-anchor="middle" fill="#d1e4ff" font-size="10" letter-spacing="3">
-            CASSIOPEIA
-          </text>
-        </svg>
-      </section>
-
-      <section class="page-container night-gallery" aria-labelledby="gallery-heading">
-        <div class="kicker">✦ &nbsp; Gallery</div>
-        <h2 class="feature-title" id="gallery-heading">From dusk <span>to dawn.</span></h2>
-        <div class="night-frames">
-          <button class="night-photo" data-scene="0" aria-haspopup="dialog">
-            <span>Dusk</span><span aria-hidden="true">⤢</span>
-          </button>
-          <button class="night-photo" data-scene="1" aria-haspopup="dialog">
-            <span>Midnight</span><span aria-hidden="true">⤢</span>
-          </button>
-          <button class="night-photo" data-scene="2" aria-haspopup="dialog">
-            <span>Dawn</span><span aria-hidden="true">⤢</span>
-          </button>
-        </div>
-        <dialog id="night-view" aria-label="Gallery">
-          <div class="photo-body">
-            <div class="photo-bar">
-              <span class="photo-index"></span><button aria-label="Close gallery" autofocus>×</button>
-            </div>
-            <div class="night-photo" role="img"></div>
-            <div class="photo-caption">
-              <div aria-live="polite">
-                <h3></h3>
-                <p></p>
-              </div>
-              <div class="photo-arrows">
-                <button aria-label="Previous image">←</button><button aria-label="Next image">→</button>
-              </div>
-            </div>
-          </div>
-        </dialog>
       </section>
       <section id="partners" class="page-container aok-partners" aria-labelledby="partner-title">
         <div class="kicker">✦ &nbsp; About AOK</div>

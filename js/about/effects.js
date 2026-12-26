@@ -24,7 +24,7 @@
   });
   document
     .querySelectorAll(
-      ".mission-intro,.chapter-grid,.passport,.moon-lab .duo,.star-invite,.night-frames,.questions,.feature-band,.team-choice,.mission-path",
+      ".mission-intro,.chapter-grid,.ex-grid,.moon-lab .duo,.night-frames,.questions,.feature-band,.team-choice,.mission-path",
     )
     .forEach((el) => {
       if (el.getBoundingClientRect().top > innerHeight) reveal.observe(el);

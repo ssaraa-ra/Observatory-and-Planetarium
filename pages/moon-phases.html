@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050812" />
+    <meta
+      name="description"
+      content="Meet Astronomy Outreach of Kosovo and explore the National Observatory and Planetarium in Rashincë, Shtime."
+    />
+    <title>Moon Phases — About AOK</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/about.css" />
+    <link rel="stylesheet" href="../css/aok-effects.css" />
+    <script src="../js/about/effects.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <link rel="stylesheet" href="../css/aok-stars.css" />
+    <link rel="stylesheet" href="../css/aok-outreach.css" />
+    <link rel="stylesheet" href="../css/aok-moon.css" />
+    <script src="../js/about/moon.js" defer></script>
+  </head>
+  <body class="aok">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" id="site-header">
+      <a
+        class="brand"
+        href="../index.html"
+        aria-label="National Observatory and Planetarium of Kosovo home"
+      >
+        <span class="brand-symbol" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <circle class="brand-orbit" cx="24" cy="24" r="17" />
+            <ellipse class="brand-orbit brand-orbit-tilt" cx="24" cy="24" rx="21" ry="9" />
+            <circle class="brand-core" cx="24" cy="24" r="4" />
+            <path class="brand-ray" d="M24 1v8M24 39v8M1 24h8M39 24h8" />
+          </svg>
+        </span>
+        <span class="brand-stack">
+          <span class="brand-word">OBSERVATORY<span class="brand-period">.</span></span>
+          <span class="brand-caption">NATIONAL OBSERVATORY &amp; PLANETARIUM OF KOSOVO</span>
+        </span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="events.html">Events</a>
+        <a class="nav-link" href="discover.html">Discover</a>
+        <a class="nav-link is-active" href="about.html#our-purpose">About AOK</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="login-link" href="login.html">Log in</a>
+        <a class="button button-header" href="events.html">
+          <span>Book a visit</span><span class="button-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <div class="page-container" style="padding: calc(var(--header-height) + 32px) 0 25px">
+        <a class="more" href="about.html#experiences">← About AOK</a>
+      </div>
+      <section class="moon-lab" id="moon" aria-labelledby="moon-title">
+        <div class="page-container duo">
+          <div class="night-copy">
+            <div class="kicker">✦ &nbsp; Sky workshop &nbsp; / &nbsp; 01</div>
+            <h1 class="feature-title" id="moon-title">A month of <span>moonlight.</span></h1>
+            <p>
+              Half of the Moon is always sunlit outside an eclipse. As it orbits Earth, the part of that
+              bright half we can see changes. Slide through a lunar month to see how.
+            </p>
+            <div class="lunar-output">
+              <strong id="phase-name">Waxing gibbous</strong><span id="lit">85% lit</span>
+            </div>
+            <input
+              type="range"
+              id="phase"
+              aria-label="Days since new moon"
+              min="0"
+              max="1000"
+              value="375"
+            />
+            <div class="ends"><span>New moon</span><span>Full moon</span><span>New moon</span></div>
+            <div class="phase-actions">
+              <button class="chapter-btn" id="play-cycle" type="button">Play cycle</button
+              ><button class="more" id="full" type="button">Full moon</button>
+            </div>
+            <small
+              >29.5-day cycle &nbsp; · &nbsp;
+              <a href="https://science.nasa.gov/moon/moon-phases/" target="_blank" rel="noopener"
+                >NASA phase guide
+                <svg
+                  aria-hidden="true"
+                  width="0.91em"
+                  height="0.91em"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M3 17 17 3M4 3H17V16" /></svg></a
+            ></small>
+          </div>
+          <div class="lunar-sky" aria-hidden="true">
+            <div class="track"><i></i></div>
+            <div class="lunar-disc">
+              <svg viewBox="0 0 100 100"><path id="moon-shade" fill="#030a1bee"></path></svg>
+            </div>
+            <div class="lunar-day">Day <span>11.1</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="page-container footer-main">
+        <div class="footer-brand-block">
+          <a class="brand" href="../index.html">
+            <span class="brand-symbol" aria-hidden="true">
+              <svg viewBox="0 0 48 48">
+                <circle class="brand-orbit" cx="24" cy="24" r="17" />
+                <ellipse class="brand-orbit brand-orbit-tilt" cx="24" cy="24" rx="21" ry="9" />
+                <circle class="brand-core" cx="24" cy="24" r="4" />
+                <path class="brand-ray" d="M24 1v8M24 39v8M1 24h8M39 24h8" />
+              </svg>
+            </span>
+            <span class="brand-stack"
+              ><span class="brand-word">OBSERVATORY<span class="brand-period">.</span></span
+              ><span class="brand-caption">NATIONAL OBSERVATORY &amp; PLANETARIUM OF KOSOVO</span></span
+            >
+          </a>
+          <p>Astronomy education, public outreach and opportunities to explore the night sky.</p>
+          <p class="footer-institution">
+            National Observatory &amp; Planetarium of Kosovo · Developed with Astronomy Outreach of Kosovo
+            (AOK).
+          </p>
+        </div>
+        <div class="footer-column">
+          <p class="footer-title">EXPLORE</p>
+          <a href="events.html">Events</a><a href="discover.html">Discover</a
+          ><a href="about.html#our-purpose">About AOK</a>
+        </div>
+        <div class="footer-column">
+          <p class="footer-title">CONNECT</p>
+          <a href="contact.html">Contact</a><a href="login.html">Your account</a
+          ><a href="events.html">Explore events</a>
+        </div>
+        <div class="footer-signoff"><span>LOOK UP.</span><span>THINK BIGGER.</span></div>
+      </div>
+      <div class="page-container footer-bottom">
+        <small>© 2026 National Observatory &amp; Planetarium of Kosovo </small>
+        <small>MADE FOR THE CURIOUS <span aria-hidden="true">✳</span></small>
+      </div>
+    </footer>
+  </body>
+</html>
