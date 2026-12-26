@@ -1,5 +1,6 @@
 import { Container, Row, Col } from 'react-bootstrap'
 import ContactForm from './components/ContactForm'
+import RatingSection from './components/RatingSection'
 import './App.css'
 
 function InfoIcon({ path }) {
@@ -122,6 +123,7 @@ function App() {
             </div>
           </Col>
                </Row>
+        <RatingSection />
       </Container>
     </div>
   )
