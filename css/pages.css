@@ -181,10 +181,22 @@
 
 .contact-body {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1.2fr 1fr;
   gap: 20px;
   align-items: stretch;
   padding-bottom: 130px;
+}
+
+.contact-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
 }
 
 .contact-info-stack {
