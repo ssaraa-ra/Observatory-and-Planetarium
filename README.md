@@ -1,7 +1,6 @@
+# ✦ National Observatory & Planetarium of Kosovo
 
 <div align="center">
-
-# ✦ National Observatory & Planetarium of Kosovo
 
 ### Explore the Universe. Discover the Unknown.
 
@@ -9,7 +8,7 @@
 
 <br/>
 
-[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/ssaraa-ra/Observatory-and-Planetarium)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/ssaraa-ra/Observatory-and-Planetarium)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
@@ -25,11 +24,11 @@
 
 ## ☄️ About the Project
 
-The **National Observatory & Planetarium of Kosovo** website is a modern digital experience concept designed around astronomy, scientific discovery, and public engagement.
+The **National Observatory & Planetarium of Kosovo** is a modern website concept designed around astronomy, scientific discovery, and public engagement.
 
-Developed as part of the **Client-Side Web Programming** course at the University of Prishtina, the platform combines an immersive visual identity with practical functionality to make exploring the universe an engaging experience.
+Developed as part of the **Client-Side Web Programming** course at the University of Prishtina, the project brings together an immersive visual experience and practical functionality to make exploring the universe more accessible and engaging.
 
-From interactive solar system explorations to astronomy learning experiences, event discovery, visitor bookings, and personalized dashboards, the website brings multiple experiences together in one cohesive platform.
+From interactive solar system explorations and educational astronomy content to event discovery, visitor bookings, and personalized dashboards, the platform combines multiple experiences into one cohesive digital environment.
 
 ### ✧ The Experience
 
@@ -39,34 +38,51 @@ From interactive solar system explorations to astronomy learning experiences, ev
 
 ---
 
+## 🖥️ Website Preview
+
+The platform features a collection of astronomy-inspired interfaces, interactive experiences, and visitor services.
+
+**Homepage**
+
+<!-- Add your homepage screenshot here -->
+<!-- ![Homepage](assets/images/readme/homepage.png) -->
+
+**Explore the Platform**
+
+<!-- Add screenshots of Events, Discover, and About pages here -->
+
+**Interactive Experiences**
+
+<!-- Add screenshots of Moon Phases, Star Lab, and Night Gallery here -->
+
+*Screenshots can be added to `assets/images/readme/`.*
+
+---
+
 ## ✨ Features
 
-### 🌌 An Immersive Homepage
-- Cinematic space-inspired hero section.
+### 🌌 Immersive Homepage
+- Cinematic, space-inspired hero section.
 - Interactive solar system exploration.
 - Animated planetary elements.
 - Custom spaceship-inspired scroll-to-top interaction.
 - Responsive navigation and atmospheric visual effects.
 
 ### 🔭 Events & Experiences
-- Dynamic event listings.
-- Search and category filtering.
-- Date-based filtering.
+- Dynamic event listings with search and category filtering.
+- Date-based event filtering.
 - Interactive event detail dialogs.
 - Booking and ticket quantity controls.
 - Automatic price calculations.
 - Event capacity and availability information.
 
 ### 🪐 Discover Astronomy
-- Educational astronomy articles.
-- Topic-based filtering.
-- Interactive article detail views.
-- Astronomy observing guides.
+- Educational astronomy articles and observing guides.
+- Topic-based filtering and interactive article views.
 - Interactive astronomy quiz.
 
 ### 🌙 About & Educational Experiences
-- Observatory mission and story.
-- Team and partner presentations.
+- Observatory mission, story, and team presentations.
 - Observatory interior experience.
 - Interactive moon phases.
 - Star Lab and constellation activities.
@@ -85,10 +101,9 @@ From interactive solar system explorations to astronomy learning experiences, ev
 - Favorites and settings interfaces.
 
 ### ⚙️ Administration
-- Admin login.
+- Admin authentication.
 - Dashboard overview.
-- Event management.
-- Booking management.
+- Event and booking management.
 - User management.
 - Message management.
 
@@ -96,9 +111,9 @@ From interactive solar system explorations to astronomy learning experiences, ev
 
 ## 🧭 Website Architecture
 
-The platform is organized into interconnected experiences, each with its own purpose.
+The website is organized into interconnected sections, each designed around a specific visitor experience.
 
-| Area | Pages & Experiences |
+| Section | Pages & Experiences |
 |:---|:---|
 | **Main Website** | Home, Events, Discover |
 | **About** | About, Our Mission, Our Story, Meet the Team |
@@ -112,9 +127,9 @@ The platform is organized into interconnected experiences, each with its own pur
 
 ## 🎨 Design & Visual Identity
 
-The visual direction is inspired by the atmosphere of deep space: cinematic, immersive, and quietly futuristic.
+The visual direction draws inspiration from deep space: cinematic, immersive, and quietly futuristic.
 
-The interface combines dark surfaces, atmospheric gradients, luminous accents, layered compositions, and subtle motion to create a consistent experience throughout the platform.
+The interface combines dark surfaces, atmospheric gradients, luminous accents, layered compositions, and subtle motion to create a consistent visual experience.
 
 **Design highlights**
 - Dark, space-inspired color palette.
@@ -123,23 +138,24 @@ The interface combines dark surfaces, atmospheric gradients, luminous accents, l
 - Custom illustrations and astronomy-inspired details.
 - Responsive layouts across screen sizes.
 - Smooth transitions and interactive feedback.
-- Consistent reusable styling patterns.
 
 **Typography**
 
 - **DM Sans** — clean, readable interface typography.
-- **Space Grotesk** — distinctive headings and expressive visual hierarchy.
+- **Space Grotesk** — expressive headings and visual hierarchy.
 
 ---
 
 ## 🛠️ Technology Stack
 
+The project includes two separate front-end implementations.
+
 ### Main Website
 
-| Technology | Role |
+| Technology | Purpose |
 |:---|:---|
 | HTML5 | Semantic page structure |
-| CSS3 | Layouts, styling, animations, responsive design |
+| CSS3 | Layouts, styling, animations, and responsive design |
 | JavaScript | Interactions and application logic |
 | jQuery | DOM utilities used in selected sections |
 | Local Storage | Persistent browser-based demo data |
@@ -147,7 +163,7 @@ The interface combines dark surfaces, atmospheric gradients, luminous accents, l
 
 ### React Implementation
 
-| Technology | Role |
+| Technology | Purpose |
 |:---|:---|
 | React | Component-based interface |
 | React DOM | Rendering React components |
@@ -159,6 +175,8 @@ The interface combines dark surfaces, atmospheric gradients, luminous accents, l
 
 ## 📁 Project Structure
 
+The repository contains the original multi-page website and a separate React application.
+
 ```text
 National-Observatory-Planetarium-of-Kosovo/
 │
@@ -166,22 +184,16 @@ National-Observatory-Planetarium-of-Kosovo/
 │
 ├── pages/
 │   ├── about.html
-│   ├── admin-login.html
-│   ├── admin.html
-│   ├── contact.html
-│   ├── discover.html
 │   ├── events.html
-│   ├── inside.html
+│   ├── discover.html
+│   ├── contact.html
 │   ├── login.html
-│   ├── moon-phases.html
-│   ├── my-bookings.html
-│   ├── my-profile.html
-│   ├── night-gallery.html
-│   ├── our-mission.html
-│   ├── our-story.html
 │   ├── register.html
+│   ├── admin.html
+│   ├── moon-phases.html
 │   ├── star-lab.html
-│   └── team.html
+│   ├── night-gallery.html
+│   └── ...other pages
 │
 ├── assets/
 │   ├── images/
@@ -195,7 +207,6 @@ National-Observatory-Planetarium-of-Kosovo/
 │   ├── home.css
 │   ├── events.css
 │   ├── discover.css
-│   ├── about.css
 │   ├── pages.css
 │   ├── platform.css
 │   ├── admin.css
@@ -331,33 +342,30 @@ The central storage implementation is located in:
 js/storage.js
 ```
 
-### Storage
-
 | Storage | Purpose |
 |:---|:---|
 | `localStorage` | Persistent browser-based application data |
 | `sessionStorage` | Current browser session information |
 
-The demonstration data includes:
-- Users
-- Events
-- Bookings
-- Messages
-- Ratings
+The demonstration data includes users, events, bookings, messages, and ratings.
 
 The React Contact page also uses browser-based storage for its demonstration functionality.
 
 ---
 
+## 🎓 Academic Context & Team
 
+This project was developed collaboratively as part of the **Client-Side Web Programming** course at the **University of Prishtina**.
 
-## 🎓 Academic Context
+**Project:** National Observatory & Planetarium of Kosovo — Website Concept
 
-| | |
-|:---|:---|
-| **Project** | National Observatory & Planetarium of Kosovo — Website Concept |
-| **Course** | Client-Side Web Programming |
-| **University** | University of Prishtina |
+**Team Members**
+
+- Sara Ramadani
+- Belina Semetishti
+- Rina Krelani
+- Redon Pajaziti
+- Redon Mehmeti
 
 The project demonstrates the practical application of front-end development concepts through semantic HTML, responsive CSS, JavaScript interactivity, browser storage, and a separate React implementation.
 
@@ -371,7 +379,7 @@ The project demonstrates the practical application of front-end development conc
 
 <br/>
 
-[**View Repository →**](https://github.com/ssaraa-ra/Observatory-and-Planetarium)
+[![View Live Website](https://img.shields.io/badge/VIEW-LIVE%20WEBSITE-8B5CF6?style=for-the-badge&logo=githubpages&logoColor=white)](https://ssaraa-ra.github.io/Observatory-and-Planetarium/)
 
 <br/>
 
