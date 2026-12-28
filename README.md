@@ -42,26 +42,6 @@ From interactive solar system explorations and educational astronomy content to 
 
 ---
 
-## 🖥️ Website Preview
-
-The platform features a collection of astronomy-inspired interfaces, interactive experiences, and visitor services.
-
-**Homepage**
-
-<!-- Add your homepage screenshot here -->
-<!-- ![Homepage](assets/images/readme/homepage.png) -->
-
-**Explore the Platform**
-
-<!-- Add screenshots of Events, Discover, and About pages here -->
-
-**Interactive Experiences**
-
-<!-- Add screenshots of Moon Phases, Star Lab, and Night Gallery here -->
-
-*Screenshots can be added to `assets/images/readme/`.*
-
----
 
 ## ✨ Features
 
