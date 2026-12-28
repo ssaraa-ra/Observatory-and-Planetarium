@@ -43,8 +43,6 @@ From interactive solar system explorations and educational astronomy content to 
 ---
 
 
-## ✨ Features
-
 ### 🌌 Immersive Homepage
 - Cinematic, space-inspired hero section.
 - Interactive solar system exploration.
